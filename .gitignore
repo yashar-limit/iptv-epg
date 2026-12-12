@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 output/*.part
 output/us_epg_full.xml
+output/us_epg_playlist.xml
+output/playlist_report.txt
