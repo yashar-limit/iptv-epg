@@ -95,7 +95,15 @@ python3 build_epg.py --playlist "https://example.com/playlist.m3u8"
 
 # فقط کانال‌های زندهٔ آمریکا از یک پلی‌لیست بزرگ چندکشوری
 python3 build_epg.py --playlist playlist.m3u --group '^US •'
+
+# چند کشور در یک اجرا: آمریکا + بریتانیا + کانادا
+python3 build_epg.py --playlist playlist.m3u --group '^(US|UK|CA) •' \
+  --source-url https://epg.pw/xmltv/epg_US.xml \
+  --source-url https://epg.pw/xmltv/epg_GB.xml \
+  --source-url https://epg.pw/xmltv/epg_CA.xml
 ```
+
+سورس‌های کشوری epg.pw که تست شده‌اند: آمریکا (`epg_US.xml`)، بریتانیا (`epg_GB.xml`) و کانادا (`epg_CA.xml`). برای بقیه کشورها کد کشوری را در آدرس امتحان کنید؛ مثلاً ایران در epg.pw موجود نیست.
 
 - شناسهٔ هر کانال در خروجی دقیقاً برابر `tvg-id` پلی‌لیست شماست (`ABC.us@East`، `CNN.us@HD` و ...) تا پلیر بدون تنظیم اضافه تطبیق دهد.
 - لوگو از `tvg-logo` همان پلی‌لیست برداشته می‌شود.
@@ -123,6 +131,7 @@ python3 build_epg.py --playlist playlist.m3u --group '^US •'
 | `--all` | همهٔ کانال‌های آمریکایی iptv-org که به‌صورت خودکار تطبیق می‌خورند |
 | `--playlist FILE_OR_URL` | ساخت EPG برای همهٔ کانال‌های یک پلی‌لیست M3U با شناسه‌های خود پلی‌لیست |
 | `--group REGEX` | فقط گروه‌های مشخصی از پلی‌لیست (بر اساس `group-title`) |
+| `--source-url URL` | آدرس سورس XMLTV؛ تکرارشدنی برای چند کشور (پیش‌فرض: `epg_US.xml`) |
 | `--source-file FILE` | ساخت از یک فایل XMLTV محلی |
 | `--out FILE` | مسیر خروجی |
 | `--no-gz` | بدون ساخت نسخهٔ فشرده |

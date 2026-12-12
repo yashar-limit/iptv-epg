@@ -73,17 +73,30 @@ def download(url, dest, refresh=False):
     return dest
 
 
+ABBREVIATIONS = {
+    "skysp": "sky sports",
+    "mainev": "main event",
+    "fball": "football",
+}
+
+
 def norm_name(s):
     """Normalise a channel name for fuzzy matching (--all mode)."""
     s = s.lower()
+    s = re.sub(
+        r"^(us|ca|uk|gb|de|tr|ir|fr|au|nl|ru|pl|gr|ar|br|mx|in|pk|se|no|dk|fi|es|it|ch|at|be|pt)"
+        r"\s*[:|\-\u2022]\s*",
+        "",
+        s,
+    )
     s = re.sub(r"\([^)]*\)", " ", s)
     s = s.replace("&", " and ").replace("\u00f1", "n")
     s = re.sub(r"\b(hd|sd|fhd|uhd|4k|8k|hq)\b", " ", s)
     s = re.sub(r"\b(east|west|pacific|mountain|central)\b", " ", s)
     s = re.sub(r"\b(usa|us|national feed|national stream|feed|stream|channel)\b", " ", s)
     s = re.sub(r"([a-z])\s+(\d)", r"\1\2", s)  # "espn 2" -> "espn2"
-    s = re.sub(r"[^a-z0-9]+", " ", s)
-    return " ".join(s.split())
+    toks = [ABBREVIATIONS.get(t, t) for t in re.sub(r"[^a-z0-9]+", " ", s).split()]
+    return " ".join(" ".join(toks).split())
 
 
 def slug_variants(name):
@@ -397,7 +410,12 @@ def parse_source(
             if prefix_match:
                 n = norm_name(name)
                 # target name is a prefix of the source name ("fox news" -> "fox news channel")
-                shorter = [(len(t), tid) for t, tid in tnorms if tid not in prio and n.startswith(t + " ")]
+                # only for multi-word targets: "itv" must not swallow "itv be"
+                shorter = [
+                    (len(t), tid)
+                    for t, tid in tnorms
+                    if tid not in prio and " " in t and n.startswith(t + " ")
+                ]
                 if shorter:
                     longest = max(x[0] for x in shorter)
                     for ln, tid in shorter:
@@ -495,7 +513,12 @@ def write_xmltv(path, channels, programmes):
 def main():
     ap = argparse.ArgumentParser(description="Build a US IPTV XMLTV EPG.")
     ap.add_argument("--config", default=os.path.join(HERE, "channels.json"))
-    ap.add_argument("--source-url", default=SOURCE_URL)
+    ap.add_argument(
+        "--source-url",
+        action="append",
+        metavar="URL",
+        help="XMLTV source URL; repeat for several sources (default: epg.pw US)",
+    )
     ap.add_argument("--source-file", help="use a local XMLTV file instead of downloading")
     ap.add_argument("--out", default=None)
     ap.add_argument("--days", type=int, default=0, help="keep only the next N days")
@@ -551,32 +574,43 @@ def main():
             log(f"--all: {len(targets)} targets, auto-map covers {len(auto_map)} names")
 
     if args.source_file:
-        source = args.source_file
+        source_list = [args.source_file]
     else:
-        source = download(
-            args.source_url, os.path.join(CACHE_DIR, "epg_US.xml"), refresh=args.refresh
-        )
+        source_list = []
+        for u in args.source_url or [SOURCE_URL]:
+            dest = os.path.join(
+                CACHE_DIR, os.path.basename(u.split("?")[0]) or "source.xml"
+            )
+            source_list.append(download(u, dest, refresh=args.refresh))
 
-    log("parsing source ...")
-    source_channels, source_matches, progs, match_prio = parse_source(
-        source,
-        targets,
-        auto_map,
-        args.days,
-        prefix_match=bool(args.playlist),
-        alias_norms=alias_norms,
-        curated_targets=curated_targets,
-    )
-    log(
-        f"source: {len(source_channels)} channels, {len(source_matches)} matched source feeds"
-    )
+    log(f"parsing {len(source_list)} source(s) ...")
+    src_channels = {}  # (source index, source channel id) -> display name
+    src_progs = {}  # (source index, source channel id) -> [programme elements]
+    candidates = defaultdict(list)  # target id -> [(source index, source channel id)]
+    match_prio = {}  # (source index, source channel id, target id) -> priority
+    for si, src in enumerate(source_list):
+        log(f"source {si + 1}/{len(source_list)}: {os.path.basename(src)}")
+        sc, sm, pr, mp = parse_source(
+            src,
+            targets,
+            auto_map,
+            args.days,
+            prefix_match=bool(args.playlist),
+            alias_norms=alias_norms,
+            curated_targets=curated_targets,
+        )
+        for sid, name in sc.items():
+            src_channels[(si, sid)] = name
+        for sid, els in pr.items():
+            src_progs[(si, sid)] = els
+        for sid, tids in sm.items():
+            for tid in tids:
+                candidates[tid].append((si, sid))
+        for (sid, tid), p in mp.items():
+            match_prio[(si, sid, tid)] = p
+        log(f"  {len(sc)} channels, {len(sm)} matched source feeds")
 
     # pick one source feed per target
-    candidates = defaultdict(list)
-    for sid, tids in source_matches.items():
-        for tid in tids:
-            candidates[tid].append(sid)
-
     chosen = {}
     used = set()
     allow_reuse = bool(args.playlist)  # several playlist ids may share one feed
@@ -585,16 +619,16 @@ def main():
         cands = candidates.get(tid, [])
         if not cands:
             continue
-        best_prio = min(match_prio.get((sid, tid), 9) for sid in cands)
+        best_prio = min(match_prio.get((si, sid, tid), 9) for si, sid in cands)
         best = None
-        for sid in cands:
-            if match_prio.get((sid, tid), 9) != best_prio:
+        for si, sid in cands:
+            if match_prio.get((si, sid, tid), 9) != best_prio:
                 continue
-            if sid in used and not allow_reuse:
+            if (si, sid) in used and not allow_reuse:
                 continue
-            score = src_score(source_channels[sid], len(progs[sid]))
+            score = src_score(src_channels[(si, sid)], len(src_progs[(si, sid)]))
             if best is None or score > best[0]:
-                best = (score, sid)
+                best = (score, (si, sid))
         if best:
             chosen[tid] = best[1]
             used.add(best[1])
@@ -610,17 +644,18 @@ def main():
     report_all_missing = bool(args.playlist)
     for t in targets:
         tid = t["id"]
-        sid = chosen.get(tid)
-        if not sid:
+        key = chosen.get(tid)
+        if not key:
             missing.append(tid)
             if t["patterns"] or report_all_missing:
                 report.append(f"MISSING  {tid:28s} {t['name']}  (no source feed)")
             else:
                 auto_missing += 1
             continue
-        alt = source_channels[sid]
+        alt = src_channels[key]
+        src_label = os.path.basename(source_list[key[0]])
         plist = []
-        for el in progs[sid]:
+        for el in src_progs[key]:
             start = el.get("start", "")
             key = (tid, start)
             if key in seen_prog:
@@ -642,7 +677,7 @@ def main():
         channels_out.append((tid, t["name"], alt, logo))
         programmes_out.extend((tid, el) for _, el in plist)
         report.append(
-            f"OK       {tid:28s} <- {alt}  ({len(plist)} programmes)"
+            f"OK       {tid:28s} <- [{src_label}] {alt}  ({len(plist)} programmes)"
             + ("" if logo else "  [no logo]")
         )
 
