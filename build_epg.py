@@ -182,7 +182,7 @@ def unique_slug(name, seen):
     return slug
 
 
-def parse_playlist(path_or_url):
+def parse_playlist(path_or_url, group_re=None):
     """Parse an M3U/M3U8 playlist into a list of channel entries."""
     if path_or_url.startswith(("http://", "https://")):
         path = download(path_or_url, os.path.join(CACHE_DIR, "playlist.m3u"))
@@ -196,12 +196,17 @@ def parse_playlist(path_or_url):
             if line.startswith("#EXTINF:"):
                 after = re.sub(r"^\s*-?\d+(?:\.\d+)?", "", line[len("#EXTINF:"):])
                 attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', after))
+                group = attrs.get("group-title", "")
+                if group_re and not group_re.search(group):
+                    pending = None
+                    continue
                 m = re.match(r'^\s*(?:[\w-]+="[^"]*"\s*)*,(.*)$', after)
                 name = m.group(1).strip() if m else attrs.get("tvg-name", "")
                 pending = {
                     "tvg_id": attrs.get("tvg-id", ""),
                     "tvg_name": attrs.get("tvg-name", ""),
                     "tvg_logo": attrs.get("tvg-logo", ""),
+                    "group": group,
                     "name": name,
                 }
             elif line and not line.startswith("#") and pending is not None:
@@ -253,6 +258,7 @@ def build_playlist_targets(entries, iptv_names):
                 "logo": e["tvg_logo"] or None,
                 "patterns": [],
                 "norm": norms[0],
+                "norms": norms,
             }
         )
         for nn in norms:
@@ -340,39 +346,82 @@ def src_score(display_name, n_progs):
     return (pref, n_progs)
 
 
-def parse_source(path, targets, auto_map, days):
+def parse_source(
+    path, targets, auto_map, days, prefix_match=False, alias_norms=None, curated_targets=None
+):
     """Stream the XMLTV source and collect matching channels/programmes.
 
-    Returns (source_channels, source_matches, progs)
+    Returns (source_channels, source_matches, progs, match_prio)
       source_channels: sid -> display name
       source_matches:  sid -> [target id, ...]
       progs:           sid -> [programme elements]
+      match_prio:      (sid, target id) -> 0 exact / 1 playlist name shorter / 2 source name shorter
     """
     source_channels = {}
-    source_matches = defaultdict(list)
+    source_matches = {}
+    match_prio = {}
     progs = defaultdict(list)
     now = datetime.now(timezone.utc)
     horizon = now + timedelta(days=days) if days else None
     pattern_targets = [t for t in targets if t["patterns"]]
+    tnorms = [(t["norm"], t["id"]) for t in targets if t.get("norm")]
+    resolved = False
+
+    def resolve():
+        nonlocal resolved
+        resolved = True
+        for sid, name in source_channels.items():
+            low = name.lower()
+            hits = []
+            prio = {}
+            for t in pattern_targets:
+                if any(p.fullmatch(low) for p in t["patterns"]):
+                    hits.append(t["id"])
+                    prio[t["id"]] = 0
+            if auto_map:
+                for tid in auto_map.get(norm_name(name), ()):
+                    if tid not in prio:
+                        hits.append(tid)
+                        prio[tid] = 0
+                # bridge curated ids to their iptv-org name (HGTV -> Home and Garden...)
+                if alias_norms and curated_targets:
+                    for t in curated_targets:
+                        if not any(p.fullmatch(low) for p in t["patterns"]):
+                            continue
+                        an = alias_norms.get(t["id"])
+                        if an:
+                            for t2 in auto_map.get(an, ()):
+                                if t2 not in prio:
+                                    hits.append(t2)
+                                    prio[t2] = 0
+            if prefix_match:
+                n = norm_name(name)
+                # target name is a prefix of the source name ("fox news" -> "fox news channel")
+                shorter = [(len(t), tid) for t, tid in tnorms if tid not in prio and n.startswith(t + " ")]
+                if shorter:
+                    longest = max(x[0] for x in shorter)
+                    for ln, tid in shorter:
+                        if ln == longest:
+                            hits.append(tid)
+                            prio[tid] = 1
+                # source name is a prefix of the target name ("nbc" -> "nbc el paso ktsm")
+                for t, tid in tnorms:
+                    if tid not in prio and t.startswith(n + " "):
+                        hits.append(tid)
+                        prio[tid] = 2
+            if hits:
+                source_matches[sid] = hits
+                for tid in hits:
+                    match_prio[(sid, tid)] = prio[tid]
 
     for _ev, el in ET.iterparse(path, events=("end",)):
         if el.tag == "channel":
             sid = el.get("id")
-            name = el.findtext("display-name") or ""
-            source_channels[sid] = name
-            low = name.lower()
-            hits = []
-            for t in pattern_targets:
-                if any(p.fullmatch(low) for p in t["patterns"]):
-                    hits.append(t["id"])
-            if auto_map:
-                for tid in auto_map.get(norm_name(name), ()):
-                    if tid not in hits:
-                        hits.append(tid)
-            if hits:
-                source_matches[sid] = hits
+            source_channels[sid] = el.findtext("display-name") or ""
             el.clear()
         elif el.tag == "programme":
+            if not resolved:
+                resolve()
             sid = el.get("channel")
             if sid in source_matches:
                 el.tail = None
@@ -384,7 +433,9 @@ def parse_source(path, targets, auto_map, days):
                 progs[sid].append(el)
             else:
                 el.clear()
-    return source_channels, source_matches, progs
+    if not resolved:
+        resolve()
+    return source_channels, source_matches, progs, match_prio
 
 
 def build_auto_map(targets, iptv_channels):
@@ -454,6 +505,11 @@ def main():
         metavar="FILE_OR_URL",
         help="build EPG for every channel of an M3U playlist, keyed by its tvg-id",
     )
+    ap.add_argument(
+        "--group",
+        metavar="REGEX",
+        help="only keep playlist entries whose group-title matches this regex",
+    )
     ap.add_argument("--refresh", action="store_true", help="force re-download")
     ap.add_argument("--no-gz", action="store_true", help="do not write the .gz copy")
     ap.add_argument("--no-icons", action="store_true", help="do not add channel logos (picons)")
@@ -470,10 +526,18 @@ def main():
         tv_index, m3u_logos, api_logos = load_logo_sources()
 
     auto_map = None
+    alias_norms = None
+    curated_targets = None
     if args.playlist:
-        entries = parse_playlist(args.playlist)
+        group_re = re.compile(args.group, re.I) if args.group else None
+        entries = parse_playlist(args.playlist, group_re)
         iptv_names = {c["id"]: c["name"] for c in load_iptv_org_channels()}
         targets, auto_map = build_playlist_targets(entries, iptv_names)
+        if os.path.exists(args.config):
+            curated_targets = load_targets(args.config)
+            alias_norms = {
+                t["id"]: t["norm"] for t in curated_targets if t["id"] in iptv_names
+            }
         log(
             f"playlist: {len(entries)} entries -> {len(targets)} targets, "
             f"auto-map covers {len(auto_map)} names"
@@ -494,8 +558,14 @@ def main():
         )
 
     log("parsing source ...")
-    source_channels, source_matches, progs = parse_source(
-        source, targets, auto_map, args.days
+    source_channels, source_matches, progs, match_prio = parse_source(
+        source,
+        targets,
+        auto_map,
+        args.days,
+        prefix_match=bool(args.playlist),
+        alias_norms=alias_norms,
+        curated_targets=curated_targets,
     )
     log(
         f"source: {len(source_channels)} channels, {len(source_matches)} matched source feeds"
@@ -512,8 +582,14 @@ def main():
     allow_reuse = bool(args.playlist)  # several playlist ids may share one feed
     order = [t["id"] for t in targets]
     for tid in order:
+        cands = candidates.get(tid, [])
+        if not cands:
+            continue
+        best_prio = min(match_prio.get((sid, tid), 9) for sid in cands)
         best = None
-        for sid in candidates.get(tid, []):
+        for sid in cands:
+            if match_prio.get((sid, tid), 9) != best_prio:
+                continue
             if sid in used and not allow_reuse:
                 continue
             score = src_score(source_channels[sid], len(progs[sid]))
