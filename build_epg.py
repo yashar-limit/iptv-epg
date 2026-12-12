@@ -126,6 +126,7 @@ def norm_name(s):
 
 
 QUALITY_TOKENS = {"hd", "fhd", "uhd", "sd", "4k", "8k", "hq"}
+FEED_TOKENS = {"east", "west", "pacific", "central", "mountain"}
 COUNTRY_TOKENS = {"us", "uk", "ca", "gb", "de", "tr", "ir", "fr", "au", "nl", "ru", "pl"}
 
 
@@ -144,13 +145,17 @@ def slug_variants(name):
             out.append(s)
 
     add(toks)
-    if toks and toks[0] in COUNTRY_TOKENS:
-        add(toks[1:])
-    if toks and toks[0] == "the":
-        add(toks[1:])
+    core = list(toks)
+    while core and core[-1] in FEED_TOKENS:  # "TNT EAST" -> "TNT"
+        core.pop()
+        add(core)
+    if core and core[0] in COUNTRY_TOKENS:
+        add(core[1:])
+    if core and core[0] == "the":
+        add(core[1:])
     for drop in ("channel", "network", "television", "tv"):
-        if toks and toks[-1] == drop:
-            add(toks[:-1])
+        if core and core[-1] == drop:
+            add(core[:-1])
     return out
 
 
@@ -460,7 +465,7 @@ def load_logo_sources():
     return tv_index, m3u_logos, api_logos
 
 
-def resolve_logo_candidates(target, tv_index, m3u_logos, api_logos):
+def resolve_logo_candidates(target, tv_index, m3u_logos, api_logos, iptv_id_by_norm=None):
     """Ordered picon candidates: manual > tv-logos > playlist > iptv-org api."""
     out = []
     custom = target.get("logo")
@@ -472,16 +477,68 @@ def resolve_logo_candidates(target, tv_index, m3u_logos, api_logos):
             out.append(TVLOGOS_RAW + TVLOGOS_FOLDERS[m.group(2) if m else "us"] + "/" + custom)
     country = target.get("country")
     suffixes = ([country] if country else []) + [s for s in TVLOGOS_FOLDERS if s != country]
-    for slug in slug_variants(target["name"]):
-        hit = next((tv_index[(slug, s)] for s in suffixes if (slug, s) in tv_index), None)
+    for nm in [target["name"]] + target.get("alt_names", []):
+        hit = None
+        for slug in slug_variants(nm):
+            hit = next((tv_index[(slug, s)] for s in suffixes if (slug, s) in tv_index), None)
+            if hit:
+                break
         if hit:
             out.append(hit)
+            break
+    # bridge the channel name to an iptv-org id for playlist/api logos
+    for nm in [target["name"]] + target.get("alt_names", []):
+        iid = iptv_id_by_norm.get(norm_name(nm)) if iptv_id_by_norm else None
+        if iid:
+            for extra in (m3u_logos.get(iid), api_logos.get(iid)):
+                if extra:
+                    out.append(extra)
             break
     for extra in (m3u_logos.get(target["id"]), api_logos.get(target["id"])):
         if extra:
             out.append(extra)
     seen = set()
     return [u for u in out if not (u in seen or seen.add(u))]
+
+
+def make_picon(name, path, width=512, height=288):
+    """Render a simple name picon (dark tile with the channel name)."""
+    import colorsys
+    import zlib
+
+    from PIL import Image, ImageDraw, ImageFont
+
+    hue = (zlib.crc32(name.encode()) % 360) / 360
+    r, g, b = colorsys.hsv_to_rgb(hue, 0.45, 0.30)
+    img = Image.new("RGB", (width, height), (int(r * 255), int(g * 255), int(b * 255)))
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([0, 0, width - 1, height - 1], outline=(255, 255, 255, 60), width=3)
+
+    text = re.sub(r"^(US|CA|UK|GB|IR)\s*[:\-\u2022|]\s*", "", name, flags=re.I).strip() or name
+    text = re.sub(r"\s+(FHD|UHD|HD|SD|4K)$", "", text, flags=re.I)
+    font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    for size in range(72, 18, -2):
+        font = ImageFont.truetype(font_path, size)
+        words = text.split()
+        lines, line = [], ""
+        for w in words:
+            test = (line + " " + w).strip()
+            if draw.textlength(test, font=font) <= width - 48 or not line:
+                line = test
+            else:
+                lines.append(line)
+                line = w
+        if line:
+            lines.append(line)
+        if len(lines) <= 3 and all(draw.textlength(x, font=font) <= width - 48 for x in lines):
+            break
+    line_h = size + 8
+    y = (height - line_h * len(lines)) / 2
+    for line in lines:
+        tw = draw.textlength(line, font=font)
+        draw.text(((width - tw) / 2, y), line, font=font, fill=(255, 255, 255))
+        y += line_h
+    img.save(path, "PNG")
 
 
 def check_icon(url, timeout=8):
@@ -737,6 +794,12 @@ def main():
         action="store_true",
         help="do not verify logo URLs (checking is on by default in playlist mode)",
     )
+    ap.add_argument(
+        "--picon-base-url",
+        metavar="URL",
+        help="public URL of a picons directory; channels without a logo get a "
+        "generated name picon there (e.g. https://user.github.io/repo/picons/)",
+    )
     args = ap.parse_args()
     if args.all and args.playlist:
         ap.error("--all and --playlist cannot be combined")
@@ -755,7 +818,11 @@ def main():
     if args.playlist:
         group_re = re.compile(args.group, re.I) if args.group else None
         entries = parse_playlist(args.playlist, group_re)
-        iptv_names = {c["id"]: c["name"] for c in load_iptv_org_channels()}
+        iptv_list = load_iptv_org_channels()
+        iptv_names = {c["id"]: c["name"] for c in iptv_list}
+        iptv_id_by_norm = {}
+        for c in iptv_list:
+            iptv_id_by_norm.setdefault(norm_name(c["name"]), c["id"])
         targets, auto_map = build_playlist_targets(entries, iptv_names)
         if os.path.exists(args.config):
             curated_targets = load_targets(args.config)
@@ -886,7 +953,13 @@ def main():
             names.append(alt)  # US curated mode: source name helps name matching
         cands = []
         if not args.no_icons:
-            cands = resolve_logo_candidates(t, tv_index, m3u_logos, api_logos)
+            cands = resolve_logo_candidates(
+                t,
+                tv_index,
+                m3u_logos,
+                api_logos,
+                iptv_id_by_norm if args.playlist else None,
+            )
         channels_meta.append((tid, names, cands))
         programmes_out.extend((tid, el) for _, el in plist)
         report.append(
@@ -910,15 +983,30 @@ def main():
         else:
             logo_ok = {u: "ok" for u in urls}
 
+    picon_dir = None
+    if args.picon_base_url:
+        picon_dir = os.path.join(os.path.dirname(os.path.abspath(args.out)), "picons")
+        os.makedirs(picon_dir, exist_ok=True)
+
     channels_out = []
     no_logo = 0
+    generated = 0
     for tid, names, cands in channels_meta:
         logo = next((u for u in cands if logo_ok.get(u) == "ok"), None) or next(
             (u for u in cands if logo_ok.get(u) == "unknown"), None
         )
+        if not logo and picon_dir:
+            fname = re.sub(r"[^A-Za-z0-9._-]+", "-", tid) + ".png"
+            path = os.path.join(picon_dir, fname)
+            if not os.path.exists(path):
+                make_picon(names[0], path)
+                generated += 1
+            logo = args.picon_base_url.rstrip("/") + "/" + fname
         if not logo:
             no_logo += 1
         channels_out.append((tid, names, logo))
+    if generated:
+        log(f"generated {generated} name picons in {picon_dir}")
 
     # keep channels and programmes grouped per channel, channels first
     programmes_out.sort(key=lambda x: (x[0], utc_key(x[1].get("start", ""))))

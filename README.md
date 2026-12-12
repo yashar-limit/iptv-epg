@@ -142,6 +142,7 @@ python3 build_epg.py --playlist playlist.m3u --group '^(US|UK|CA) •' \
 | `--no-icons` | بدون لوگوی کانال |
 | `--no-icon-check` | بدون بررسی سالم بودن آدرس لوگوها (بررسی در حالت پلی‌لیست پیش‌فرض فعال است) |
 | `--time-offset HOURS` | جابه‌جایی زمانی برنامه‌ها (پیش‌فرض `-8`؛ دادهٔ epg.pw ۸ ساعت جلوتر از واقعیت است، برای XMLTV درست `0` بدهید) |
+| `--picon-base-url URL` | آدرس عمومی پوشهٔ piconها؛ کانال‌های بدون لوگو یک picon متنی با نام کانال می‌گیرند (مثل `https://user.github.io/repo/picons/`) |
 
 ## محدودیت‌ها
 
