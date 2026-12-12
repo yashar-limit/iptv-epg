@@ -1,110 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <tv generator-info-name="us-epg-builder" source-info-name="epg.pw" source-info-url="https://epg.pw">
-<channel id="CNN.us"><display-name>CNN</display-name><display-name>CNN HD</display-name></channel>
-<channel id="HLN.us"><display-name>HLN</display-name><display-name>HLN HD</display-name></channel>
-<channel id="FoxNewsChannel.us"><display-name>Fox News Channel</display-name><display-name>Fox News Channel HD</display-name></channel>
-<channel id="MSNBC.us"><display-name>MSNBC</display-name><display-name>MSNBC HD</display-name></channel>
-<channel id="CNBC.us"><display-name>CNBC</display-name><display-name>CNBC HD</display-name></channel>
-<channel id="FoxBusinessNetwork.us"><display-name>Fox Business Network</display-name><display-name>Fox Business HD</display-name></channel>
-<channel id="BloombergTV.us"><display-name>Bloomberg TV</display-name><display-name>Bloomberg Business Television</display-name></channel>
-<channel id="NewsNation.us"><display-name>NewsNation</display-name></channel>
-<channel id="NewsmaxTV.us"><display-name>Newsmax TV</display-name><display-name>Newsmax TV HD</display-name></channel>
-<channel id="BBCAmerica.us"><display-name>BBC America</display-name><display-name>BBC America HD</display-name></channel>
-<channel id="ABCNewsLive.us"><display-name>ABC News Live</display-name></channel>
-<channel id="CBSNews247.us"><display-name>CBS News 24/7</display-name><display-name>CBS News National Stream</display-name></channel>
-<channel id="TheWeatherChannel.us"><display-name>The Weather Channel</display-name><display-name>The Weather Channel HD</display-name></channel>
-<channel id="ABC.us"><display-name>ABC</display-name><display-name>ABC National Feed</display-name></channel>
-<channel id="CBS.us"><display-name>CBS</display-name><display-name>CBS Streaming SD East feed</display-name></channel>
-<channel id="NBC.us"><display-name>NBC</display-name><display-name>NBC East Stream</display-name></channel>
-<channel id="PBS.us"><display-name>PBS</display-name><display-name>PBS Stream</display-name></channel>
-<channel id="TheCW.us"><display-name>The CW</display-name><display-name>CW</display-name></channel>
-<channel id="CoziTV.us"><display-name>Cozi TV</display-name><display-name>COZI TV</display-name></channel>
-<channel id="Grit.us"><display-name>Grit</display-name></channel>
-<channel id="Bounce.us"><display-name>Bounce</display-name><display-name>Bounce TV</display-name></channel>
-<channel id="CourtTV.us"><display-name>Court TV</display-name></channel>
-<channel id="PBSKids.us"><display-name>PBS Kids</display-name><display-name>PBS Kids Stream</display-name></channel>
-<channel id="ESPN.us"><display-name>ESPN</display-name><display-name>ESPN HD</display-name></channel>
-<channel id="ESPN2.us"><display-name>ESPN 2</display-name><display-name>ESPN2 HD</display-name></channel>
-<channel id="ESPN8TheOcho.us"><display-name>ESPN8: The Ocho</display-name><display-name>ESPN8 The Ocho</display-name></channel>
-<channel id="FoxSports1.us"><display-name>Fox Sports 1</display-name><display-name>FS1 HD</display-name></channel>
-<channel id="FoxSports2.us"><display-name>Fox Sports 2</display-name><display-name>FS2 HD</display-name></channel>
-<channel id="FoxSoccerPlus.us"><display-name>Fox Soccer Plus</display-name><display-name>Fox Soccer Plus HD</display-name></channel>
-<channel id="NFLNetwork.us"><display-name>NFL Network</display-name><display-name>NFL Network HD</display-name></channel>
-<channel id="NBATV.us"><display-name>NBA TV</display-name><display-name>NBA TV HD</display-name></channel>
-<channel id="MLBNetwork.us"><display-name>MLB Network</display-name><display-name>MLB Network HD</display-name></channel>
-<channel id="NHLNetwork.us"><display-name>NHL Network</display-name><display-name>NHL Network HD</display-name></channel>
-<channel id="GolfChannel.us"><display-name>Golf Channel</display-name><display-name>Golf Channel HD</display-name></channel>
-<channel id="TennisChannel.us"><display-name>Tennis Channel</display-name><display-name>Tennis Channel HD</display-name></channel>
-<channel id="SECNetwork.us"><display-name>SEC Network</display-name><display-name>SEC Network HD</display-name></channel>
-<channel id="BigTenNetwork.us"><display-name>Big Ten Network</display-name><display-name>Big Ten Network HD</display-name></channel>
-<channel id="ACCNetwork.us"><display-name>ACC Network</display-name></channel>
-<channel id="CBSSportsNetworkUSA.us"><display-name>CBS Sports Network</display-name><display-name>CBS Sports Network HD</display-name></channel>
-<channel id="NFLRedZone.us"><display-name>NFL RedZone</display-name><display-name>NFL RedZone HD</display-name></channel>
-<channel id="beINSportsUSA.us"><display-name>beIN Sports USA</display-name><display-name>beIN Sports USA HD</display-name></channel>
-<channel id="TNT.us"><display-name>TNT</display-name><display-name>TNT HD</display-name></channel>
-<channel id="TBS.us"><display-name>TBS</display-name><display-name>TBS HD</display-name></channel>
-<channel id="USANetwork.us"><display-name>USA Network</display-name><display-name>USA Network HD</display-name></channel>
-<channel id="FX.us"><display-name>FX</display-name><display-name>FX HD</display-name></channel>
-<channel id="FXX.us"><display-name>FXX</display-name><display-name>FXX HD</display-name></channel>
-<channel id="AMC.us"><display-name>AMC</display-name><display-name>AMC HD</display-name></channel>
-<channel id="Freeform.us"><display-name>Freeform</display-name><display-name>Freeform HD</display-name></channel>
-<channel id="SYFY.us"><display-name>SYFY</display-name><display-name>Syfy HD</display-name></channel>
-<channel id="Bravo.us"><display-name>Bravo</display-name><display-name>Bravo HD</display-name></channel>
-<channel id="E.us"><display-name>E!</display-name><display-name>E! Entertainment Television HD</display-name></channel>
-<channel id="ParamountNetwork.us"><display-name>Paramount Network</display-name><display-name>Paramount Network HD</display-name></channel>
-<channel id="ComedyCentral.us"><display-name>Comedy Central</display-name><display-name>Comedy Central HD</display-name></channel>
-<channel id="MTV.us"><display-name>MTV</display-name><display-name>MTV - Music Television HD</display-name></channel>
-<channel id="VH1.us"><display-name>VH1</display-name><display-name>VH1 HD</display-name></channel>
-<channel id="CMT.us"><display-name>CMT</display-name><display-name>CMT HD</display-name></channel>
-<channel id="BET.us"><display-name>BET</display-name><display-name>BET HD</display-name></channel>
-<channel id="OWN.us"><display-name>OWN</display-name><display-name>Oprah Winfrey Network HD</display-name></channel>
-<channel id="Lifetime.us"><display-name>Lifetime</display-name><display-name>Lifetime HD</display-name></channel>
-<channel id="HallmarkChannel.us"><display-name>Hallmark Channel</display-name><display-name>Hallmark Channel HD</display-name></channel>
-<channel id="HallmarkFamily.us"><display-name>Hallmark Family</display-name></channel>
-<channel id="HallmarkMystery.us"><display-name>Hallmark Mystery</display-name><display-name>Hallmark Mystery HD</display-name></channel>
-<channel id="OxygenTrueCrime.us"><display-name>Oxygen True Crime</display-name><display-name>Oxygen True Crime HD</display-name></channel>
-<channel id="truTV.us"><display-name>truTV</display-name><display-name>truTV HD</display-name></channel>
-<channel id="DiscoveryChannel.us"><display-name>Discovery Channel</display-name><display-name>Discovery Channel HD</display-name></channel>
-<channel id="Science.us"><display-name>Science</display-name><display-name>Science Channel HD</display-name></channel>
-<channel id="AnimalPlanet.us"><display-name>Animal Planet</display-name><display-name>Animal Planet HD</display-name></channel>
-<channel id="TLC.us"><display-name>TLC</display-name><display-name>TLC HD (US)</display-name></channel>
-<channel id="HGTV.us"><display-name>HGTV</display-name><display-name>Home and Garden Television HD</display-name></channel>
-<channel id="FoodNetwork.us"><display-name>Food Network</display-name><display-name>Food Network HD</display-name></channel>
-<channel id="TravelChannel.us"><display-name>Travel Channel</display-name><display-name>The Travel Channel HD</display-name></channel>
-<channel id="History.us"><display-name>History</display-name><display-name>History HD</display-name></channel>
-<channel id="AE.us"><display-name>A&amp;E</display-name><display-name>A and E HD East</display-name></channel>
-<channel id="InvestigationDiscovery.us"><display-name>Investigation Discovery</display-name><display-name>Investigation Discovery HD</display-name></channel>
-<channel id="NationalGeographic.us"><display-name>National Geographic</display-name><display-name>National Geographic HD</display-name></channel>
-<channel id="NationalGeographicWild.us"><display-name>National Geographic Wild</display-name><display-name>National Geographic Wild HD</display-name></channel>
-<channel id="Nickelodeon.us"><display-name>Nickelodeon</display-name><display-name>Nickelodeon HD</display-name></channel>
-<channel id="NickJr.us"><display-name>Nick Jr.</display-name><display-name>Nick Jr HD</display-name></channel>
-<channel id="DisneyChannel.us"><display-name>Disney Channel</display-name><display-name>Disney Channel HD</display-name></channel>
-<channel id="DisneyJunior.us"><display-name>Disney Junior</display-name><display-name>Disney Junior HD</display-name></channel>
-<channel id="DisneyXD.us"><display-name>Disney XD</display-name><display-name>Disney XD HD</display-name></channel>
-<channel id="CartoonNetwork.us"><display-name>Cartoon Network</display-name><display-name>Cartoon Network HD</display-name></channel>
-<channel id="AdultSwim.us"><display-name>Adult Swim</display-name><display-name>AdultSwim com Cartoon Network</display-name></channel>
-<channel id="HBO.us"><display-name>HBO</display-name><display-name>HBO East</display-name></channel>
-<channel id="HBO2.us"><display-name>HBO 2</display-name><display-name>HBO2 HD</display-name></channel>
-<channel id="HBOComedy.us"><display-name>HBO Comedy</display-name><display-name>HBO Comedy HD</display-name></channel>
-<channel id="HBOSignature.us"><display-name>HBO Signature</display-name><display-name>HBO Signature HD</display-name></channel>
-<channel id="HBOZone.us"><display-name>HBO Zone</display-name><display-name>HBO Zone HD</display-name></channel>
-<channel id="Showtime2.us"><display-name>Showtime 2</display-name><display-name>Showtime 2 HD</display-name></channel>
-<channel id="ShowtimeExtreme.us"><display-name>Showtime Extreme</display-name><display-name>Showtime Extreme HD</display-name></channel>
-<channel id="ShowtimeShowcase.us"><display-name>Showtime Showcase</display-name><display-name>Showtime Showcase HD</display-name></channel>
-<channel id="Starz.us"><display-name>Starz</display-name><display-name>Starz HD</display-name></channel>
-<channel id="StarzEdge.us"><display-name>Starz Edge</display-name><display-name>Starz Edge HD</display-name></channel>
-<channel id="StarzComedy.us"><display-name>Starz Comedy</display-name><display-name>Starz Comedy HD</display-name></channel>
-<channel id="StarzEncore.us"><display-name>Starz Encore</display-name><display-name>Starz Encore HD</display-name></channel>
-<channel id="Cinemax.us"><display-name>Cinemax</display-name><display-name>Cinemax HD</display-name></channel>
-<channel id="CinemaxAction.us"><display-name>Cinemax Action</display-name></channel>
-<channel id="Telemundo.us"><display-name>Telemundo</display-name><display-name>Telemundo Satellite Feed</display-name></channel>
-<channel id="Univision.us"><display-name>Univision</display-name><display-name>Univision Network HD</display-name></channel>
-<channel id="UniMas.us"><display-name>UniMás</display-name><display-name>UniMas</display-name></channel>
-<channel id="Galavision.us"><display-name>Galavisión</display-name><display-name>Galavision Cable Network HD</display-name></channel>
-<channel id="TUDN.us"><display-name>TUDN</display-name></channel>
-<channel id="FoxDeportes.us"><display-name>Fox Deportes</display-name><display-name>Fox Deportes HD</display-name></channel>
-<channel id="EstrellaTV.us"><display-name>Estrella TV</display-name></channel>
-<channel id="NBCUniverso.us"><display-name>NBC Universo</display-name><display-name>UNIVERSO HD</display-name></channel>
+<channel id="CNN.us"><display-name>CNN</display-name><display-name>CNN HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cnn-us.png" /></channel>
+<channel id="HLN.us"><display-name>HLN</display-name><display-name>HLN HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hln-us.png" /></channel>
+<channel id="FoxNewsChannel.us"><display-name>Fox News Channel</display-name><display-name>Fox News Channel HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fox-news-us.png" /></channel>
+<channel id="MSNBC.us"><display-name>MSNBC</display-name><display-name>MSNBC HD</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/7/7f/MSNBC_2023.svg" /></channel>
+<channel id="CNBC.us"><display-name>CNBC</display-name><display-name>CNBC HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cnbc-us.png" /></channel>
+<channel id="FoxBusinessNetwork.us"><display-name>Fox Business Network</display-name><display-name>Fox Business HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fox-business-us.png" /></channel>
+<channel id="BloombergTV.us"><display-name>Bloomberg TV</display-name><display-name>Bloomberg Business Television</display-name><icon src="https://i.imgur.com/OuogLHx.png" /></channel>
+<channel id="NewsNation.us"><display-name>NewsNation</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/NewsNation_logo.svg/500px-NewsNation_logo.svg.png" /></channel>
+<channel id="NewsmaxTV.us"><display-name>Newsmax TV</display-name><display-name>Newsmax TV HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/newsmax-tv-us.png" /></channel>
+<channel id="BBCAmerica.us"><display-name>BBC America</display-name><display-name>BBC America HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/bbc-america-us.png" /></channel>
+<channel id="ABCNewsLive.us"><display-name>ABC News Live</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/abc-news-live-us.png" /></channel>
+<channel id="CBSNews247.us"><display-name>CBS News 24/7</display-name><display-name>CBS News National Stream</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cbs-news-24-7-us.png" /></channel>
+<channel id="TheWeatherChannel.us"><display-name>The Weather Channel</display-name><display-name>The Weather Channel HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/weather-channel-us.png" /></channel>
+<channel id="ABC.us"><display-name>ABC</display-name><display-name>ABC National Feed</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/abc-us.png" /></channel>
+<channel id="CBS.us"><display-name>CBS</display-name><display-name>CBS Streaming SD East feed</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/CBS_logo.svg/500px-CBS_logo.svg.png" /></channel>
+<channel id="NBC.us"><display-name>NBC</display-name><display-name>NBC East Stream</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nbc-us.png" /></channel>
+<channel id="PBS.us"><display-name>PBS</display-name><display-name>PBS Stream</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/pbs-us.png" /></channel>
+<channel id="TheCW.us"><display-name>The CW</display-name><display-name>CW</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/the-cw-us.png" /></channel>
+<channel id="CoziTV.us"><display-name>Cozi TV</display-name><display-name>COZI TV</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cozi-tv-us.png" /></channel>
+<channel id="Grit.us"><display-name>Grit</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/grit-us.png" /></channel>
+<channel id="Bounce.us"><display-name>Bounce</display-name><display-name>Bounce TV</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/bounce-us.png" /></channel>
+<channel id="CourtTV.us"><display-name>Court TV</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/court-tv-us.png" /></channel>
+<channel id="PBSKids.us"><display-name>PBS Kids</display-name><display-name>PBS Kids Stream</display-name><icon src="https://i.imgur.com/fg8c9WK.png" /></channel>
+<channel id="ESPN.us"><display-name>ESPN</display-name><display-name>ESPN HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/espn-us.png" /></channel>
+<channel id="ESPN2.us"><display-name>ESPN 2</display-name><display-name>ESPN2 HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/espn-2-us.png" /></channel>
+<channel id="ESPN8TheOcho.us"><display-name>ESPN8: The Ocho</display-name><display-name>ESPN8 The Ocho</display-name><icon src="https://images.fubo.tv/channel-config-ui/station-logos/on-dark/espn_8_the_ocho_bw.png" /></channel>
+<channel id="FoxSports1.us"><display-name>Fox Sports 1</display-name><display-name>FS1 HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fox-sports-1-us.png" /></channel>
+<channel id="FoxSports2.us"><display-name>Fox Sports 2</display-name><display-name>FS2 HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fox-sports-2-us.png" /></channel>
+<channel id="FoxSoccerPlus.us"><display-name>Fox Soccer Plus</display-name><display-name>Fox Soccer Plus HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fox-soccer-plus-us.png" /></channel>
+<channel id="NFLNetwork.us"><display-name>NFL Network</display-name><display-name>NFL Network HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nfl-network-us.png" /></channel>
+<channel id="NBATV.us"><display-name>NBA TV</display-name><display-name>NBA TV HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-tv-us.png" /></channel>
+<channel id="MLBNetwork.us"><display-name>MLB Network</display-name><display-name>MLB Network HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/mlb-network-us.png" /></channel>
+<channel id="NHLNetwork.us"><display-name>NHL Network</display-name><display-name>NHL Network HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nhl-network-us.png" /></channel>
+<channel id="GolfChannel.us"><display-name>Golf Channel</display-name><display-name>Golf Channel HD</display-name><icon src="https://i.imgur.com/Lgux6Ik.png" /></channel>
+<channel id="TennisChannel.us"><display-name>Tennis Channel</display-name><display-name>Tennis Channel HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/tennis-channel-us.png" /></channel>
+<channel id="SECNetwork.us"><display-name>SEC Network</display-name><display-name>SEC Network HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/sec-network-us.png" /></channel>
+<channel id="BigTenNetwork.us"><display-name>Big Ten Network</display-name><display-name>Big Ten Network HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/big-ten-network-us.png" /></channel>
+<channel id="ACCNetwork.us"><display-name>ACC Network</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/acc-network-us.png" /></channel>
+<channel id="CBSSportsNetworkUSA.us"><display-name>CBS Sports Network</display-name><display-name>CBS Sports Network HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cbs-sports-network-us.png" /></channel>
+<channel id="NFLRedZone.us"><display-name>NFL RedZone</display-name><display-name>NFL RedZone HD</display-name><icon src="https://i.imgur.com/5lPqQj5.png" /></channel>
+<channel id="beINSportsUSA.us"><display-name>beIN Sports USA</display-name><display-name>beIN Sports USA HD</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/BeIN_Sports_logo_%28vertical_version%29.svg/500px-BeIN_Sports_logo_%28vertical_version%29.svg.png" /></channel>
+<channel id="TNT.us"><display-name>TNT</display-name><display-name>TNT HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/tnt-us.png" /></channel>
+<channel id="TBS.us"><display-name>TBS</display-name><display-name>TBS HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/tbs-us.png" /></channel>
+<channel id="USANetwork.us"><display-name>USA Network</display-name><display-name>USA Network HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/usa-us.png" /></channel>
+<channel id="FX.us"><display-name>FX</display-name><display-name>FX HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fx-us.png" /></channel>
+<channel id="FXX.us"><display-name>FXX</display-name><display-name>FXX HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/fxx-us.png" /></channel>
+<channel id="AMC.us"><display-name>AMC</display-name><display-name>AMC HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/amc-us.png" /></channel>
+<channel id="Freeform.us"><display-name>Freeform</display-name><display-name>Freeform HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/freeform-us.png" /></channel>
+<channel id="SYFY.us"><display-name>SYFY</display-name><display-name>Syfy HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/syfy-us.png" /></channel>
+<channel id="Bravo.us"><display-name>Bravo</display-name><display-name>Bravo HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/bravo-us.png" /></channel>
+<channel id="E.us"><display-name>E!</display-name><display-name>E! Entertainment Television HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/e-entertainment-us.png" /></channel>
+<channel id="ParamountNetwork.us"><display-name>Paramount Network</display-name><display-name>Paramount Network HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/paramount-network-us.png" /></channel>
+<channel id="ComedyCentral.us"><display-name>Comedy Central</display-name><display-name>Comedy Central HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/comedy-central-us.png" /></channel>
+<channel id="MTV.us"><display-name>MTV</display-name><display-name>MTV - Music Television HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/mtv-us.png" /></channel>
+<channel id="VH1.us"><display-name>VH1</display-name><display-name>VH1 HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/vh1-us.png" /></channel>
+<channel id="CMT.us"><display-name>CMT</display-name><display-name>CMT HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cmt-us.png" /></channel>
+<channel id="BET.us"><display-name>BET</display-name><display-name>BET HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/bet-us.png" /></channel>
+<channel id="OWN.us"><display-name>OWN</display-name><display-name>Oprah Winfrey Network HD</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/OWN_2011_logo.svg/960px-OWN_2011_logo.svg.png" /></channel>
+<channel id="Lifetime.us"><display-name>Lifetime</display-name><display-name>Lifetime HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/lifetime-us.png" /></channel>
+<channel id="HallmarkChannel.us"><display-name>Hallmark Channel</display-name><display-name>Hallmark Channel HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hallmark-channel-us.png" /></channel>
+<channel id="HallmarkFamily.us"><display-name>Hallmark Family</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hallmark-family-us.png" /></channel>
+<channel id="HallmarkMystery.us"><display-name>Hallmark Mystery</display-name><display-name>Hallmark Mystery HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hallmark-mystery-us.png" /></channel>
+<channel id="OxygenTrueCrime.us"><display-name>Oxygen True Crime</display-name><display-name>Oxygen True Crime HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/oxygen-true-crime-us.png" /></channel>
+<channel id="truTV.us"><display-name>truTV</display-name><display-name>truTV HD</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/TruTV_2014.svg/960px-TruTV_2014.svg.png" /></channel>
+<channel id="DiscoveryChannel.us"><display-name>Discovery Channel</display-name><display-name>Discovery Channel HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/discovery-channel-us.png" /></channel>
+<channel id="Science.us"><display-name>Science</display-name><display-name>Science Channel HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/discovery-science-us.png" /></channel>
+<channel id="AnimalPlanet.us"><display-name>Animal Planet</display-name><display-name>Animal Planet HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/animal-planet-us.png" /></channel>
+<channel id="TLC.us"><display-name>TLC</display-name><display-name>TLC HD (US)</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/tlc-us.png" /></channel>
+<channel id="HGTV.us"><display-name>HGTV</display-name><display-name>Home and Garden Television HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hgtv-us.png" /></channel>
+<channel id="FoodNetwork.us"><display-name>Food Network</display-name><display-name>Food Network HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/food-network-us.png" /></channel>
+<channel id="TravelChannel.us"><display-name>Travel Channel</display-name><display-name>The Travel Channel HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/travel-channel-us.png" /></channel>
+<channel id="History.us"><display-name>History</display-name><display-name>History HD</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" /></channel>
+<channel id="AE.us"><display-name>A&amp;E</display-name><display-name>A and E HD East</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/a-and-e-us.png" /></channel>
+<channel id="InvestigationDiscovery.us"><display-name>Investigation Discovery</display-name><display-name>Investigation Discovery HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/investigation-discovery-us.png" /></channel>
+<channel id="NationalGeographic.us"><display-name>National Geographic</display-name><display-name>National Geographic HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/national-geographic-us.png" /></channel>
+<channel id="NationalGeographicWild.us"><display-name>National Geographic Wild</display-name><display-name>National Geographic Wild HD</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png" /></channel>
+<channel id="Nickelodeon.us"><display-name>Nickelodeon</display-name><display-name>Nickelodeon HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nickelodeon-us.png" /></channel>
+<channel id="NickJr.us"><display-name>Nick Jr.</display-name><display-name>Nick Jr HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nick-jr-us.png" /></channel>
+<channel id="DisneyChannel.us"><display-name>Disney Channel</display-name><display-name>Disney Channel HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/disney-channel-us.png" /></channel>
+<channel id="DisneyJunior.us"><display-name>Disney Junior</display-name><display-name>Disney Junior HD</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/2024_Disney_Jr._Logo.svg/960px-2024_Disney_Jr._Logo.svg.png" /></channel>
+<channel id="DisneyXD.us"><display-name>Disney XD</display-name><display-name>Disney XD HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/disney-xd-us.png" /></channel>
+<channel id="CartoonNetwork.us"><display-name>Cartoon Network</display-name><display-name>Cartoon Network HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cartoon-network-us.png" /></channel>
+<channel id="AdultSwim.us"><display-name>Adult Swim</display-name><display-name>AdultSwim com Cartoon Network</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/adult-swim-us.png" /></channel>
+<channel id="HBO.us"><display-name>HBO</display-name><display-name>HBO East</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hbo-us.png" /></channel>
+<channel id="HBO2.us"><display-name>HBO 2</display-name><display-name>HBO2 HD</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/HBO_2_%282014%29.svg/960px-HBO_2_%282014%29.svg.png" /></channel>
+<channel id="HBOComedy.us"><display-name>HBO Comedy</display-name><display-name>HBO Comedy HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/hbo-comedy-us.png" /></channel>
+<channel id="HBOSignature.us"><display-name>HBO Signature</display-name><display-name>HBO Signature HD</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/HBO_Signature_%282014%29.svg/960px-HBO_Signature_%282014%29.svg.png" /></channel>
+<channel id="HBOZone.us"><display-name>HBO Zone</display-name><display-name>HBO Zone HD</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/HBO_Zone_%282014%29.svg/960px-HBO_Zone_%282014%29.svg.png" /></channel>
+<channel id="Showtime2.us"><display-name>Showtime 2</display-name><display-name>Showtime 2 HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/showtime-2-us.png" /></channel>
+<channel id="ShowtimeExtreme.us"><display-name>Showtime Extreme</display-name><display-name>Showtime Extreme HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/showtime-extreme-us.png" /></channel>
+<channel id="ShowtimeShowcase.us"><display-name>Showtime Showcase</display-name><display-name>Showtime Showcase HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/showtime-showcase-us.png" /></channel>
+<channel id="Starz.us"><display-name>Starz</display-name><display-name>Starz HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-us.png" /></channel>
+<channel id="StarzEdge.us"><display-name>Starz Edge</display-name><display-name>Starz Edge HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-edge-us.png" /></channel>
+<channel id="StarzComedy.us"><display-name>Starz Comedy</display-name><display-name>Starz Comedy HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-comedy-us.png" /></channel>
+<channel id="StarzEncore.us"><display-name>Starz Encore</display-name><display-name>Starz Encore HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/starz-encore-us.png" /></channel>
+<channel id="Cinemax.us"><display-name>Cinemax</display-name><display-name>Cinemax HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cinemax-us.png" /></channel>
+<channel id="CinemaxAction.us"><display-name>Cinemax Action</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cinemax-action-us.png" /></channel>
+<channel id="Telemundo.us"><display-name>Telemundo</display-name><display-name>Telemundo Satellite Feed</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/telemundo-us.png" /></channel>
+<channel id="Univision.us"><display-name>Univision</display-name><display-name>Univision Network HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/univision-us.png" /></channel>
+<channel id="UniMas.us"><display-name>UniMás</display-name><display-name>UniMas</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/unimas-us.png" /></channel>
+<channel id="Galavision.us"><display-name>Galavisión</display-name><display-name>Galavision Cable Network HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/galavision-us.png" /></channel>
+<channel id="TUDN.us"><display-name>TUDN</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/tudn-us.png" /></channel>
+<channel id="FoxDeportes.us"><display-name>Fox Deportes</display-name><display-name>Fox Deportes HD</display-name><icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/FOX_Deportes_logo.png/960px-FOX_Deportes_logo.png" /></channel>
+<channel id="EstrellaTV.us"><display-name>Estrella TV</display-name><icon src="https://i.imgur.com/IZxjnyp.png" /></channel>
+<channel id="NBCUniverso.us"><display-name>NBC Universo</display-name><display-name>UNIVERSO HD</display-name><icon src="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nbc-universo-us.png" /></channel>
 <programme channel="ABC.us" start="20261212000000 +0000" stop="20261212010000 +0000">
     <title lang="zh">The View</title>
     <desc>Actor Simu Liu; 12 Days of Holidays.</desc>

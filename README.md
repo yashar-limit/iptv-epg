@@ -1,6 +1,6 @@
 # EPG کانال‌های آمریکا برای IPTV
 
-فایل راهنمای برنامه‌ها (EPG) به فرمت **XMLTV** برای کانال‌های آمریکایی، آماده برای استفادهٔ خارجی در پلیرهای IPTV (TiviMate، OTT Navigator، IPTV Smarters و ...).
+فایل راهنمای برنامه‌ها (EPG) به فرمت **XMLTV** برای کانال‌های آمریکایی، همراه با **لوگوی کانال‌ها (picon)**، آماده برای استفادهٔ خارجی در پلیرهای IPTV (TiviMate، OTT Navigator، IPTV Smarters و ...).
 
 شناسهٔ هر کانال با استاندارد [iptv-org](https://github.com/iptv-org) یکی است (مثل `CNN.us`، `ESPN.us`، `HBO.us`)، بنابراین با پلی‌لیست‌های رایج آمریکا و سرویس‌های EPG هم‌خوان است. اگر پلی‌لیست شما `tvg-id` نداشته باشد، پلیر از روی نام کانال تطبیق می‌دهد.
 
@@ -85,6 +85,17 @@ python3 build_epg.py --all      # همهٔ کانال‌های قابل تطبی
 grep -o '<display-name[^>]*>[^<]*' .cache/epg_US.xml | sed 's/.*>//' | sort -u | less
 ```
 
+## لوگوی کانال‌ها (picon)
+
+برای هر کانال یک عنصر `<icon src="...">` در خروجی XMLTV اضافه می‌شود. منبع لوگو به این ترتیب انتخاب می‌شود:
+
+1. فیلد `logo` در `channels.json` (آدرس کامل یا فقط نام فایل از مخزن tv-logos، مثل `"logo": "cnn-us.png"`)
+2. مخزن [tv-logo/tv-logos](https://github.com/tv-logo/tv-logos) (بخش آمریکا)
+3. لوگوی پلی‌لیست iptv-org
+4. لوگوی `logos.json` در iptv-org
+
+برای غیرفعال کردن لوگوها: `--no-icons`.
+
 ## گزینه‌ها
 
 | گزینه | کار |
@@ -95,6 +106,7 @@ grep -o '<display-name[^>]*>[^<]*' .cache/epg_US.xml | sed 's/.*>//' | sort -u |
 | `--source-file FILE` | ساخت از یک فایل XMLTV محلی |
 | `--out FILE` | مسیر خروجی |
 | `--no-gz` | بدون ساخت نسخهٔ فشرده |
+| `--no-icons` | بدون لوگوی کانال |
 
 ## محدودیت‌ها
 

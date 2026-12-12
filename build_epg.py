@@ -23,6 +23,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -34,6 +35,10 @@ OUT_DIR = os.path.join(HERE, "output")
 
 SOURCE_URL = "https://epg.pw/xmltv/epg_US.xml"
 IPTV_ORG_CHANNELS = "https://iptv-org.github.io/api/channels.json"
+IPTV_ORG_US_M3U = "https://iptv-org.github.io/iptv/countries/us.m3u"
+IPTV_ORG_LOGOS = "https://iptv-org.github.io/api/logos.json"
+TVLOGOS_LIST_URL = "https://api.github.com/repos/tv-logo/tv-logos/contents/countries/united-states"
+TVLOGOS_RAW_BASE = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/"
 
 CACHE_MAX_AGE = 12 * 3600  # seconds
 
@@ -80,6 +85,29 @@ def norm_name(s):
     return " ".join(s.split())
 
 
+def slug_variants(name):
+    """Channel name -> candidate tv-logos file slugs (without -us.png)."""
+    n = unicodedata.normalize("NFKD", name.lower())
+    n = "".join(c for c in n if not unicodedata.combining(c))
+    n = n.replace("&", " and ")
+    n = re.sub(r"[^a-z0-9]+", " ", n).strip()
+    toks = n.split()
+    out = []
+
+    def add(t):
+        s = "-".join(t)
+        if s and s not in out:
+            out.append(s)
+
+    add(toks)
+    if toks and toks[0] == "the":
+        add(toks[1:])
+    for drop in ("channel", "network", "television", "tv"):
+        if toks and toks[-1] == drop:
+            add(toks[:-1])
+    return out
+
+
 def utc_key(t):
     """'20261212183000 +0000' -> '20261212183000' (UTC, sortable)."""
     if not t:
@@ -123,6 +151,7 @@ def load_targets(config_path):
             {
                 "id": tid,
                 "name": e["name"],
+                "logo": e.get("logo"),
                 "patterns": [re.compile(p) for p in e.get("match", [])],
                 "norm": norm_name(e["name"]),
             }
@@ -136,6 +165,71 @@ def load_iptv_org_us():
     download(IPTV_ORG_CHANNELS, dest)
     data = json.load(open(dest, encoding="utf-8"))
     return [(c["id"], c["name"]) for c in data if c.get("country") == "US"]
+
+
+# --------------------------------------------------------------------------
+# channel logos (picons)
+# --------------------------------------------------------------------------
+def load_logo_sources():
+    """Load logo indexes: tv-logos filenames, playlist logos, iptv-org logos."""
+    tv_index = set()
+    try:
+        dest = download(TVLOGOS_LIST_URL, os.path.join(CACHE_DIR, "tvlogos-us.json"))
+        data = json.load(open(dest, encoding="utf-8"))
+        tv_index = {x["name"] for x in data if x.get("name", "").endswith(".png")}
+        log(f"tv-logos: {len(tv_index)} US logos")
+    except Exception as e:  # noqa: BLE001 - logos are optional
+        log(f"warning: tv-logos index unavailable: {e}")
+
+    m3u_logos = {}
+    try:
+        dest = download(IPTV_ORG_US_M3U, os.path.join(CACHE_DIR, "us.m3u"))
+        best = {}
+        for line in open(dest, encoding="utf-8", errors="ignore"):
+            m = re.search(r'tvg-id="([^"]+)" tvg-logo="([^"]+)"', line)
+            if not m:
+                continue
+            tid, logo = m.group(1), m.group(2)
+            cid, _, feed = tid.partition("@")
+            score = 3 if not feed else (2 if feed.lower() in ("east", "hd", "sd") else 1)
+            if cid not in best or score > best[cid][0]:
+                best[cid] = (score, logo)
+        m3u_logos = {k: v[1] for k, v in best.items()}
+    except Exception as e:  # noqa: BLE001
+        log(f"warning: playlist logos unavailable: {e}")
+
+    api_logos = {}
+    try:
+        dest = download(IPTV_ORG_LOGOS, os.path.join(CACHE_DIR, "logos.json"))
+        best = {}
+        for l in json.load(open(dest, encoding="utf-8")):
+            cid = l.get("channel")
+            if not cid or not l.get("url"):
+                continue
+            score = (
+                bool(l.get("in_use")),
+                l.get("format") == "PNG",
+                (l.get("width") or 0) * (l.get("height") or 0),
+            )
+            if cid not in best or score > best[cid][0]:
+                best[cid] = (score, l["url"])
+        api_logos = {k: v[1] for k, v in best.items()}
+    except Exception as e:  # noqa: BLE001
+        log(f"warning: iptv-org logos unavailable: {e}")
+
+    return tv_index, m3u_logos, api_logos
+
+
+def resolve_logo(target, tv_index, m3u_logos, api_logos):
+    """Pick the best picon for a channel: manual > tv-logos > playlist > api."""
+    custom = target.get("logo")
+    if custom:
+        return custom if custom.startswith("http") else TVLOGOS_RAW_BASE + custom
+    for slug in slug_variants(target["name"]):
+        for cand in (slug + "-us.png", slug + ".png"):
+            if cand in tv_index:
+                return TVLOGOS_RAW_BASE + cand
+    return m3u_logos.get(target["id"]) or api_logos.get(target["id"])
 
 
 # --------------------------------------------------------------------------
@@ -234,18 +328,20 @@ def esc_time(t):
 
 
 def write_xmltv(path, channels, programmes):
-    """channels: [(id, name, alt_name)], programmes: [(id, element)] sorted."""
+    """channels: [(id, name, alt_name, logo)], programmes: [(id, element)] sorted."""
     with open(path, "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
         f.write(
             '<tv generator-info-name="us-epg-builder" '
             'source-info-name="epg.pw" source-info-url="https://epg.pw">\n'
         )
-        for cid, name, alt in channels:
+        for cid, name, alt, logo in channels:
             ce = ET.Element("channel", {"id": cid})
             ET.SubElement(ce, "display-name").text = name
             if alt and alt != name:
                 ET.SubElement(ce, "display-name").text = alt
+            if logo:
+                ET.SubElement(ce, "icon", {"src": logo})
             f.write(ET.tostring(ce, encoding="unicode") + "\n")
         for _cid, el in programmes:
             f.write(ET.tostring(el, encoding="unicode") + "\n")
@@ -262,10 +358,15 @@ def main():
     ap.add_argument("--all", action="store_true", help="add all auto-matched iptv-org channels")
     ap.add_argument("--refresh", action="store_true", help="force re-download")
     ap.add_argument("--no-gz", action="store_true", help="do not write the .gz copy")
+    ap.add_argument("--no-icons", action="store_true", help="do not add channel logos (picons)")
     args = ap.parse_args()
 
     targets = load_targets(args.config)
     log(f"loaded {len(targets)} channels from {args.config}")
+
+    tv_index, m3u_logos, api_logos = (set(), {}, {})
+    if not args.no_icons:
+        tv_index, m3u_logos, api_logos = load_logo_sources()
 
     auto_map = None
     if args.all:
@@ -343,9 +444,15 @@ def main():
                 report.append(f"MISSING  {tid:28s} {t['name']}  (no programmes)")
             continue
         plist.sort(key=lambda x: x[0])
-        channels_out.append((tid, t["name"], alt))
+        logo = None
+        if not args.no_icons:
+            logo = resolve_logo(t, tv_index, m3u_logos, api_logos)
+        channels_out.append((tid, t["name"], alt, logo))
         programmes_out.extend((tid, el) for _, el in plist)
-        report.append(f"OK       {tid:28s} <- {alt}  ({len(plist)} programmes)")
+        report.append(
+            f"OK       {tid:28s} <- {alt}  ({len(plist)} programmes)"
+            + ("" if logo else "  [no logo]")
+        )
 
     # keep channels and programmes grouped per channel, channels first
     programmes_out.sort(key=lambda x: (x[0], utc_key(x[1].get("start", ""))))
