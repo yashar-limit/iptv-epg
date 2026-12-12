@@ -17,6 +17,7 @@ Usage:
 """
 
 import argparse
+import copy
 import gzip
 import json
 import os
@@ -159,12 +160,104 @@ def load_targets(config_path):
     return targets
 
 
-def load_iptv_org_us():
-    """Return list of (id, name) for US channels from iptv-org (--all mode)."""
+def load_iptv_org_channels():
+    """Return the full iptv-org channel list (id, name, country)."""
     dest = os.path.join(CACHE_DIR, "iptv-org_channels.json")
     download(IPTV_ORG_CHANNELS, dest)
-    data = json.load(open(dest, encoding="utf-8"))
-    return [(c["id"], c["name"]) for c in data if c.get("country") == "US"]
+    return json.load(open(dest, encoding="utf-8"))
+
+
+def load_iptv_org_us():
+    """Return list of (id, name) for US channels from iptv-org (--all mode)."""
+    return [(c["id"], c["name"]) for c in load_iptv_org_channels() if c.get("country") == "US"]
+
+
+def unique_slug(name, seen):
+    base = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "channel"
+    slug = base
+    i = 2
+    while slug in seen:
+        slug = f"{base}-{i}"
+        i += 1
+    return slug
+
+
+def parse_playlist(path_or_url):
+    """Parse an M3U/M3U8 playlist into a list of channel entries."""
+    if path_or_url.startswith(("http://", "https://")):
+        path = download(path_or_url, os.path.join(CACHE_DIR, "playlist.m3u"))
+    else:
+        path = path_or_url
+    entries = []
+    pending = None
+    with open(path, encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith("#EXTINF:"):
+                after = re.sub(r"^\s*-?\d+(?:\.\d+)?", "", line[len("#EXTINF:"):])
+                attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', after))
+                m = re.match(r'^\s*(?:[\w-]+="[^"]*"\s*)*,(.*)$', after)
+                name = m.group(1).strip() if m else attrs.get("tvg-name", "")
+                pending = {
+                    "tvg_id": attrs.get("tvg-id", ""),
+                    "tvg_name": attrs.get("tvg-name", ""),
+                    "tvg_logo": attrs.get("tvg-logo", ""),
+                    "name": name,
+                }
+            elif line and not line.startswith("#") and pending is not None:
+                pending["url"] = line
+                entries.append(pending)
+                pending = None
+    return entries
+
+
+def build_playlist_targets(entries, iptv_names):
+    """Turn playlist entries into EPG targets keyed by the playlist's own tvg-id.
+
+    Returns (targets, auto_map) where auto_map maps normalised names to ids.
+    """
+    targets = []
+    norm_map = defaultdict(list)
+    seen_ids = set()
+    for e in entries:
+        primary = e["tvg_name"] or e["name"]
+        if not primary:
+            continue
+        if e["tvg_id"]:
+            tid = e["tvg_id"]
+        else:
+            tid = unique_slug(primary, seen_ids)
+        if tid in seen_ids:
+            continue
+        seen_ids.add(tid)
+
+        candidates = []
+        if e["tvg_id"]:
+            base = e["tvg_id"].split("@")[0]
+            if base in iptv_names:
+                candidates.append(iptv_names[base])
+        for n in (e["tvg_name"], e["name"]):
+            if n:
+                candidates.append(n)
+        norms = []
+        for n in candidates:
+            nn = norm_name(n)
+            if nn and nn not in norms:
+                norms.append(nn)
+        if not norms:
+            continue
+        targets.append(
+            {
+                "id": tid,
+                "name": primary,
+                "logo": e["tvg_logo"] or None,
+                "patterns": [],
+                "norm": norms[0],
+            }
+        )
+        for nn in norms:
+            norm_map[nn].append(tid)
+    return targets, dict(norm_map)
 
 
 # --------------------------------------------------------------------------
@@ -353,26 +446,45 @@ def main():
     ap.add_argument("--config", default=os.path.join(HERE, "channels.json"))
     ap.add_argument("--source-url", default=SOURCE_URL)
     ap.add_argument("--source-file", help="use a local XMLTV file instead of downloading")
-    ap.add_argument("--out", default=os.path.join(OUT_DIR, "us_epg.xml"))
+    ap.add_argument("--out", default=None)
     ap.add_argument("--days", type=int, default=0, help="keep only the next N days")
     ap.add_argument("--all", action="store_true", help="add all auto-matched iptv-org channels")
+    ap.add_argument(
+        "--playlist",
+        metavar="FILE_OR_URL",
+        help="build EPG for every channel of an M3U playlist, keyed by its tvg-id",
+    )
     ap.add_argument("--refresh", action="store_true", help="force re-download")
     ap.add_argument("--no-gz", action="store_true", help="do not write the .gz copy")
     ap.add_argument("--no-icons", action="store_true", help="do not add channel logos (picons)")
     args = ap.parse_args()
-
-    targets = load_targets(args.config)
-    log(f"loaded {len(targets)} channels from {args.config}")
+    if args.all and args.playlist:
+        ap.error("--all and --playlist cannot be combined")
+    if not args.out:
+        args.out = os.path.join(
+            OUT_DIR, "us_epg_playlist.xml" if args.playlist else "us_epg.xml"
+        )
 
     tv_index, m3u_logos, api_logos = (set(), {}, {})
     if not args.no_icons:
         tv_index, m3u_logos, api_logos = load_logo_sources()
 
     auto_map = None
-    if args.all:
-        iptv = add_all_targets(targets)
-        auto_map = build_auto_map(targets, iptv)
-        log(f"--all: {len(targets)} targets, auto-map covers {len(auto_map)} names")
+    if args.playlist:
+        entries = parse_playlist(args.playlist)
+        iptv_names = {c["id"]: c["name"] for c in load_iptv_org_channels()}
+        targets, auto_map = build_playlist_targets(entries, iptv_names)
+        log(
+            f"playlist: {len(entries)} entries -> {len(targets)} targets, "
+            f"auto-map covers {len(auto_map)} names"
+        )
+    else:
+        targets = load_targets(args.config)
+        log(f"loaded {len(targets)} channels from {args.config}")
+        if args.all:
+            iptv = add_all_targets(targets)
+            auto_map = build_auto_map(targets, iptv)
+            log(f"--all: {len(targets)} targets, auto-map covers {len(auto_map)} names")
 
     if args.source_file:
         source = args.source_file
@@ -397,11 +509,12 @@ def main():
 
     chosen = {}
     used = set()
+    allow_reuse = bool(args.playlist)  # several playlist ids may share one feed
     order = [t["id"] for t in targets]
     for tid in order:
         best = None
         for sid in candidates.get(tid, []):
-            if sid in used:
+            if sid in used and not allow_reuse:
                 continue
             score = src_score(source_channels[sid], len(progs[sid]))
             if best is None or score > best[0]:
@@ -418,12 +531,13 @@ def main():
     missing = []
 
     auto_missing = 0
+    report_all_missing = bool(args.playlist)
     for t in targets:
         tid = t["id"]
         sid = chosen.get(tid)
         if not sid:
             missing.append(tid)
-            if t["patterns"]:
+            if t["patterns"] or report_all_missing:
                 report.append(f"MISSING  {tid:28s} {t['name']}  (no source feed)")
             else:
                 auto_missing += 1
@@ -436,11 +550,13 @@ def main():
             if key in seen_prog:
                 continue
             seen_prog.add(key)
+            if allow_reuse:
+                el = copy.deepcopy(el)
             el.set("channel", tid)
             plist.append((utc_key(start), el))
         if not plist:
             missing.append(tid)
-            if t["patterns"]:
+            if t["patterns"] or report_all_missing:
                 report.append(f"MISSING  {tid:28s} {t['name']}  (no programmes)")
             continue
         plist.sort(key=lambda x: x[0])
@@ -470,7 +586,10 @@ def main():
                 fout.write(chunk)
         log(f"wrote {args.out}.gz ({os.path.getsize(args.out + '.gz') / 1e6:.2f} MB)")
 
-    report_path = os.path.join(os.path.dirname(os.path.abspath(args.out)), "mapping_report.txt")
+    report_path = os.path.join(
+        os.path.dirname(os.path.abspath(args.out)),
+        "playlist_report.txt" if args.playlist else "mapping_report.txt",
+    )
     with open(report_path, "w", encoding="utf-8") as f:
         f.write("\n".join(report) + "\n")
         if auto_missing:

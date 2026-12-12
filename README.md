@@ -85,6 +85,20 @@ python3 build_epg.py --all      # همهٔ کانال‌های قابل تطبی
 grep -o '<display-name[^>]*>[^<]*' .cache/epg_US.xml | sed 's/.*>//' | sort -u | less
 ```
 
+## ساخت EPG از پلی‌لیست خودتان
+
+اگر پلی‌لیست M3U دارید (فایل یا URL)، برای همهٔ کانال‌های آن EPG بسازید:
+
+```bash
+python3 build_epg.py --playlist /path/to/playlist.m3u
+python3 build_epg.py --playlist "https://example.com/playlist.m3u8"
+```
+
+- شناسهٔ هر کانال در خروجی دقیقاً برابر `tvg-id` پلی‌لیست شماست (`ABC.us@East`، `CNN.us@HD` و ...) تا پلیر بدون تنظیم اضافه تطبیق دهد.
+- لوگو از `tvg-logo` همان پلی‌لیست برداشته می‌شود.
+- اگر کانالی `tvg-id` نداشته باشد، شناسه از روی نام ساخته می‌شود و تطبیق با نام انجام می‌گیرد.
+- خروجی در `output/us_epg_playlist.xml` و گزارش در `output/playlist_report.txt` نوشته می‌شود (کانال‌های بدون داده با `MISSING` مشخص می‌شوند).
+
 ## لوگوی کانال‌ها (picon)
 
 برای هر کانال یک عنصر `<icon src="...">` در خروجی XMLTV اضافه می‌شود. منبع لوگو به این ترتیب انتخاب می‌شود:
@@ -103,6 +117,7 @@ grep -o '<display-name[^>]*>[^<]*' .cache/epg_US.xml | sed 's/.*>//' | sort -u |
 | `--refresh` | دانلود مجدد سورس |
 | `--days N` | فقط N روز آینده |
 | `--all` | همهٔ کانال‌های آمریکایی iptv-org که به‌صورت خودکار تطبیق می‌خورند |
+| `--playlist FILE_OR_URL` | ساخت EPG برای همهٔ کانال‌های یک پلی‌لیست M3U با شناسه‌های خود پلی‌لیست |
 | `--source-file FILE` | ساخت از یک فایل XMLTV محلی |
 | `--out FILE` | مسیر خروجی |
 | `--no-gz` | بدون ساخت نسخهٔ فشرده |
