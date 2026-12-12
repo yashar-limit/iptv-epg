@@ -181,6 +181,18 @@ def xmltv_time_to_dt(t):
     return dt
 
 
+def shift_xmltv_time(t, hours):
+    """Shift an XMLTV timestamp by a number of hours, keeping its offset."""
+    if not t or not hours:
+        return t
+    parts = t.split()
+    dt = datetime.strptime(parts[0], "%Y%m%d%H%M%S") + timedelta(hours=hours)
+    out = dt.strftime("%Y%m%d%H%M%S")
+    if len(parts) > 1:
+        out += " " + parts[1]
+    return out
+
+
 # --------------------------------------------------------------------------
 # channel config
 # --------------------------------------------------------------------------
@@ -458,7 +470,14 @@ def source_country(path):
 
 
 def parse_source(
-    path, targets, auto_map, days, prefix_match=False, alias_norms=None, curated_targets=None
+    path,
+    targets,
+    auto_map,
+    days,
+    prefix_match=False,
+    alias_norms=None,
+    curated_targets=None,
+    time_offset=0.0,
 ):
     """Stream the XMLTV source and collect matching channels/programmes.
 
@@ -542,6 +561,9 @@ def parse_source(
             sid = el.get("channel")
             if sid in source_matches:
                 el.tail = None
+                if time_offset:
+                    el.set("start", shift_xmltv_time(el.get("start"), time_offset))
+                    el.set("stop", shift_xmltv_time(el.get("stop"), time_offset))
                 if days:
                     start = el.get("start")
                     if start and not (now - timedelta(hours=2) <= xmltv_time_to_dt(start) <= horizon):
@@ -620,6 +642,13 @@ def main():
     ap.add_argument("--source-file", help="use a local XMLTV file instead of downloading")
     ap.add_argument("--out", default=None)
     ap.add_argument("--days", type=int, default=0, help="keep only the next N days")
+    ap.add_argument(
+        "--time-offset",
+        type=float,
+        default=-8.0,
+        help="shift programme times by N hours; epg.pw data is +8h ahead, so the "
+        "default is -8 (use 0 for an already correct XMLTV)",
+    )
     ap.add_argument("--all", action="store_true", help="add all auto-matched iptv-org channels")
     ap.add_argument(
         "--playlist",
@@ -701,6 +730,7 @@ def main():
             prefix_match=bool(args.playlist),
             alias_norms=alias_norms,
             curated_targets=curated_targets,
+            time_offset=args.time_offset,
         )
         for sid, name in sc.items():
             src_channels[(si, sid)] = name
