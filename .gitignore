@@ -5,3 +5,4 @@ output/*.part
 output/us_epg_full.xml
 output/us_epg_playlist.xml
 output/playlist_report.txt
+*_fixed.m3u

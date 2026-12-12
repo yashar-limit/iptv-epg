@@ -304,12 +304,30 @@ def unique_slug(name, seen):
     return slug
 
 
+def local_playlist(path_or_url):
+    """Return a local path for a playlist file or URL."""
+    if path_or_url.startswith(("http://", "https://")):
+        return download(path_or_url, os.path.join(CACHE_DIR, "playlist.m3u"))
+    return path_or_url
+
+
+def entry_tid(e, seen):
+    """Playlist entry -> target id, assigning unique slugs in file order.
+
+    Returns (tid, is_new) where is_new is False for repeated tvg-ids.
+    """
+    primary = e["tvg_name"] or e["name"]
+    if not primary:
+        return None, False
+    tid = e["tvg_id"] or unique_slug(primary, seen)
+    is_new = tid not in seen
+    seen.add(tid)
+    return tid, is_new
+
+
 def parse_playlist(path_or_url, group_re=None):
     """Parse an M3U/M3U8 playlist into a list of channel entries."""
-    if path_or_url.startswith(("http://", "https://")):
-        path = download(path_or_url, os.path.join(CACHE_DIR, "playlist.m3u"))
-    else:
-        path = path_or_url
+    path = local_playlist(path_or_url)
     entries = []
     pending = None
     with open(path, encoding="utf-8", errors="ignore") as f:
@@ -348,15 +366,9 @@ def build_playlist_targets(entries, iptv_names):
     seen_ids = set()
     for e in entries:
         primary = e["tvg_name"] or e["name"]
-        if not primary:
+        tid, is_new = entry_tid(e, seen_ids)
+        if not tid or not is_new:
             continue
-        if e["tvg_id"]:
-            tid = e["tvg_id"]
-        else:
-            tid = unique_slug(primary, seen_ids)
-        if tid in seen_ids:
-            continue
-        seen_ids.add(tid)
 
         candidates = []
         if e["tvg_id"]:
@@ -736,6 +748,50 @@ def esc_time(t):
     return t
 
 
+def write_fixed_playlist(src_path, dst_path, logo_by_tid, group_re=None):
+    """Copy the playlist, replacing tvg-logo with working logos where known."""
+    seen = set()
+    changed = 0
+    with open(src_path, encoding="utf-8", errors="ignore") as fin, open(
+        dst_path, "w", encoding="utf-8"
+    ) as fout:
+        for line in fin:
+            if line.startswith("#EXTINF:"):
+                after = re.sub(r"^\s*-?\d+(?:\.\d+)?", "", line[len("#EXTINF:"):])
+                attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', after))
+                group = attrs.get("group-title", "")
+                if not group_re or group_re.search(group):
+                    m = re.match(r'^\s*(?:[\w-]+="[^"]*"\s*)*,(.*)$', after)
+                    name = (m.group(1) if m else attrs.get("tvg-name", "")).strip()
+                    e = {
+                        "tvg_id": attrs.get("tvg-id", ""),
+                        "tvg_name": attrs.get("tvg-name", ""),
+                        "name": name,
+                    }
+                    tid, _ = entry_tid(e, seen)
+                    logo = logo_by_tid.get(tid) if tid else None
+                    if logo:
+                        if 'tvg-logo="' in line:
+                            new = re.sub(
+                                r'tvg-logo="[^"]*"',
+                                lambda _m: f'tvg-logo="{logo}"',
+                                line,
+                                count=1,
+                            )
+                        else:
+                            new = re.sub(
+                                r"^(#EXTINF:-?\d+(?:\.\d+)?)",
+                                lambda m: f'{m.group(1)} tvg-logo="{logo}"',
+                                line,
+                                count=1,
+                            )
+                        if new != line:
+                            changed += 1
+                        line = new
+            fout.write(line)
+    return changed
+
+
 def write_xmltv(path, channels, programmes):
     """channels: [(id, [display names], logo)], programmes: [(id, element)] sorted."""
     with open(path, "w", encoding="utf-8") as f:
@@ -800,6 +856,11 @@ def main():
         help="public URL of a picons directory; channels without a logo get a "
         "generated name picon there (e.g. https://user.github.io/repo/picons/)",
     )
+    ap.add_argument(
+        "--fix-playlist",
+        action="store_true",
+        help="also write a copy of the playlist with working tvg-logo values",
+    )
     args = ap.parse_args()
     if args.all and args.playlist:
         ap.error("--all and --playlist cannot be combined")
@@ -815,9 +876,12 @@ def main():
     auto_map = None
     alias_norms = None
     curated_targets = None
+    group_re = None
+    pl_path = None
     if args.playlist:
         group_re = re.compile(args.group, re.I) if args.group else None
-        entries = parse_playlist(args.playlist, group_re)
+        pl_path = local_playlist(args.playlist)
+        entries = parse_playlist(pl_path, group_re)
         iptv_list = load_iptv_org_channels()
         iptv_names = {c["id"]: c["name"] for c in iptv_list}
         iptv_id_by_norm = {}
@@ -1023,6 +1087,17 @@ def main():
                     break
                 fout.write(chunk)
         log(f"wrote {args.out}.gz ({os.path.getsize(args.out + '.gz') / 1e6:.2f} MB)")
+
+    if args.fix_playlist:
+        if not args.playlist:
+            ap.error("--fix-playlist requires --playlist")
+        logo_by_tid = {tid: logo for tid, _names, logo in channels_out if logo}
+        fixed_path = os.path.splitext(args.out)[0] + "_fixed.m3u"
+        changed = write_fixed_playlist(pl_path, fixed_path, logo_by_tid, group_re)
+        log(
+            f"wrote {fixed_path} ({changed} logos replaced) - "
+            "keep it private: it contains your stream links"
+        )
 
     report_path = os.path.join(
         os.path.dirname(os.path.abspath(args.out)),

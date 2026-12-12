@@ -115,6 +115,18 @@ python3 build_epg.py --playlist playlist.m3u --group '^(US|UK|CA) •' \
 - `--group REGEX` فقط ورودی‌هایی را نگه می‌دارد که `group-title` آن‌ها با الگو بخواند؛ برای پلی‌لیست‌های بزرگ (VOD + چند کشور) ضروری است.
 - خروجی در `output/us_epg_playlist.xml` و گزارش در `output/playlist_report.txt` نوشته می‌شود (کانال‌های بدون داده با `MISSING` مشخص می‌شوند).
 
+## اصلاح piconهای خود پلی‌لیست
+
+بعضی پلیرها لوگو را از `tvg-logo` پلی‌لیست می‌خوانند، نه از EPG. برای اصلاح آن‌ها:
+
+```bash
+python3 build_epg.py --playlist playlist.m3u --group '^US •' --fix-playlist
+```
+
+یک کپی از پلی‌لیست با `tvg-logo`های سالم (و همان لینک‌های استریم) نوشته می‌شود: `<out>_fixed.m3u`.
+
+⚠️ این فایل شامل لینک‌های اشتراک شماست؛ آن را عمومی نکنید (در `.gitignore` هم هست).
+
 ## لوگوی کانال‌ها (picon)
 
 برای هر کانال یک عنصر `<icon src="...">` در خروجی XMLTV اضافه می‌شود. منبع لوگو به این ترتیب انتخاب می‌شود:
@@ -143,6 +155,7 @@ python3 build_epg.py --playlist playlist.m3u --group '^(US|UK|CA) •' \
 | `--no-icon-check` | بدون بررسی سالم بودن آدرس لوگوها (بررسی در حالت پلی‌لیست پیش‌فرض فعال است) |
 | `--time-offset HOURS` | جابه‌جایی زمانی برنامه‌ها (پیش‌فرض `-8`؛ دادهٔ epg.pw ۸ ساعت جلوتر از واقعیت است، برای XMLTV درست `0` بدهید) |
 | `--picon-base-url URL` | آدرس عمومی پوشهٔ piconها؛ کانال‌های بدون لوگو یک picon متنی با نام کانال می‌گیرند (مثل `https://user.github.io/repo/picons/`) |
+| `--fix-playlist` | ساخت کپی پلی‌لیست با `tvg-logo`های سالم (`<out>_fixed.m3u`) |
 
 ## محدودیت‌ها
 
