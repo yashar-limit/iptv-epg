@@ -1,0 +1,5 @@
+.cache/
+__pycache__/
+*.pyc
+output/*.part
+output/us_epg_full.xml

@@ -1,0 +1,104 @@
+# EPG کانال‌های آمریکا برای IPTV
+
+فایل راهنمای برنامه‌ها (EPG) به فرمت **XMLTV** برای کانال‌های آمریکایی، آماده برای استفادهٔ خارجی در پلیرهای IPTV (TiviMate، OTT Navigator، IPTV Smarters و ...).
+
+شناسهٔ هر کانال با استاندارد [iptv-org](https://github.com/iptv-org) یکی است (مثل `CNN.us`، `ESPN.us`، `HBO.us`)، بنابراین با پلی‌لیست‌های رایج آمریکا و سرویس‌های EPG هم‌خوان است. اگر پلی‌لیست شما `tvg-id` نداشته باشد، پلیر از روی نام کانال تطبیق می‌دهد.
+
+## فایل‌ها
+
+```
+iptv-us-epg/
+├── build_epg.py          # اسکریپت ساخت و به‌روزرسانی EPG
+├── channels.json         # لیست کانال‌ها و الگوی تطبیق نام هر کدام
+└── output/
+    ├── us_epg.xml        # خروجی XMLTV (~۱۰۵ کانال، ~۷ هزار برنامه)
+    ├── us_epg.xml.gz     # همان فایل، فشرده (برای هاست کردن، ~۰.۵ مگابایت)
+    ├── us_epg_full.xml   # نسخهٔ کامل با تمام کانال‌هایی که تطبیق می‌خورند
+    └── mapping_report.txt# گزارش اینکه هر کانال از کدام فید سورس گرفته شد
+```
+
+## آدرس آماده (GitHub Pages)
+
+- مخزن: <https://github.com/yashar-limit/iptv-us-epg>
+- XML: <https://yashar-limit.github.io/iptv-us-epg/us_epg.xml>
+- فشرده: <https://yashar-limit.github.io/iptv-us-epg/us_epg.xml.gz>
+
+Workflow داخل `.github/workflows/refresh-epg.yml` هر ۶ ساعت EPG را دوباره می‌سازد و روی GitHub Pages منتشر می‌کند.
+
+## استفاده سریع
+
+```bash
+cd iptv-us-epg
+python3 build_epg.py            # ساخت EPG (سورس را دانلود و کش می‌کند)
+python3 build_epg.py --refresh  # دانلود مجدد سورس
+python3 build_epg.py --days 2   # فقط ۲ روز آینده
+python3 build_epg.py --all      # همهٔ کانال‌های قابل تطبیق، نه فقط لیست منتخب
+```
+
+فقط پایتون ۳ لازم است (بدون کتابخانهٔ اضافی).
+
+## استفاده در پلیر
+
+1. فایل `output/us_epg.xml` (یا `us_epg.xml.gz`) را جایی هاست کنید که پلیر به آن دسترسی داشته باشد، یا از فایل محلی استفاده کنید.
+2. در پلیر، آدرس (URL) یا مسیر فایل XMLTV را به‌عنوان EPG اضافه کنید.
+3. اگر پلی‌لیست شما `tvg-id` دارد، شناسه‌ها را مطابق `CNN.us` و امثال آن تنظیم کنید؛ در غیر این صورت پلیر از روی `display-name` تطبیق می‌دهد.
+
+### میزبانی
+
+هر جایی که یک فایل استاتیک را سرو می‌کند کافی است:
+
+- **GitHub Pages / GitLab Pages**: فایل `us_epg.xml.gz` را در مخزن بگذارید و لینک raw/pages بگیرید.
+- **سرور محلی برای تست**:
+  ```bash
+  cd output && python3 -m http.server 8000
+  # آدرس: http://<IP>:8000/us_epg.xml
+  ```
+- **Dropbox / Google Drive / هاست شخصی**: لینک مستقیم فایل.
+- لینک باید **مستقیم** به فایل XML باشد (نه صفحهٔ دانلود).
+
+## به‌روزرسانی خودکار
+
+سورس رایگان epg.pw حدوداً **۳ روز** برنامه می‌دهد؛ برای اینکه EPG همیشه پر باشد چند بار در روز به‌روزش کنید:
+
+```bash
+# هر ۴ ساعت (crontab)
+0 */4 * * * cd /home/yashar/iptv-us-epg && python3 build_epg.py && cp output/us_epg.xml.gz /var/www/html/us_epg.xml.gz
+```
+
+سورس به مدت ۱۲ ساعت کش می‌شود تا هر اجرا ۲۱۰ مگابایت دوباره دانلود نشود. برای حذف حافظهٔ کش: `rm -rf .cache/`.
+
+## افزودن یا حذف کانال
+
+`channels.json` را ویرایش کنید:
+
+```json
+{ "id": "FoxNewsChannel.us", "name": "Fox News Channel", "match": ["fox news channel( hd)?"] }
+```
+
+- `id`: شناسهٔ XMLTV (همان `tvg-id`ی که پلیر انتظار دارد).
+- `name`: نام نمایشی.
+- `match`: الگوهای regex که با **تمام** نام کانال در سورس (حروف کوچک) تطبیق داده می‌شوند (`fullmatch`).
+
+بعد از اجرای اسکریپت، `output/mapping_report.txt` را ببینید: هر کانالی که `MISSING` خورده یعنی در سورس با آن الگو پیدا نشده است. برای دیدن نام‌های موجود در سورس:
+
+```bash
+grep -o '<display-name[^>]*>[^<]*' .cache/epg_US.xml | sed 's/.*>//' | sort -u | less
+```
+
+## گزینه‌ها
+
+| گزینه | کار |
+|---|---|
+| `--refresh` | دانلود مجدد سورس |
+| `--days N` | فقط N روز آینده |
+| `--all` | همهٔ کانال‌های آمریکایی iptv-org که به‌صورت خودکار تطبیق می‌خورند |
+| `--source-file FILE` | ساخت از یک فایل XMLTV محلی |
+| `--out FILE` | مسیر خروجی |
+| `--no-gz` | بدون ساخت نسخهٔ فشرده |
+
+## محدودیت‌ها
+
+- دادهٔ EPG از سرویس رایگان [epg.pw](https://epg.pw) می‌آید؛ صحت و تداوم آن تضمینی نیست.
+- برخی کانال‌ها ممکن است در سورس نباشند (در گزارش با `MISSING` مشخص می‌شوند)؛ مثلاً در حال حاضر Fox Weather، MeTV، Hallmark Drama و Showtime.
+- برخی کانال‌ها چند فید دارند (East/West/Pacific)؛ اسکریپت فید East را ترجیح می‌دهد.
+- ساعت برنامه‌ها UTC است (با آفست `+0000`)؛ پلیر آن را به وقت محلی تبدیل می‌کند.
