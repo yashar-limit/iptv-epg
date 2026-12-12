@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
 
       - name: Build EPG
-        run: python3 build_epg.py --refresh
+        run: python3 build_epg.py --refresh --picon-base-url https://yashar-limit.github.io/iptv-epg/picons
 
       - uses: actions/configure-pages@v5
 

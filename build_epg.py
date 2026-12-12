@@ -403,7 +403,8 @@ def build_playlist_targets(entries, iptv_names):
                 "name": primary,
                 "alt_names": alt_names,
                 "country": country,
-                "logo": e["tvg_logo"] or None,
+                "logo": None,  # manual logo (channels.json); playlist logo is low priority
+                "playlist_logo": e["tvg_logo"] or None,
                 "patterns": [],
                 "norm": norms[0],
                 "norms": norms,
@@ -433,7 +434,15 @@ def load_logo_sources():
                 slug = fname[:-4]
                 if slug.endswith("-" + suffix):
                     slug = slug[: -len(suffix) - 1]
-                tv_index[(slug, suffix)] = TVLOGOS_RAW + folder + "/" + fname
+                url = TVLOGOS_RAW + folder + "/" + fname
+                tv_index[(slug, suffix)] = url
+                # also index quality/hz-stripped variants ("fox-business-hz" -> "fox-business")
+                stripped = slug
+                for q in ("-hd", "-fhd", "-sd", "-uhd", "-4k", "-hz"):
+                    if stripped.endswith(q):
+                        stripped = stripped[: -len(q)]
+                if stripped != slug:
+                    tv_index.setdefault((stripped, suffix), url)
         except Exception as e:  # noqa: BLE001 - logos are optional
             log(f"warning: tv-logos {suffix} index unavailable: {e}")
     log(f"tv-logos: {len(tv_index)} logos (US/UK/CA)")
@@ -477,10 +486,32 @@ def load_logo_sources():
     return tv_index, m3u_logos, api_logos
 
 
-def resolve_logo_candidates(target, tv_index, m3u_logos, api_logos, iptv_id_by_norm=None):
-    """Ordered picon candidates: manual > tv-logos > playlist > iptv-org api."""
+def id_slug_variants(iid):
+    """iptv-org id (e.g. FoxNewsChannel.us, ESPN2.us) -> tv-logos slug variants."""
+    if not iid:
+        return []
+    base = iid.split("@")[0].split(".")[0]
+    parts = re.findall(r"[A-Z]+(?=[A-Z][a-z])|[A-Z][a-z]+|[a-z]+|\d+", base)
+    toks = [p.lower() for p in parts]
     out = []
-    custom = target.get("logo")
+
+    def add(t):
+        s = "-".join(t)
+        if s and s not in out:
+            out.append(s)
+
+    add(toks)
+    add(["".join(toks)])
+    for drop in ("channel", "network", "television", "tv"):
+        if toks and toks[-1] == drop:
+            add(toks[:-1])
+    return out
+
+
+def resolve_logo_candidates(target, tv_index, m3u_logos, api_logos, iptv_id_by_norm=None):
+    """Ordered picon candidates: manual > tv-logos > playlist logo > iptv-org api."""
+    out = []
+    custom = target.get("logo")  # manual logo from channels.json only
     if custom:
         if custom.startswith("http"):
             out.append(custom)
@@ -489,28 +520,74 @@ def resolve_logo_candidates(target, tv_index, m3u_logos, api_logos, iptv_id_by_n
             out.append(TVLOGOS_RAW + TVLOGOS_FOLDERS[m.group(2) if m else "us"] + "/" + custom)
     country = target.get("country")
     suffixes = ([country] if country else []) + [s for s in TVLOGOS_FOLDERS if s != country]
-    for nm in [target["name"]] + target.get("alt_names", []):
-        hit = None
-        for slug in slug_variants(nm):
+
+    def tv_hit(slugs):
+        for slug in slugs:
             hit = next((tv_index[(slug, s)] for s in suffixes if (slug, s) in tv_index), None)
             if hit:
-                break
-        if hit:
-            out.append(hit)
-            break
-    # bridge the channel name to an iptv-org id for playlist/api logos
+                return hit
+        return None
+
+    hit = None
     for nm in [target["name"]] + target.get("alt_names", []):
-        iid = iptv_id_by_norm.get(norm_name(nm)) if iptv_id_by_norm else None
-        if iid:
-            for extra in (m3u_logos.get(iid), api_logos.get(iid)):
-                if extra:
-                    out.append(extra)
+        hit = tv_hit(slug_variants(nm))
+        if hit:
             break
+    if not hit and iptv_id_by_norm:
+        for nm in [target["name"]] + target.get("alt_names", []):
+            iid = iptv_id_by_norm.get(norm_name(nm))
+            if iid:
+                hit = tv_hit(id_slug_variants(iid))
+            if hit:
+                break
+    if not hit:  # local affiliates ("NBC - EL PASO KTSM") get the network logo
+        for nm in [target["name"]] + target.get("alt_names", []):
+            toks = norm_name(nm).split()
+            if toks and toks[0] in AFFILIATE_PREFIXES:
+                hit = tv_hit([toks[0]])
+            if hit:
+                break
+    if hit:
+        out.append(hit)
+    # the playlist's own tvg-logo is often a shared/generic or dead image: low priority
+    if target.get("playlist_logo"):
+        out.append(target["playlist_logo"])
+    # bridge the channel name to an iptv-org id for playlist/api logos
+    if iptv_id_by_norm:
+        for nm in [target["name"]] + target.get("alt_names", []):
+            iid = iptv_id_by_norm.get(norm_name(nm))
+            if iid:
+                for extra in (m3u_logos.get(iid), api_logos.get(iid)):
+                    if extra:
+                        out.append(extra)
+                break
     for extra in (m3u_logos.get(target["id"]), api_logos.get(target["id"])):
         if extra:
             out.append(extra)
     seen = set()
     return [u for u in out if not (u in seen or seen.add(u))]
+
+
+def fetch_image_png(url, timeout=15):
+    """Download an image and return PNG bytes (verified with PIL), or None."""
+    import io
+
+    from PIL import Image
+
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = r.read()
+        im = Image.open(io.BytesIO(data))
+        im.load()
+        if im.mode not in ("RGBA", "LA"):
+            im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
+        im.thumbnail((512, 512))
+        buf = io.BytesIO()
+        im.save(buf, "PNG")
+        return buf.getvalue()
+    except Exception:  # noqa: BLE001 - broken logo is not fatal
+        return None
 
 
 def make_picon(name, path, width=512, height=288):
@@ -770,6 +847,22 @@ def write_fixed_playlist(src_path, dst_path, logo_by_tid, group_re=None):
                     }
                     tid, _ = entry_tid(e, seen)
                     logo = logo_by_tid.get(tid) if tid else None
+                    if tid and tid in logo_by_tid:
+                        # exact EPG matching in players: tvg-id == EPG channel id
+                        if 'tvg-id="' in line:
+                            line = re.sub(
+                                r'tvg-id="[^"]*"',
+                                lambda _m: f'tvg-id="{tid}"',
+                                line,
+                                count=1,
+                            )
+                        else:
+                            line = re.sub(
+                                r"^(#EXTINF:-?\d+(?:\.\d+)?)",
+                                lambda m: f'{m.group(1)} tvg-id="{tid}"',
+                                line,
+                                count=1,
+                            )
                     if logo:
                         if 'tvg-logo="' in line:
                             new = re.sub(
@@ -1052,25 +1145,80 @@ def main():
         picon_dir = os.path.join(os.path.dirname(os.path.abspath(args.out)), "picons")
         os.makedirs(picon_dir, exist_ok=True)
 
+    # demote generic placeholder images shared by many channels
+    from collections import Counter as _Counter
+
+    _first = _Counter()
+    for _tid, _names, cands in channels_meta:
+        _fp = next((u for u in cands if logo_ok.get(u) in ("ok", "unknown")), None)
+        if _fp:
+            _first[_fp] += 1
+    overused = {
+        u
+        for u, n in _first.items()
+        if n >= 8 and "tv-logo/tv-logos" not in u
+    }
+    if overused:
+        log(f"generic shared logos demoted: {len(overused)} urls")
+
+    # when self-hosting, download every usable candidate once (verified PNG bytes)
+    fetched = {}
+    if picon_dir and not args.no_icons:
+        want = sorted(
+            {
+                u
+                for _, _, cands in channels_meta
+                for u in cands
+                if logo_ok.get(u) in ("ok", "unknown")
+            }
+        )
+        if want:
+            log(f"downloading {len(want)} logo images for self-hosting ...")
+            from concurrent.futures import ThreadPoolExecutor
+
+            with ThreadPoolExecutor(max_workers=16) as ex:
+                fetched = dict(zip(want, ex.map(fetch_image_png, want)))
+            good = sum(1 for v in fetched.values() if v)
+            log(f"self-hosted images: {good} OK, {len(want) - good} unusable")
+
     channels_out = []
     no_logo = 0
     generated = 0
+    rehosted = 0
     for tid, names, cands in channels_meta:
-        logo = next((u for u in cands if logo_ok.get(u) == "ok"), None) or next(
-            (u for u in cands if logo_ok.get(u) == "unknown"), None
-        )
-        if not logo and picon_dir:
-            fname = re.sub(r"[^A-Za-z0-9._-]+", "-", tid) + ".png"
-            path = os.path.join(picon_dir, fname)
-            if not os.path.exists(path):
-                make_picon(names[0], path)
-                generated += 1
-            logo = args.picon_base_url.rstrip("/") + "/" + fname
+        logo = None
+        fname = re.sub(r"[^A-Za-z0-9._-]+", "-", tid) + ".png"
+        if picon_dir:
+            for u in cands:
+                if logo_ok.get(u) not in ("ok", "unknown") or u in overused:
+                    continue
+                data = fetched.get(u)
+                if data:
+                    with open(os.path.join(picon_dir, fname), "wb") as f:
+                        f.write(data)
+                    logo = args.picon_base_url.rstrip("/") + "/" + fname
+                    rehosted += 1
+                    break
+            if not logo:
+                path = os.path.join(picon_dir, fname)
+                if not os.path.exists(path):
+                    make_picon(names[0], path)
+                    generated += 1
+                logo = args.picon_base_url.rstrip("/") + "/" + fname
+        else:
+            logo = next(
+                (u for u in cands if logo_ok.get(u) == "ok" and u not in overused), None
+            ) or next(
+                (u for u in cands if logo_ok.get(u) == "unknown" and u not in overused),
+                None,
+            )
         if not logo:
             no_logo += 1
         channels_out.append((tid, names, logo))
     if generated:
         log(f"generated {generated} name picons in {picon_dir}")
+    if rehosted:
+        log(f"re-hosted {rehosted} channel logos under {picon_dir}")
 
     # keep channels and programmes grouped per channel, channels first
     programmes_out.sort(key=lambda x: (x[0], utc_key(x[1].get("start", ""))))
