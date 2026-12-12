@@ -193,6 +193,66 @@ def shift_xmltv_time(t, hours):
     return out
 
 
+# fixed-slot shows used to detect a channel's time offset (true UTC time)
+ANCHOR_SLOTS = [
+    ("bbc news at ten", 22 * 60),
+    ("bbc news at six", 18 * 60),
+    ("bbc news at one", 13 * 60),
+    ("the one show", 19 * 60),
+    ("morning live", 9 * 60 + 30),
+    ("eastenders", 19 * 60 + 30),
+    ("emmerdale", 19 * 60),
+    ("coronation street", 20 * 60),
+    ("good morning britain", 6 * 60),
+    ("loose women", 12 * 60 + 30),
+    ("countdown", 14 * 60 + 10),
+    # US shows are listed in UTC: ET (UTC-5 in winter) + 5 hours
+    ("jimmy kimmel", 4 * 60 + 35),
+    ("the tonight show", 4 * 60 + 34),
+    ("late show", 4 * 60 + 35),
+    ("nightly news", 23 * 60 + 30),
+    ("world news tonight", 23 * 60 + 30),
+    ("cbs evening news", 23 * 60 + 30),
+    ("good morning america", 12 * 60),
+    ("today show", 12 * 60),
+    ("cbs mornings", 12 * 60),
+    ("the daily show", 4 * 60),
+    ("saturday night live", 4 * 60 + 30),
+]
+
+
+def estimate_time_corrections(progs):
+    """Per-channel extra hour shift, from fixed-slot show titles.
+
+    Assumes the global offset was already applied and the channel's raw
+    offset is one of +8, 0 or -8 hours.
+    """
+    from statistics import median
+
+    corr = {}
+    for sid, els in progs.items():
+        residuals = []
+        for el in els:
+            start = el.get("start")
+            title = (el.findtext("title") or "").lower()
+            if not start:
+                continue
+            mins = int(start[8:10]) * 60 + int(start[10:12])
+            for kw, true in ANCHOR_SLOTS:
+                if kw in title:
+                    residuals.append(((mins - true + 720) % 1440 - 720) / 60)
+                    break
+        if len(residuals) < 2:
+            continue
+        med = median(residuals)
+        # plausible raw offset o in {+8, 0, -8}: residual should be o - 8
+        o = min((8, 0, -8), key=lambda o: abs(((med - (o - 8) + 12) % 24) - 12))
+        extra = 8 - o
+        if extra:
+            corr[sid] = extra
+    return corr
+
+
 # --------------------------------------------------------------------------
 # channel config
 # --------------------------------------------------------------------------
@@ -478,6 +538,7 @@ def parse_source(
     alias_norms=None,
     curated_targets=None,
     time_offset=0.0,
+    per_channel_fix=False,
 ):
     """Stream the XMLTV source and collect matching channels/programmes.
 
@@ -574,6 +635,14 @@ def parse_source(
                 el.clear()
     if not resolved:
         resolve()
+    if time_offset == -8.0 and per_channel_fix:
+        corr = estimate_time_corrections(progs)
+        for sid, extra in corr.items():
+            for el in progs[sid]:
+                el.set("start", shift_xmltv_time(el.get("start"), extra))
+                el.set("stop", shift_xmltv_time(el.get("stop"), extra))
+        if corr:
+            log(f"  per-channel time corrections: {len(corr)} channels")
     return source_channels, source_matches, progs, match_prio
 
 
@@ -731,6 +800,9 @@ def main():
             alias_norms=alias_norms,
             curated_targets=curated_targets,
             time_offset=args.time_offset,
+            # multi-timezone countries (US/CA) have legitimately different local
+            # schedules; only single-timezone sources (GB) are safe to auto-fix
+            per_channel_fix="GB" in os.path.basename(src).upper(),
         )
         for sid, name in sc.items():
             src_channels[(si, sid)] = name
