@@ -20,10 +20,14 @@ iptv-us-epg/
 ## آدرس آماده (GitHub Pages)
 
 - مخزن: <https://github.com/yashar-limit/iptv-us-epg>
-- XML: <https://yashar-limit.github.io/iptv-us-epg/us_epg.xml>
-- فشرده: <https://yashar-limit.github.io/iptv-us-epg/us_epg.xml.gz>
+- EPG کانال‌های منتخب آمریکا (هر ۶ ساعت خودکار به‌روز می‌شود):
+  - XML: <https://yashar-limit.github.io/iptv-us-epg/us_epg.xml>
+  - فشرده: <https://yashar-limit.github.io/iptv-us-epg/us_epg.xml.gz>
+- EPG ساخته‌شده از پلی‌لیست شخصی (آمریکا + بریتانیا + کانادا، ۱۱۱۰ کانال — به‌روزرسانی دستی):
+  - XML: <https://yashar-limit.github.io/iptv-us-epg/playlist_epg.xml>
+  - فشرده: <https://yashar-limit.github.io/iptv-us-epg/playlist_epg.xml.gz>
 
-Workflow داخل `.github/workflows/refresh-epg.yml` هر ۶ ساعت EPG را دوباره می‌سازد و روی GitHub Pages منتشر می‌کند.
+Workflow داخل `.github/workflows/refresh-epg.yml` هر ۶ ساعت EPG کانال‌های منتخب آمریکا را دوباره می‌سازد و کل پوشه `output` را روی GitHub Pages منتشر می‌کند.
 
 ## استفاده سریع
 
