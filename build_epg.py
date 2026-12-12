@@ -38,8 +38,13 @@ SOURCE_URL = "https://epg.pw/xmltv/epg_US.xml"
 IPTV_ORG_CHANNELS = "https://iptv-org.github.io/api/channels.json"
 IPTV_ORG_US_M3U = "https://iptv-org.github.io/iptv/countries/us.m3u"
 IPTV_ORG_LOGOS = "https://iptv-org.github.io/api/logos.json"
-TVLOGOS_LIST_URL = "https://api.github.com/repos/tv-logo/tv-logos/contents/countries/united-states"
-TVLOGOS_RAW_BASE = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/"
+TVLOGOS_REPO = "https://api.github.com/repos/tv-logo/tv-logos/contents/countries/"
+TVLOGOS_RAW = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/"
+TVLOGOS_FOLDERS = {  # suffix -> folder in the tv-logos repository
+    "us": "united-states",
+    "uk": "united-kingdom",
+    "ca": "canada",
+}
 
 CACHE_MAX_AGE = 12 * 3600  # seconds
 
@@ -79,10 +84,30 @@ ABBREVIATIONS = {
     "fball": "football",
 }
 
+# rule "source name is a prefix of target name" only makes sense for
+# national networks with local affiliates (NBC -> "NBC - EL PASO KTSM")
+AFFILIATE_PREFIXES = {
+    "abc",
+    "cbs",
+    "nbc",
+    "fox",
+    "cw",
+    "pbs",
+    "ion",
+    "metv",
+    "cozi tv",
+    "grit",
+    "bounce",
+    "telemundo",
+    "univision",
+    "unimas",
+}
+
 
 def norm_name(s):
     """Normalise a channel name for fuzzy matching (--all mode)."""
     s = s.lower()
+    s = re.sub(r"^[^|]{1,24}\|\s*", "", s)  # "GOLF UK | SKY SPORTS GOLF" -> "SKY SPORTS GOLF"
     s = re.sub(
         r"^(us|ca|uk|gb|de|tr|ir|fr|au|nl|ru|pl|gr|ar|br|mx|in|pk|se|no|dk|fi|es|it|ch|at|be|pt)"
         r"\s*[:|\-\u2022]\s*",
@@ -91,6 +116,7 @@ def norm_name(s):
     )
     s = re.sub(r"\([^)]*\)", " ", s)
     s = s.replace("&", " and ").replace("\u00f1", "n")
+    s = re.sub(r"\+(?!\d)", " plus ", s)  # "SkySp+" -> "... plus", but keep "ITV2+1"
     s = re.sub(r"\b(hd|sd|fhd|uhd|4k|8k|hq)\b", " ", s)
     s = re.sub(r"\b(east|west|pacific|mountain|central)\b", " ", s)
     s = re.sub(r"\b(usa|us|national feed|national stream|feed|stream|channel)\b", " ", s)
@@ -99,13 +125,17 @@ def norm_name(s):
     return " ".join(" ".join(toks).split())
 
 
+QUALITY_TOKENS = {"hd", "fhd", "uhd", "sd", "4k", "8k", "hq"}
+COUNTRY_TOKENS = {"us", "uk", "ca", "gb", "de", "tr", "ir", "fr", "au", "nl", "ru", "pl"}
+
+
 def slug_variants(name):
-    """Channel name -> candidate tv-logos file slugs (without -us.png)."""
+    """Channel name -> candidate tv-logos file slugs (without the country suffix)."""
     n = unicodedata.normalize("NFKD", name.lower())
     n = "".join(c for c in n if not unicodedata.combining(c))
     n = n.replace("&", " and ")
     n = re.sub(r"[^a-z0-9]+", " ", n).strip()
-    toks = n.split()
+    toks = [t for t in n.split() if t not in QUALITY_TOKENS]
     out = []
 
     def add(t):
@@ -114,6 +144,8 @@ def slug_variants(name):
             out.append(s)
 
     add(toks)
+    if toks and toks[0] in COUNTRY_TOKENS:
+        add(toks[1:])
     if toks and toks[0] == "the":
         add(toks[1:])
     for drop in ("channel", "network", "television", "tv"):
@@ -264,10 +296,24 @@ def build_playlist_targets(entries, iptv_names):
                 norms.append(nn)
         if not norms:
             continue
+        alt_names = []
+        for n in (e["tvg_name"], e["name"]):
+            if n and n != primary and n not in alt_names:
+                alt_names.append(n)
+        grp = e.get("group", "").upper()
+        country = "us" if grp.startswith("US") else "uk" if grp.startswith("UK") else "ca" if grp.startswith("CA") else None
+        if not country:  # e.g. "GOLF US | GOLF CHANNEL"
+            toks = re.findall(r"[A-Z]+", primary.upper())[:3]
+            country = next(
+                (v for k, v in (("US", "us"), ("GB", "uk"), ("UK", "uk"), ("CA", "ca")) if k in toks),
+                None,
+            )
         targets.append(
             {
                 "id": tid,
                 "name": primary,
+                "alt_names": alt_names,
+                "country": country,
                 "logo": e["tvg_logo"] or None,
                 "patterns": [],
                 "norm": norms[0],
@@ -283,15 +329,25 @@ def build_playlist_targets(entries, iptv_names):
 # channel logos (picons)
 # --------------------------------------------------------------------------
 def load_logo_sources():
-    """Load logo indexes: tv-logos filenames, playlist logos, iptv-org logos."""
-    tv_index = set()
-    try:
-        dest = download(TVLOGOS_LIST_URL, os.path.join(CACHE_DIR, "tvlogos-us.json"))
-        data = json.load(open(dest, encoding="utf-8"))
-        tv_index = {x["name"] for x in data if x.get("name", "").endswith(".png")}
-        log(f"tv-logos: {len(tv_index)} US logos")
-    except Exception as e:  # noqa: BLE001 - logos are optional
-        log(f"warning: tv-logos index unavailable: {e}")
+    """Load logo indexes: tv-logos files, playlist logos, iptv-org logos."""
+    tv_index = {}  # (slug, country suffix) -> url
+    for suffix, folder in TVLOGOS_FOLDERS.items():
+        try:
+            dest = download(
+                TVLOGOS_REPO + folder, os.path.join(CACHE_DIR, f"tvlogos-{suffix}.json")
+            )
+            data = json.load(open(dest, encoding="utf-8"))
+            for x in data:
+                fname = x.get("name", "")
+                if not fname.endswith(".png"):
+                    continue
+                slug = fname[:-4]
+                if slug.endswith("-" + suffix):
+                    slug = slug[: -len(suffix) - 1]
+                tv_index[(slug, suffix)] = TVLOGOS_RAW + folder + "/" + fname
+        except Exception as e:  # noqa: BLE001 - logos are optional
+            log(f"warning: tv-logos {suffix} index unavailable: {e}")
+    log(f"tv-logos: {len(tv_index)} logos (US/UK/CA)")
 
     m3u_logos = {}
     try:
@@ -332,23 +388,60 @@ def load_logo_sources():
     return tv_index, m3u_logos, api_logos
 
 
-def resolve_logo(target, tv_index, m3u_logos, api_logos):
-    """Pick the best picon for a channel: manual > tv-logos > playlist > api."""
+def resolve_logo_candidates(target, tv_index, m3u_logos, api_logos):
+    """Ordered picon candidates: manual > tv-logos > playlist > iptv-org api."""
+    out = []
     custom = target.get("logo")
     if custom:
-        return custom if custom.startswith("http") else TVLOGOS_RAW_BASE + custom
+        if custom.startswith("http"):
+            out.append(custom)
+        else:
+            m = re.match(r"^(.*)-(us|uk|ca)\.png$", custom)
+            out.append(TVLOGOS_RAW + TVLOGOS_FOLDERS[m.group(2) if m else "us"] + "/" + custom)
+    country = target.get("country")
+    suffixes = ([country] if country else []) + [s for s in TVLOGOS_FOLDERS if s != country]
     for slug in slug_variants(target["name"]):
-        for cand in (slug + "-us.png", slug + ".png"):
-            if cand in tv_index:
-                return TVLOGOS_RAW_BASE + cand
-    return m3u_logos.get(target["id"]) or api_logos.get(target["id"])
+        hit = next((tv_index[(slug, s)] for s in suffixes if (slug, s) in tv_index), None)
+        if hit:
+            out.append(hit)
+            break
+    for extra in (m3u_logos.get(target["id"]), api_logos.get(target["id"])):
+        if extra:
+            out.append(extra)
+    seen = set()
+    return [u for u in out if not (u in seen or seen.add(u))]
+
+
+def check_icon(url, timeout=8):
+    """Check a logo URL: 'ok' (serves an image), 'dead' (refused/4xx) or 'unknown' (timeout)."""
+    import socket
+    import urllib.error
+
+    for method in ("HEAD", "GET"):
+        try:
+            req = urllib.request.Request(
+                url, method=method, headers={"User-Agent": "Mozilla/5.0"}
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                ct = (r.headers.get("Content-Type") or "").lower()
+                if r.status == 200 and ("image" in ct or "octet-stream" in ct):
+                    return "ok"
+                if method == "GET" or ct:
+                    return "dead"
+        except urllib.error.HTTPError:
+            return "dead"
+        except (socket.timeout, TimeoutError):
+            return "unknown"
+        except Exception:  # noqa: BLE001 - DNS/connection errors mean dead
+            continue
+    return "dead"
 
 
 # --------------------------------------------------------------------------
 # matching
 # --------------------------------------------------------------------------
-def src_score(display_name, n_progs):
-    """Prefer East feed, then plain, then West/Pacific; then more programmes."""
+def src_score(display_name, n_progs, country_match=0):
+    """Prefer East feed, then plain, then West/Pacific; then country; then programmes."""
     d = display_name.lower()
     if "east" in d:
         pref = 3
@@ -356,7 +449,12 @@ def src_score(display_name, n_progs):
         pref = 1
     else:
         pref = 2
-    return (pref, n_progs)
+    return (pref, country_match, n_progs)
+
+
+def source_country(path):
+    m = re.search(r"epg_([A-Z]{2})\.xml", os.path.basename(path))
+    return {"US": "us", "GB": "uk", "CA": "ca"}.get(m.group(1)) if m else None
 
 
 def parse_source(
@@ -423,10 +521,11 @@ def parse_source(
                             hits.append(tid)
                             prio[tid] = 1
                 # source name is a prefix of the target name ("nbc" -> "nbc el paso ktsm")
-                for t, tid in tnorms:
-                    if tid not in prio and t.startswith(n + " "):
-                        hits.append(tid)
-                        prio[tid] = 2
+                if n in AFFILIATE_PREFIXES:
+                    for t, tid in tnorms:
+                        if tid not in prio and t.startswith(n + " "):
+                            hits.append(tid)
+                            prio[tid] = 2
             if hits:
                 source_matches[sid] = hits
                 for tid in hits:
@@ -490,18 +589,17 @@ def esc_time(t):
 
 
 def write_xmltv(path, channels, programmes):
-    """channels: [(id, name, alt_name, logo)], programmes: [(id, element)] sorted."""
+    """channels: [(id, [display names], logo)], programmes: [(id, element)] sorted."""
     with open(path, "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
         f.write(
             '<tv generator-info-name="us-epg-builder" '
             'source-info-name="epg.pw" source-info-url="https://epg.pw">\n'
         )
-        for cid, name, alt, logo in channels:
+        for cid, names, logo in channels:
             ce = ET.Element("channel", {"id": cid})
-            ET.SubElement(ce, "display-name").text = name
-            if alt and alt != name:
-                ET.SubElement(ce, "display-name").text = alt
+            for name in names:
+                ET.SubElement(ce, "display-name").text = name
             if logo:
                 ET.SubElement(ce, "icon", {"src": logo})
             f.write(ET.tostring(ce, encoding="unicode") + "\n")
@@ -536,6 +634,11 @@ def main():
     ap.add_argument("--refresh", action="store_true", help="force re-download")
     ap.add_argument("--no-gz", action="store_true", help="do not write the .gz copy")
     ap.add_argument("--no-icons", action="store_true", help="do not add channel logos (picons)")
+    ap.add_argument(
+        "--no-icon-check",
+        action="store_true",
+        help="do not verify logo URLs (checking is on by default in playlist mode)",
+    )
     args = ap.parse_args()
     if args.all and args.playlist:
         ap.error("--all and --playlist cannot be combined")
@@ -614,8 +717,8 @@ def main():
     chosen = {}
     used = set()
     allow_reuse = bool(args.playlist)  # several playlist ids may share one feed
-    order = [t["id"] for t in targets]
-    for tid in order:
+    for t in targets:
+        tid = t["id"]
         cands = candidates.get(tid, [])
         if not cands:
             continue
@@ -626,7 +729,12 @@ def main():
                 continue
             if (si, sid) in used and not allow_reuse:
                 continue
-            score = src_score(src_channels[(si, sid)], len(src_progs[(si, sid)]))
+            country_match = int(
+                bool(t.get("country")) and source_country(source_list[si]) == t["country"]
+            )
+            score = src_score(
+                src_channels[(si, sid)], len(src_progs[(si, sid)]), country_match
+            )
             if best is None or score > best[0]:
                 best = (score, (si, sid))
         if best:
@@ -634,7 +742,7 @@ def main():
             used.add(best[1])
 
     # assemble channels + programmes
-    channels_out = []
+    channels_meta = []  # (target id, [display names], [logo candidates])
     programmes_out = []
     seen_prog = set()
     report = []
@@ -671,15 +779,44 @@ def main():
                 report.append(f"MISSING  {tid:28s} {t['name']}  (no programmes)")
             continue
         plist.sort(key=lambda x: x[0])
-        logo = None
+        names = [t["name"]] + t.get("alt_names", [])
+        if not args.playlist and alt and alt not in names:
+            names.append(alt)  # US curated mode: source name helps name matching
+        cands = []
         if not args.no_icons:
-            logo = resolve_logo(t, tv_index, m3u_logos, api_logos)
-        channels_out.append((tid, t["name"], alt, logo))
+            cands = resolve_logo_candidates(t, tv_index, m3u_logos, api_logos)
+        channels_meta.append((tid, names, cands))
         programmes_out.extend((tid, el) for _, el in plist)
         report.append(
             f"OK       {tid:28s} <- [{src_label}] {alt}  ({len(plist)} programmes)"
-            + ("" if logo else "  [no logo]")
         )
+
+    # verify logo URLs once per unique URL and keep the first working one
+    logo_ok = {}
+    if not args.no_icons:
+        urls = sorted({u for _, _, cands in channels_meta for u in cands})
+        check_icons = bool(args.playlist) and not args.no_icon_check
+        if check_icons and urls:
+            log(f"checking {len(urls)} logo URLs ...")
+            from concurrent.futures import ThreadPoolExecutor
+
+            with ThreadPoolExecutor(max_workers=16) as ex:
+                logo_ok = dict(zip(urls, ex.map(check_icon, urls)))
+            good = sum(1 for v in logo_ok.values() if v == "ok")
+            dead = sum(1 for v in logo_ok.values() if v == "dead")
+            log(f"logo URLs: {good} OK, {dead} dead, {len(urls) - good - dead} unknown")
+        else:
+            logo_ok = {u: "ok" for u in urls}
+
+    channels_out = []
+    no_logo = 0
+    for tid, names, cands in channels_meta:
+        logo = next((u for u in cands if logo_ok.get(u) == "ok"), None) or next(
+            (u for u in cands if logo_ok.get(u) == "unknown"), None
+        )
+        if not logo:
+            no_logo += 1
+        channels_out.append((tid, names, logo))
 
     # keep channels and programmes grouped per channel, channels first
     programmes_out.sort(key=lambda x: (x[0], utc_key(x[1].get("start", ""))))
@@ -706,7 +843,10 @@ def main():
         if auto_missing:
             f.write(f"\n{auto_missing} auto-matched iptv-org channels had no source feed/programmes.\n")
 
-    log(f"channels written: {len(channels_out)}  |  programmes: {len(programmes_out)}")
+    log(
+        f"channels written: {len(channels_out)}  |  programmes: {len(programmes_out)}"
+        + (f"  |  without logo: {no_logo}" if not args.no_icons else "")
+    )
     if missing:
         shown = ", ".join(missing[:30])
         more = f" ... (+{len(missing) - 30} more)" if len(missing) > 30 else ""

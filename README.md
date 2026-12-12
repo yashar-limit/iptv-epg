@@ -120,11 +120,11 @@ python3 build_epg.py --playlist playlist.m3u --group '^(US|UK|CA) •' \
 برای هر کانال یک عنصر `<icon src="...">` در خروجی XMLTV اضافه می‌شود. منبع لوگو به این ترتیب انتخاب می‌شود:
 
 1. فیلد `logo` در `channels.json` (آدرس کامل یا فقط نام فایل از مخزن tv-logos، مثل `"logo": "cnn-us.png"`)
-2. مخزن [tv-logo/tv-logos](https://github.com/tv-logo/tv-logos) (بخش آمریکا)
+2. مخزن [tv-logo/tv-logos](https://github.com/tv-logo/tv-logos) (پوشه‌های آمریکا، بریتانیا و کانادا)
 3. لوگوی پلی‌لیست iptv-org
 4. لوگوی `logos.json` در iptv-org
 
-برای غیرفعال کردن لوگوها: `--no-icons`.
+در حالت پلی‌لیست، آدرس هر لوگو تست می‌شود و اگر خراب باشد (مثل آدرس‌های پنل خصوصی سرویس‌دهنده) لوگوی جایگزین انتخاب می‌شود. برای غیرفعال کردن لوگوها: `--no-icons`.
 
 ## گزینه‌ها
 
@@ -140,6 +140,7 @@ python3 build_epg.py --playlist playlist.m3u --group '^(US|UK|CA) •' \
 | `--out FILE` | مسیر خروجی |
 | `--no-gz` | بدون ساخت نسخهٔ فشرده |
 | `--no-icons` | بدون لوگوی کانال |
+| `--no-icon-check` | بدون بررسی سالم بودن آدرس لوگوها (بررسی در حالت پلی‌لیست پیش‌فرض فعال است) |
 
 ## محدودیت‌ها
 
