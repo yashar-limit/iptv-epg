@@ -20,7 +20,7 @@
     { "id": "NBC.us", "name": "NBC", "match": ["nbc (east|west) stream( hd)?"] },
     { "id": "PBS.us", "name": "PBS", "match": ["pbs stream", "pbs( hd)?"] },
     { "id": "TheCW.us", "name": "The CW", "match": ["cw"] },
-    { "id": "MeTV.us", "name": "MeTV", "match": ["metv"], "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/MeTV_logo_2014.svg/500px-MeTV_logo_2014.svg.png" },
+    { "id": "MeTV.us", "name": "MeTV", "match": ["metv", "me tv network"], "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/MeTV_logo_2014.svg/500px-MeTV_logo_2014.svg.png" },
     { "id": "CoziTV.us", "name": "Cozi TV", "match": ["cozi tv"] },
     { "id": "Grit.us", "name": "Grit", "match": ["grit"] },
     { "id": "Bounce.us", "name": "Bounce", "match": ["bounce tv"] },

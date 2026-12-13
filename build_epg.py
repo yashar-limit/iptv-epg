@@ -156,6 +156,8 @@ def norm_name(s):
         # Hallmark Movies & Mysteries was rebranded Hallmark Mystery (2024)
         ("hallmark movies and mysteries", "hallmark mystery"),
         ("hallmark movies mysteries", "hallmark mystery"),
+        ("me tv", "metv"),  # source feed name "Me TV Network"
+        ("lmn", "lifetime movie"),  # source feed name "LMN HD"
     ):
         s = s.replace(a, b)
     s = re.sub(r"\b(hd|sd|fhd|uhd|4k|8k|hq)\b", " ", s)
