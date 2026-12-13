@@ -1414,6 +1414,72 @@ def main():
     if rehosted:
         log(f"re-hosted {rehosted} channel logos under {picon_dir}")
 
+    # picons for playlist channels without EPG data too (uniform coverage)
+    full_logo_map = {tid: logo for tid, _names, logo in channels_out if logo}
+    if args.playlist and picon_dir and not args.no_icons:
+        from collections import Counter as _Counter
+        from concurrent.futures import ThreadPoolExecutor
+
+        have = set(full_logo_map)
+        extra = []
+        for t in targets:
+            if t["id"] in have:
+                continue
+            cands = resolve_logo_candidates(
+                t, tv_index, m3u_logos, api_logos, iptv_id_by_norm
+            )
+            extra.append((t["id"], [t["name"]] + t.get("alt_names", []), cands))
+        if extra:
+            urls = sorted({u for _, _, cands in extra for u in cands})
+            if args.no_icon_check:
+                ok2 = {u: "ok" for u in urls}
+            else:
+                log(f"checking {len(urls)} picon URLs for channels without EPG ...")
+                with ThreadPoolExecutor(max_workers=16) as ex:
+                    ok2 = dict(zip(urls, ex.map(check_icon, urls)))
+            firsts = _Counter(
+                fp
+                for _tid, _n, cands in extra
+                if (fp := next((u for u in cands if ok2.get(u) in ("ok", "unknown")), None))
+            )
+            demoted = {
+                u for u, n in firsts.items() if n >= 8 and "tv-logo/tv-logos" not in u
+            }
+            want = sorted(
+                {
+                    u
+                    for _, _, cands in extra
+                    for u in cands
+                    if ok2.get(u) in ("ok", "unknown") and u not in demoted
+                }
+            )
+            fetched2 = {}
+            if want:
+                with ThreadPoolExecutor(max_workers=16) as ex:
+                    fetched2 = dict(zip(want, ex.map(fetch_image_png, want)))
+            n_real = n_gen = 0
+            for tid, names, cands in extra:
+                fname = re.sub(r"[^A-Za-z0-9._-]+", "-", tid) + ".png"
+                logo = None
+                for u in cands:
+                    if u in demoted:
+                        continue
+                    data = fetched2.get(u)
+                    if data:
+                        with open(os.path.join(picon_dir, fname), "wb") as f:
+                            f.write(data)
+                        logo = args.picon_base_url.rstrip("/") + "/" + fname
+                        n_real += 1
+                        break
+                if not logo:
+                    make_picon(names[0], os.path.join(picon_dir, fname))
+                    logo = args.picon_base_url.rstrip("/") + "/" + fname
+                    n_gen += 1
+                full_logo_map[tid] = logo
+            log(
+                f"picons for channels without EPG: {n_real} real logos, {n_gen} generated"
+            )
+
     # keep channels and programmes grouped per channel, channels first
     programmes_out.sort(key=lambda x: (x[0], utc_key(x[1].get("start", ""))))
 
@@ -1433,7 +1499,7 @@ def main():
     if args.fix_playlist:
         if not args.playlist:
             ap.error("--fix-playlist requires --playlist")
-        logo_by_tid = {tid: logo for tid, _names, logo in channels_out if logo}
+        logo_by_tid = full_logo_map
         fixed_path = (
             os.path.splitext(args.out)[0]
             + ("_fixed_trimmed.m3u" if args.trim_playlist else "_fixed.m3u")
@@ -1445,6 +1511,13 @@ def main():
             f"wrote {fixed_path} ({changed} logos replaced) - "
             "keep it private: it contains your stream links"
         )
+
+    with open(
+        os.path.join(os.path.dirname(os.path.abspath(args.out)), "logos.json"),
+        "w",
+        encoding="utf-8",
+    ) as f:
+        json.dump(full_logo_map, f, indent=1, sort_keys=True)
 
     report_path = os.path.join(
         os.path.dirname(os.path.abspath(args.out)),
