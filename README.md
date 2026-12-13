@@ -111,7 +111,7 @@ python3 build_epg.py --playlist playlist.m3u --group '^(US|UK|CA) •' \
 
 - شناسهٔ هر کانال در خروجی دقیقاً برابر `tvg-id` پلی‌لیست شماست (`ABC.us@East`، `CNN.us@HD` و ...) تا پلیر بدون تنظیم اضافه تطبیق دهد.
 - لوگو از `tvg-logo` همان پلی‌لیست برداشته می‌شود.
-- اگر کانالی `tvg-id` نداشته باشد، شناسه از روی نام ساخته می‌شود و تطبیق با نام انجام می‌گیرد: ابتدا تطبیق دقیق، بعد پیشوند نام (مثل `NBC - EL PASO KTSM` → فید ملی NBC) و در آخر الگوهای `channels.json` (مثل `HGTV` → `Home and Garden Television`).
+- اگر کانالی `tvg-id` نداشته باشد، شناسه از روی نام ساخته می‌شود و تطبیق با نام انجام می‌گیرد: ابتدا تطبیق دقیق، بعد پیشوند نام (مثل `NBC - EL PASO KTSM` → فید ملی NBC)، کال‌ساین ایستگاه محلی (مثل `FOX - ATLANTA GA WAGA` → فید `WAGA-DT`)، گونه‌های چسبیده/بدون عدد (مثل `Citytv Toronto`، `ITV1+1`) و در آخر الگوهای `channels.json` (مثل `HGTV` → `Home and Garden Television`).
 - `--group REGEX` فقط ورودی‌هایی را نگه می‌دارد که `group-title` آن‌ها با الگو بخواند؛ برای پلی‌لیست‌های بزرگ (VOD + چند کشور) ضروری است.
 - خروجی در `output/us_epg_playlist.xml` و گزارش در `output/playlist_report.txt` نوشته می‌شود (کانال‌های بدون داده با `MISSING` مشخص می‌شوند).
 

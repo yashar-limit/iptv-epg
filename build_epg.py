@@ -80,8 +80,11 @@ def download(url, dest, refresh=False):
 
 ABBREVIATIONS = {
     "skysp": "sky sports",
+    "sp": "sports",
     "mainev": "main event",
+    "ev": "event",
     "fball": "football",
+    "buzzer": "buzzr",
 }
 
 # rule "source name is a prefix of target name" only makes sense for
@@ -106,7 +109,9 @@ AFFILIATE_PREFIXES = {
 
 def norm_name(s):
     """Normalise a channel name for fuzzy matching (--all mode)."""
-    s = s.lower()
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", s)  # camelCase: truTV -> tru TV, SkySpMainEv -> Sky Sp Main Ev
+    s = unicodedata.normalize("NFKD", s.lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))  # accents: Réseau -> reseau
     s = re.sub(r"^[^|]{1,24}\|\s*", "", s)  # "GOLF UK | SKY SPORTS GOLF" -> "SKY SPORTS GOLF"
     s = re.sub(
         r"^(us|ca|uk|gb|de|tr|ir|fr|au|nl|ru|pl|gr|ar|br|mx|in|pk|se|no|dk|fi|es|it|ch|at|be|pt)"
@@ -114,15 +119,43 @@ def norm_name(s):
         "",
         s,
     )
-    s = re.sub(r"\([^)]*\)", " ", s)
+    s = s.replace("(", " ").replace(")", " ")
     s = s.replace("&", " and ").replace("\u00f1", "n")
-    s = re.sub(r"\+(?!\d)", " plus ", s)  # "SkySp+" -> "... plus", but keep "ITV2+1"
+    s = re.sub(r"\+\s*(\d+)", r" plus \1 ", s)  # "+1" and "+" -> plus token
+    s = s.replace("'", " ")  # F'ball -> f ball
+    s = s.replace("reseau des sports", "rds")
+    for a, b in (("skysp", "sky sports"), ("mainev", "main event"), ("fball", "football"), ("buzzer", "buzzr")):
+        s = s.replace(a, b)
     s = re.sub(r"\b(hd|sd|fhd|uhd|4k|8k|hq)\b", " ", s)
     s = re.sub(r"\b(east|west|pacific|mountain|central)\b", " ", s)
     s = re.sub(r"\b(usa|us|national feed|national stream|feed|stream|channel)\b", " ", s)
-    s = re.sub(r"([a-z])\s+(\d)", r"\1\2", s)  # "espn 2" -> "espn2"
-    toks = [ABBREVIATIONS.get(t, t) for t in re.sub(r"[^a-z0-9]+", " ", s).split()]
-    return " ".join(" ".join(toks).split())
+    toks = re.findall(r"[a-z]+|\d+", s)
+    # merge a single-letter token with the next word (f + ball -> fball), expand abbreviations
+    merged = []
+    i = 0
+    while i < len(toks):
+        t = toks[i]
+        if len(t) == 1 and t.isalpha() and i + 1 < len(toks) and toks[i + 1].isalpha():
+            t += toks[i + 1]
+            i += 1
+        merged.extend(ABBREVIATIONS.get(t, t).split())
+        i += 1
+    toks = merged
+    # strip glued suffixes (reelzchannel -> reelz)
+    toks = [re.sub(r"(channel|television)$", "", t) if len(t) > 8 else t for t in toks]
+    # merge numeric tokens with neighbours (espn 2 -> espn2, 5 usa -> 5usa)
+    out = []
+    for t in toks:
+        if t.isdigit() and out:
+            out[-1] += t
+        elif out and out[-1].isdigit() and t.isalpha():
+            out[-1] += t
+        else:
+            out.append(t)
+    toks = out
+    while toks and toks[-1] in ("tv", "television", "channel", "network"):
+        toks.pop()
+    return " ".join(toks)
 
 
 QUALITY_TOKENS = {"hd", "fhd", "uhd", "sd", "4k", "8k", "hq"}
@@ -359,10 +392,13 @@ def parse_playlist(path_or_url, group_re=None):
 def build_playlist_targets(entries, iptv_names):
     """Turn playlist entries into EPG targets keyed by the playlist's own tvg-id.
 
-    Returns (targets, auto_map) where auto_map maps normalised names to ids.
+    Returns (targets, auto_map, joined_map, stripped_map): exact norm map plus
+    lower-priority variants (tokens joined, digits stripped).
     """
     targets = []
     norm_map = defaultdict(list)
+    joined_map = defaultdict(list)
+    stripped_map = defaultdict(list)
     seen_ids = set()
     for e in entries:
         primary = e["tvg_name"] or e["name"]
@@ -412,7 +448,13 @@ def build_playlist_targets(entries, iptv_names):
         )
         for nn in norms:
             norm_map[nn].append(tid)
-    return targets, dict(norm_map)
+            joined = "".join(nn.split())
+            if joined != nn:
+                joined_map[joined].append(tid)
+            stripped = " ".join(re.sub(r"\d+", " ", nn).split())
+            if stripped and stripped != nn:
+                stripped_map[stripped].append(tid)
+    return targets, dict(norm_map), dict(joined_map), dict(stripped_map)
 
 
 # --------------------------------------------------------------------------
@@ -702,6 +744,8 @@ def parse_source(
     curated_targets=None,
     time_offset=0.0,
     per_channel_fix=False,
+    joined_map=None,
+    stripped_map=None,
 ):
     """Stream the XMLTV source and collect matching channels/programmes.
 
@@ -719,6 +763,24 @@ def parse_source(
     horizon = now + timedelta(days=days) if days else None
     pattern_targets = [t for t in targets if t["patterns"]]
     tnorms = [(t["norm"], t["id"]) for t in targets if t.get("norm")]
+    # indexes for the extra fuzzy rules (playlist mode only)
+    cs_index = defaultdict(list)  # callsign -> [tid]
+    first_idx = defaultdict(list)  # single-token norm -> [tid]
+    norm_tokens = {}  # tid -> set(tokens of primary norm)
+    token_idx = defaultdict(set)  # token -> {tid}
+    for t in targets:
+        tid = t["id"]
+        for nm in [t["name"]] + t.get("alt_names", []):
+            for cs in set(re.findall(r"\b[KW][A-Z]{3,4}\b", nm.upper())):
+                if tid not in cs_index[cs]:
+                    cs_index[cs].append(tid)
+        toks = (t.get("norm") or "").split()
+        if len(toks) == 1:
+            first_idx[toks[0]].append(tid)
+        elif len(toks) >= 2:
+            norm_tokens[tid] = set(toks)
+            for tok in set(toks):
+                token_idx[tok].add(tid)
     resolved = False
 
     def resolve():
@@ -750,6 +812,14 @@ def parse_source(
                                     prio[t2] = 0
             if prefix_match:
                 n = norm_name(name)
+
+                def add_hit(tid_, p):
+                    if tid_ not in prio:
+                        hits.append(tid_)
+                        prio[tid_] = p
+                    elif p < prio[tid_]:
+                        prio[tid_] = p
+
                 # target name is a prefix of the source name ("fox news" -> "fox news channel")
                 # only for multi-word targets: "itv" must not swallow "itv be"
                 shorter = [
@@ -769,6 +839,40 @@ def parse_source(
                         if tid not in prio and t.startswith(n + " "):
                             hits.append(tid)
                             prio[tid] = 2
+                # joined-tokens variant ("city tv toronto" / "citytv toronto")
+                if joined_map:
+                    for tid in joined_map.get("".join(n.split()), ()):
+                        add_hit(tid, 1)
+                # digit-stripped variant ("itv1 plus1" / "itv plus")
+                if stripped_map:
+                    sk = " ".join(re.sub(r"\d+", " ", n).split())
+                    for tid in stripped_map.get(sk, ()):
+                        add_hit(tid, 2)
+                # callsign match ("FOX - ATLANTA GA WAGA" -> source "WAGA-DT")
+                for tok in set(re.findall(r"[A-Z0-9]+", name.upper())):
+                    cs = None
+                    if re.fullmatch(r"[KW][A-Z]{3,4}", tok):
+                        cs = tok
+                    elif re.fullmatch(r"[KW][A-Z]{3,4}DT", tok):
+                        cs = tok[:-2]
+                    if cs:
+                        for tid in cs_index.get(cs, ()):
+                            add_hit(tid, 1)
+                # single-word target equals source first token ("tbn" -> "TBN Inspire")
+                if n:
+                    for tid in first_idx.get(n.split()[0], ()):
+                        add_hit(tid, 2)
+                # source tokens are a subset of target tokens
+                # ("sky premiere" -> "sky cinema premiere"); last resort only
+                if not hits:
+                    src_set = set(n.split())
+                    if len(src_set) >= 2:
+                        cand = set()
+                        for tok in src_set:
+                            cand |= token_idx.get(tok, set())
+                        for tid in cand:
+                            if src_set <= norm_tokens.get(tid, set()):
+                                add_hit(tid, 3)
             if hits:
                 source_matches[sid] = hits
                 for tid in hits:
@@ -893,10 +997,16 @@ def write_fixed_playlist(src_path, dst_path, logo_by_tid, group_re=None, trim=Fa
     blocks = []  # trim mode: (normalised group, [lines])
     cur = None
     header = None
+    if os.path.abspath(src_path) == os.path.abspath(dst_path):
+        # in-place rewrite: read everything first so truncation cannot clobber the source
+        with open(src_path, encoding="utf-8", errors="ignore") as fin:
+            src_lines = fin.readlines()
+    else:
+        src_lines = None
     with open(src_path, encoding="utf-8", errors="ignore") as fin, open(
         dst_path, "w", encoding="utf-8"
     ) as fout:
-        for line in fin:
+        for line in src_lines if src_lines is not None else fin:
             if line.startswith("#EXTM3U"):
                 if trim:
                     header = line
@@ -1045,6 +1155,8 @@ def main():
         tv_index, m3u_logos, api_logos = load_logo_sources()
 
     auto_map = None
+    joined_map = None
+    stripped_map = None
     alias_norms = None
     curated_targets = None
     group_re = None
@@ -1058,7 +1170,9 @@ def main():
         iptv_id_by_norm = {}
         for c in iptv_list:
             iptv_id_by_norm.setdefault(norm_name(c["name"]), c["id"])
-        targets, auto_map = build_playlist_targets(entries, iptv_names)
+        targets, auto_map, joined_map, stripped_map = build_playlist_targets(
+            entries, iptv_names
+        )
         if os.path.exists(args.config):
             curated_targets = load_targets(args.config)
             alias_norms = {
@@ -1105,6 +1219,8 @@ def main():
             # multi-timezone countries (US/CA) have legitimately different local
             # schedules; only single-timezone sources (GB) are safe to auto-fix
             per_channel_fix="GB" in os.path.basename(src).upper(),
+            joined_map=joined_map,
+            stripped_map=stripped_map,
         )
         for sid, name in sc.items():
             src_channels[(si, sid)] = name
