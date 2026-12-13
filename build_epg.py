@@ -448,9 +448,7 @@ def build_playlist_targets(entries, iptv_names):
         )
         for nn in norms:
             norm_map[nn].append(tid)
-            joined = "".join(nn.split())
-            if joined != nn:
-                joined_map[joined].append(tid)
+            joined_map["".join(nn.split())].append(tid)
             stripped = " ".join(re.sub(r"\d+", " ", nn).split())
             if stripped and stripped != nn:
                 stripped_map[stripped].append(tid)
@@ -866,14 +864,22 @@ def parse_source(
                         if tid not in prio and t.startswith(n + " "):
                             hits.append(tid)
                             prio[tid] = 2
-                # joined-tokens variant ("city tv toronto" / "citytv toronto")
+                # joined-tokens variant ("city tv toronto" / "citytv toronto",
+                # "aspire" / source "aspi re" from ASPiRE)
+                joined_key = "".join(n.split())
                 if joined_map:
-                    for tid in joined_map.get("".join(n.split()), ()):
+                    for tid in joined_map.get(joined_key, ()):
+                        add_hit(tid, 1)
+                if auto_map:
+                    for tid in auto_map.get(joined_key, ()):
                         add_hit(tid, 1)
                 # digit-stripped variant ("itv1 plus1" / "itv plus")
+                sk = " ".join(re.sub(r"\d+", " ", n).split())
                 if stripped_map:
-                    sk = " ".join(re.sub(r"\d+", " ", n).split())
                     for tid in stripped_map.get(sk, ()):
+                        add_hit(tid, 2)
+                if auto_map:
+                    for tid in auto_map.get(sk, ()):
                         add_hit(tid, 2)
                 # callsign match ("FOX - ATLANTA GA WAGA" -> source "WAGA-DT")
                 for tok in set(re.findall(r"[A-Z0-9]+", name.upper())):
