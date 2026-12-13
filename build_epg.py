@@ -125,7 +125,7 @@ def norm_name(s):
     s = re.sub(r"\+\s*(\d+)", r" plus \1 ", s)  # "+1" and "+" -> plus token
     s = s.replace("'", " ")  # F'ball -> f ball
     s = s.replace("reseau des sports", "rds")
-    for a, b in (("skysp", "sky sports"), ("mainev", "main event"), ("fball", "football"), ("buzzer", "buzzr")):
+    for a, b in (("skysp", "sky sports"), ("mainev", "main event"), ("fball", "football"), ("buzzer", "buzzr"), ("fxm", "fx movie")):
         s = s.replace(a, b)
     s = re.sub(r"\b(hd|sd|fhd|uhd|4k|8k|hq)\b", " ", s)
     s = re.sub(r"\b(east|west|pacific|mountain|central)\b", " ", s)
@@ -620,10 +620,19 @@ def fetch_image_png(url, timeout=15):
     the canvas with padding and centred - so every picon has the same size
     and aspect, whatever the source was. Returns None if not a real image.
     """
+    import hashlib
     import io
 
     from PIL import Image
 
+    cache_dir = os.path.join(CACHE_DIR, "picon_src")
+    cpath = os.path.join(cache_dir, hashlib.md5(url.encode()).hexdigest() + ".png")
+    if os.path.exists(cpath):
+        try:
+            with open(cpath, "rb") as fh:
+                return fh.read()
+        except Exception:  # noqa: BLE001
+            pass
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -643,7 +652,14 @@ def fetch_image_png(url, timeout=15):
         )
         buf = io.BytesIO()
         canvas.save(buf, "PNG", optimize=True)
-        return buf.getvalue()
+        out = buf.getvalue()
+        try:
+            os.makedirs(cache_dir, exist_ok=True)
+            with open(cpath, "wb") as fh:
+                fh.write(out)
+        except Exception:  # noqa: BLE001
+            pass
+        return out
     except Exception:  # noqa: BLE001 - broken logo is not fatal
         return None
 

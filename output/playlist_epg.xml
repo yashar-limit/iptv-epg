@@ -54,6 +54,7 @@
 <channel id="us-fyi"><display-name>US: FYI</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-fyi.png" /></channel>
 <channel id="us-fx-east"><display-name>US: FX EAST</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-fx-east.png" /></channel>
 <channel id="us-fxx-east"><display-name>US: FXX EAST</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-fxx-east.png" /></channel>
+<channel id="us-fxm"><display-name>US: FXM</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-fxm.png" /></channel>
 <channel id="us-game-show-network"><display-name>US: GAME SHOW NETWORK</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-game-show-network.png" /></channel>
 <channel id="us-grit-tv"><display-name>US: GRIT TV</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-grit-tv.png" /></channel>
 <channel id="us-heroes-and-icons-east"><display-name>US: HEROES AND ICONS EAST</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-heroes-and-icons-east.png" /></channel>
@@ -827427,6 +827428,254 @@
 <programme channel="us-fx-east" start="20261214054000 +0000" stop="20261214160000 +0000">
     <title lang="zh">The Family Man</title>
     <desc>Jack's lavish, fast-paced lifestyle changes one Christmas night when he stumbles into a grocery store holdup and disarms the gunman. The next morning he wakes up in bed lying next to Kate, his college sweetheart he left in order to pursue his career, and to the horrifying discovery that his former life no longer exists. As he stumbles through this alternate suburban universe, Jack finds himself at</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261211163000 +0000" stop="20261211181000 +0000">
+    <title lang="zh">The Lion</title>
+    <desc>Living an idyllic existence on a Kenyan wildlife preserve, Tina (Pamela Franklin) is remarkably at home with the resident animals. In fact, she is so comfortable with the various creatures that her best friend is an adult lion. While Tina isn't too worried by this relationship, her mother, Christine (Capucine), becomes extremely concerned, and requests that her ex-husband -- Tina's father, Robert </desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261211181000 +0000" stop="20261211200000 +0000">
+    <title lang="zh">Gleaming the Cube</title>
+    <desc>A California skateboarder (Christian Slater) solves and avenges the death of his adopted Vietnamese brother.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261211200000 +0000" stop="20261211222000 +0000">
+    <title lang="zh">Die Hard</title>
+    <desc>New York City policeman John McClane is visiting his estranged wife and two daughters on Christmas Eve. He joins her at a holiday party in the headquarters of the Japanese-owned business she works for. But the festivities are interrupted by a group of terrorists who take over the exclusive high-rise, and everyone in it. Very soon McClane realizes that there's no one to save the hostages -- but him</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261211222000 +0000" stop="20261212004000 +0000">
+    <title lang="zh">Die Hard 2</title>
+    <desc>A year after his heroics in L.A., detective John McClane (Bruce Willis) is mixed up in another terrorist plot, this time at Washington Dulles International Airport, where he is waiting for his wife (Bonnie Bedelia). That same night, South American politico and drug profiteer Ramon Esperanza (Franco Nero) is arriving in U.S. custody. McClane takes action when a treasonous ex-colonel (William Sadler</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261212004000 +0000" stop="20261212032000 +0000">
+    <title lang="zh">Die Hard With a Vengeance</title>
+    <desc>Detective John McClane (Bruce Willis) is now divorced, alcoholic and jobless after getting fired for his reckless behavior and bad attitude. He is called back into action, however, when a cryptic terrorist (Jeremy Irons) takes New York City hostage in a lethal game of "Simon Says" and refuses to speak with anyone but McClane. Teaming up with a street-savvy electrician named Zeus Carver (Samuel L. </desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261212032000 +0000" stop="20261212051000 +0000">
+    <title lang="zh">I'll Be Home for Christmas</title>
+    <desc>Estranged from his father (Gary Cole), college student Jake (Jonathan Taylor Thomas) is lured home to New York for Christmas with the promise of receiving a classic Porsche as a gift. When the bullying football team dumps him in the desert in a Santa suit, Jake is left without identification or money to help him make the journey. Meanwhile, his girlfriend, Allie (Jessica Biel), does not know where</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261212051000 +0000" stop="20261212065500 +0000">
+    <title lang="zh">Jingle All the Way</title>
+    <desc>Workaholic Howard Langston (Arnold Schwarzenegger) wants to make things up to his son, Jamie (Jake Lloyd), and wife, Liz (Rita Wilson). He promises to get Jamie the hottest toy of the season, Turbo-Man -- even though it's Christmas Eve and the toy is practically sold out. As Langston hunts down the elusive gift, he runs into mailman Myron (Sinbad), another father on the same quest. With the clock </desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261212065500 +0000" stop="20261212085000 +0000">
+    <title lang="zh">Jingle All the Way 2</title>
+    <desc>A child's father and stepfather engage in an all-out battle to get her the toy of her dreams for Christmas.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261212085000 +0000" stop="20261212110000 +0000">
+    <title lang="zh">Carousel</title>
+    <desc>Based on the lauded Rodgers and Hammerstein stage musical, this film follows the romance of Billy Bigelow (Gordon MacRae), a charming carousel barker, and Julie Jordan (Shirley Jones), a pretty worker from a nearby mill. When the attractive young couple gets married, they also both find themselves unemployed, which puts a strain on their relationship. When Billy finds out that Julie is pregnant, h</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261212110000 +0000" stop="20261212123500 +0000">
+    <title lang="zh">The Day the Earth Stood Still</title>
+    <desc>When a UFO lands in Washington, D.C., bearing a message for Earth's leaders, all of humanity stands still. Klaatu has come on behalf of alien life who have been watching Cold War-era nuclear proliferation on Earth. But it is Klaatu's soft-spoken robot Gort that presents a more immediate threat to onlookers. A single mother and her son teach the world about peace and tolerance in this moral fable, </desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261212123500 +0000" stop="20261212141500 +0000">
+    <title lang="zh">Black Widow</title>
+    <desc>At a party, Broadway producer Peter Denver (Van Heflin) meets Nancy Ordway (Peggy Ann Garner), a young writer struggling to make it in New York City. Taking pity on her, Denver offers Nancy his apartment as a place to write while his wife, Iris (Gene Tierney), is away. Shortly after, Nancy is found dead in his bathroom, apparently murdered, and Denver is, of course, the main suspect. As rumors swi</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261212141500 +0000" stop="20261212163000 +0000">
+    <title lang="zh">The King and I</title>
+    <desc>In this film adaptation of the Rodgers &amp; Hammerstein musical, widowed Welsh mother Anna Leonowens (Deborah Kerr) becomes a governess and English tutor to the wives and many children of the stubborn King Mongkut of Siam (Yul Brynner). Anna and the king have a clash of personalities as she works to teach the royal family about the English language, customs and etiquette, and rushes to prepare a part</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261212163000 +0000" stop="20261212181000 +0000">
+    <title lang="zh">The Neptune Factor</title>
+    <desc>When an earthquake on the ocean floor causes an underwater laboratory to fall into a deep trench and places the scientists' lives in peril, Cmdr. Adrian Blake (Ben Gazzara) embarks on a rescue mission in his small experimental submarine. Along with a crew that includes Dr. Leah Jansen (Yvette Mimieux) and diver Don MacKay (Ernest Borgnine), Blake attempts to save the scientists from the unexplored</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261212181000 +0000" stop="20261212200000 +0000">
+    <title lang="zh">The Ghost and Mrs. Muir</title>
+    <desc>Defying her conventional in-laws, young widow Lucy Muir (Gene Tierney) leaves London with her young daughter and moves away for a quieter life in a secluded seaside cottage. Lucy discovers the ghost of the deceased former owner, sea captain Daniel Gregg (Rex Harrison), is haunting the house, but gathers the courage to stand up to him, and woman and ghost become friends. Faced with dwindling means </desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261212200000 +0000" stop="20261212221000 +0000">
+    <title lang="zh">A Christmas Carol</title>
+    <desc>Dickens' London miser Ebenezer Scrooge (George C. Scott) meets the ghosts of Christmases past, present and yet to come.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261212221000 +0000" stop="20261213000000 +0000">
+    <title lang="zh">Jingle All the Way</title>
+    <desc>Workaholic Howard Langston (Arnold Schwarzenegger) wants to make things up to his son, Jamie (Jake Lloyd), and wife, Liz (Rita Wilson). He promises to get Jamie the hottest toy of the season, Turbo-Man -- even though it's Christmas Eve and the toy is practically sold out. As Langston hunts down the elusive gift, he runs into mailman Myron (Sinbad), another father on the same quest. With the clock </desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213000000 +0000" stop="20261213025000 +0000">
+    <title lang="zh">Spider-Man 2</title>
+    <desc>When a failed nuclear fusion experiment results in an explosion that kills his wife, Dr. Otto Octavius is transformed into Dr. Octopus, a cyborg with deadly metal tentacles. Doc Ock blames Spider-Man for the accident and seeks revenge. Meanwhile, Spidey's alter ego, Peter Parker, faces fading powers and self-doubt. Complicating matters are his best friend's hatred for Spider-Man and his true love'</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213025000 +0000" stop="20261213054500 +0000">
+    <title lang="zh">Spider-Man 3</title>
+    <desc>Peter Parker and M.J. seem to finally be on the right track in their complicated relationship, but trouble looms for the superhero and his lover. Peter's Spider-Man suit turns black and takes control of him, not only giving Peter enhanced power but also bringing out the dark side of his personality. He must overcome the suit's influence as two supervillains, Sandman and Venom, rise up to destroy h</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213054500 +0000" stop="20261213074000 +0000">
+    <title lang="zh">Morbius</title>
+    <desc>Dangerously ill with a rare blood disorder and determined to save others from the same fate, Dr. Morbius attempts a desperate gamble. While at first it seems to be a radical success, a darkness inside of him is soon unleashed.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213074000 +0000" stop="20261213080000 +0000">
+    <title lang="zh">FXM Presents</title>
+    <desc>An examination of the process of making movies follows a production from script to screen.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213080000 +0000" stop="20261213095000 +0000">
+    <title lang="zh">Enemy Mine</title>
+    <desc>During a war between humans and the reptilian Drac race, spaceship pilot Willis Davidge ends up stranded on an alien world, along with enemy fighter Jeriba Shigan. While both Willis and his Drac counterpart can breathe on the planet, the environment and its creatures are relatively hostile, forcing the two to work together to survive. As time goes by, Willis and Jeriba become unlikely friends, tho</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213095000 +0000" stop="20261213110000 +0000">
+    <title lang="zh">Surf Party</title>
+    <desc>An Arizona gal (Patricia Morrow) and her friends enjoy sun, sand and romance when they drive out to California for a surfing vacation.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213110000 +0000" stop="20261213123500 +0000">
+    <title lang="zh">The Adventures of Hajji Baba</title>
+    <desc>A clever Persian barber (John Derek) wows the harem and wins a princess (Elaine Stewart) by saving her from an evil prince.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213123500 +0000" stop="20261213143000 +0000">
+    <title lang="zh">The 300 Spartans</title>
+    <desc>Xerxes of Persia invades Greece with his army; Leonidas (Richard Egan) of Sparta fights back at Thermopylae.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213143000 +0000" stop="20261213161500 +0000">
+    <title lang="zh">Bedazzled</title>
+    <desc>Stanley Moon (Dudley Moore) is a bumbling short-order cook, infatuated with Margaret (Eleanor Bron), the statuesque waitress he works with at Wimpy Burger in London. On the verge of suicide, he meets George Spiggott (Peter Cook), the devil, who, in return for his soul, grants him seven wishes to woo the challenging Margaret. Despite the wishes and the advice of the Seven Deadly Sins, including Lil</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213161500 +0000" stop="20261213184000 +0000">
+    <title lang="zh">The Egyptian</title>
+    <desc>In ancient Egypt, Sinuhe (Edmund Purdom) is a would-be doctor who saves the life of a young man (Michael Wilding) suffering from a seizure. When the afflicted youth awakes, he introduces himself as the Pharaoh Akhnaton and makes Sinuhe the royal healer. While working at his new, prestigious post, Sinuhe suffers through a botched romance and the death of his adoptive parents. Despondent, he leaves </desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213184000 +0000" stop="20261213200000 +0000">
+    <title lang="zh">The Alligator People</title>
+    <desc>Newly married nurse Joyce Webster (Beverly Garland) doesn't know what to think when her husband, Paul (Richard Crane), disappears during a train ride. She hires private investigators and eventually tracks him to an old bayou plantation, where the owner (Frieda Inescort) insists she's never heard of Paul. Joyce sticks around anyway and soon learns that local doctor Mark Sinclair (George Macready) h</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213200000 +0000" stop="20261213225000 +0000">
+    <title lang="zh">Spider-Man 2</title>
+    <desc>When a failed nuclear fusion experiment results in an explosion that kills his wife, Dr. Otto Octavius is transformed into Dr. Octopus, a cyborg with deadly metal tentacles. Doc Ock blames Spider-Man for the accident and seeks revenge. Meanwhile, Spidey's alter ego, Peter Parker, faces fading powers and self-doubt. Complicating matters are his best friend's hatred for Spider-Man and his true love'</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261213225000 +0000" stop="20261214004500 +0000">
+    <title lang="zh">Morbius</title>
+    <desc>Dangerously ill with a rare blood disorder and determined to save others from the same fate, Dr. Morbius attempts a desperate gamble. While at first it seems to be a radical success, a darkness inside of him is soon unleashed.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261214004500 +0000" stop="20261214033500 +0000">
+    <title lang="zh">The Amazing Spider-Man</title>
+    <desc>Abandoned by his parents and raised by an aunt and uncle, teenager Peter Parker, AKA Spider-Man, is trying to sort out who he is and exactly what his feelings are for his first crush, Gwen Stacy. When Peter finds a mysterious briefcase that was his father's, he pursues a quest to solve his parents' disappearance. His search takes him to Oscorp and the lab of Dr. Curt Connors, setting him on a coll</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-fxm" start="20261214033500 +0000" stop="20261214160000 +0000">
+    <title lang="zh">The Amazing Spider-Man 2</title>
+    <desc>Greater conflict lies ahead for Spider-Man, with the emergence of Electro, a foe far more powerful than he is and the return of his old friend, Harry Osborn.</desc>
     <date>20261214</date>
     <audio>
       <stereo>stereo</stereo>
