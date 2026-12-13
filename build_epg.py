@@ -650,43 +650,70 @@ def fetch_image_png(url, timeout=15):
 
 
 def make_picon(name, path, width=PICON_CANVAS, height=PICON_CANVAS):
-    """Render a simple name picon (dark tile with the channel name)."""
-    import colorsys
-    import zlib
+    """Render a generated name picon in the same style as real logos.
 
+    Transparent background, big white bold text sized to fill the frame
+    (with the same padding as normalised logos), centred - so generated
+    picons are indistinguishable in layout from re-hosted real logos.
+    """
     from PIL import Image, ImageDraw, ImageFont
 
-    hue = (zlib.crc32(name.encode()) % 360) / 360
-    r, g, b = colorsys.hsv_to_rgb(hue, 0.45, 0.30)
-    img = Image.new("RGB", (width, height), (int(r * 255), int(g * 255), int(b * 255)))
+    img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    draw.rectangle([0, 0, width - 1, height - 1], outline=(255, 255, 255, 60), width=3)
 
     text = re.sub(r"^(US|CA|UK|GB|IR)\s*[:\-\u2022|]\s*", "", name, flags=re.I).strip() or name
     text = re.sub(r"\s+(FHD|UHD|HD|SD|4K)$", "", text, flags=re.I)
+    text = re.sub(r"\s+", " ", text).upper()
+    max_w = width - 2 * PICON_PADDING
+    max_h = height - 2 * PICON_PADDING
     font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-    for size in range(72, 18, -2):
-        font = ImageFont.truetype(font_path, size)
-        words = text.split()
-        lines, line = [], ""
+
+    def wrap(words, f):
+        out, line = [], ""
         for w in words:
+            while draw.textlength(w, font=f) > max_w and len(w) > 1:
+                lo, hi = 1, len(w)
+                while lo < hi:
+                    mid = (lo + hi + 1) // 2
+                    if draw.textlength(w[:mid], font=f) <= max_w:
+                        lo = mid
+                    else:
+                        hi = mid - 1
+                out.append(w[:lo])
+                w = w[lo:]
             test = (line + " " + w).strip()
-            if draw.textlength(test, font=font) <= width - 48 or not line:
+            if draw.textlength(test, font=f) <= max_w or not line:
                 line = test
             else:
-                lines.append(line)
+                out.append(line)
                 line = w
         if line:
-            lines.append(line)
-        if len(lines) <= 3 and all(draw.textlength(x, font=font) <= width - 48 for x in lines):
+            out.append(line)
+        return out
+
+    font = lines = None
+    line_h = 0
+    for size in range(180, 19, -2):
+        f = ImageFont.truetype(font_path, size)
+        wrapped = wrap(text.split(), f)
+        lh = int(size * 1.15)
+        if (
+            len(wrapped) <= 3
+            and lh * len(wrapped) <= max_h
+            and all(draw.textlength(x, font=f) <= max_w for x in wrapped)
+        ):
+            font, lines, line_h = f, wrapped, lh
             break
-    line_h = size + 8
+    if font is None:  # very long name: smallest size, hard-wrapped
+        font = ImageFont.truetype(font_path, 20)
+        lines = wrap(text.split(), font)
+        line_h = 24
     y = (height - line_h * len(lines)) / 2
     for line in lines:
         tw = draw.textlength(line, font=font)
-        draw.text(((width - tw) / 2, y), line, font=font, fill=(255, 255, 255))
+        draw.text(((width - tw) / 2, y), line, font=font, fill=(255, 255, 255, 255))
         y += line_h
-    img.save(path, "PNG")
+    img.save(path, "PNG", optimize=True)
 
 
 def check_icon(url, timeout=8):
