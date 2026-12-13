@@ -792,6 +792,62 @@ def make_picon(name, path, width=PICON_CANVAS, height=PICON_CANVAS):
     img.save(path, "PNG", optimize=True)
 
 
+_GLASS_BASE = None
+
+
+def _glass_base(size=PICON_CANVAS):
+    """Uniform frosted-glass tile background (cached)."""
+    global _GLASS_BASE
+    if _GLASS_BASE is not None:
+        return _GLASS_BASE
+    from PIL import Image, ImageDraw, ImageFilter
+
+    strip = Image.new("RGBA", (1, size))
+    top, bot = (56, 64, 80, 242), (22, 26, 36, 242)
+    for y in range(size):
+        t = y / (size - 1)
+        strip.putpixel((0, y), tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(4)))
+    grad = strip.resize((size, size))
+    inset = 28
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        [inset, inset, size - inset, size - inset], radius=72, fill=255
+    )
+    base = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    base.paste(grad, (0, 0), mask)
+    sheen = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    ImageDraw.Draw(sheen).ellipse(
+        [-size * 0.35, -size * 0.45, size * 0.75, size * 0.35], fill=(255, 255, 255, 52)
+    )
+    base.alpha_composite(sheen.filter(ImageFilter.GaussianBlur(45)))
+    clipped = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    clipped.paste(base, (0, 0), mask)
+    ImageDraw.Draw(clipped).rounded_rectangle(
+        [inset, inset, size - inset, size - inset],
+        radius=72,
+        outline=(255, 255, 255, 110),
+        width=3,
+    )
+    _GLASS_BASE = clipped
+    return clipped
+
+
+def glassify_picon(path):
+    """Re-render one picon file onto the uniform glass tile."""
+    from PIL import Image
+
+    im = Image.open(path).convert("RGBA")
+    bbox = im.getchannel("A").getbbox()
+    if bbox:
+        im = im.crop(bbox)
+    size = PICON_CANVAS
+    inner = size - 2 * (28 + 40)
+    im.thumbnail((inner, inner), Image.LANCZOS)
+    tile = _glass_base(size).copy()
+    tile.alpha_composite(im, ((size - im.width) // 2, (size - im.height) // 2))
+    tile.save(path, "PNG", optimize=True)
+
+
 def check_icon(url, timeout=8):
     """Check a logo URL: 'ok' (serves an image), 'dead' (refused/4xx) or 'unknown' (timeout)."""
     import socket
@@ -1695,6 +1751,21 @@ def main():
             log(
                 f"picons for channels without EPG: {n_real} real logos, {n_gen} generated"
             )
+
+    # UK channels get a uniform frosted-glass tile treatment
+    if args.playlist and picon_dir:
+        uk_done = 0
+        for t in targets:
+            if t.get("country") != "uk" or t["id"] not in full_logo_map:
+                continue
+            p = os.path.join(
+                picon_dir, re.sub(r"[^A-Za-z0-9._-]+", "-", t["id"]) + ".png"
+            )
+            if os.path.exists(p):
+                glassify_picon(p)
+                uk_done += 1
+        if uk_done:
+            log(f"glass picons applied to {uk_done} UK channels")
 
     # keep channels and programmes grouped per channel, channels first
     programmes_out.sort(key=lambda x: (x[0], utc_key(x[1].get("start", ""))))
