@@ -51,6 +51,15 @@ CBS_EYE_URL = (
     "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/"
     "united-states/cbs-logo-white-us.png"
 )
+# unified network logos (tv-logos/playlist sources for these are wrong or blank)
+METV_LOGO_URL = (
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/"
+    "MeTV_logo_2014.svg/500px-MeTV_logo_2014.svg.png"
+)
+ION_LOGO_URL = (
+    "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/"
+    "united-states/ion-television-us.png"
+)
 
 CACHE_MAX_AGE = 12 * 3600  # seconds
 
@@ -586,6 +595,18 @@ def resolve_logo_candidates(target, tv_index, m3u_logos, api_logos, iptv_id_by_n
     _toks = norm_name(target["name"]).split()
     if _toks and _toks[0] == "cbs" and (len(_toks) == 1 or _toks[1] not in ("sports", "news")):
         out.append(CBS_EYE_URL)
+    # MeTV / ION network channels likewise use their official network logos
+    # (source logos for these are a wrong foreign channel / blank placeholder);
+    # MeTV Toons/Plus and ION Mystery/Plus are separate brands, excluded
+    _raw_up = target["name"].upper()
+    if (
+        re.search(r"\bMETV\b", _raw_up)
+        and "TOONS" not in _raw_up
+        and "PLUS" not in _raw_up
+    ):
+        out.append(METV_LOGO_URL)
+    if _toks and _toks[0] == "ion" and (len(_toks) == 1 or _toks[1] not in ("mystery", "plus")):
+        out.append(ION_LOGO_URL)
     country = target.get("country")
     suffixes = ([country] if country else []) + [s for s in TVLOGOS_FOLDERS if s != country]
 
