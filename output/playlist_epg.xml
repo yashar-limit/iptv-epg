@@ -102,6 +102,7 @@
 <channel id="us-tv-land"><display-name>US: TV LAND</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-tv-land.png" /></channel>
 <channel id="us-tv-land-west"><display-name>US: TV LAND WEST</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-tv-land-west.png" /></channel>
 <channel id="us-tv-one"><display-name>US: TV ONE</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-tv-one.png" /></channel>
+<channel id="us-up-tv"><display-name>US: UP TV</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-up-tv.png" /></channel>
 <channel id="us-vice"><display-name>US: VICE</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-vice.png" /></channel>
 <channel id="us-we-tv"><display-name>US: WE TV</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-we-tv.png" /></channel>
 <channel id="us-hsn-2"><display-name>US: HSN 2</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-hsn-2.png" /></channel>
@@ -964026,6 +964027,582 @@
 <programme channel="us-univision-west" start="20261215050000 +0000" stop="20261215160000 +0000">
     <title lang="zh">Live: Contacto deportivo</title>
     <desc>El destino obligado de los amantes del deporte para estar al día con las noticias más importantes y los partidos más destacados de todos los principales deportes.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261212160000 +0000" stop="20261212170000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Nearing the end of his training, Nolan faces his biggest challenge as a police officer yet when he must come to terms with the choices he has made in pursuit of the truth.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261212170000 +0000" stop="20261212180000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Officer John Nolan and Officer Nyla Harper are assigned to a community policing center in an attempt to rebuild their station's reputation in the community.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261212180000 +0000" stop="20261212190000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Officer John Nolan's mom makes an unannounced visit, which complicates his life; Sgt. Grey considers retiring.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261212190000 +0000" stop="20261212200000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Officer Jackson West's relationship with his new training officer, Stanton, escalates, and he begins to work with Sgt. Grey to find a solution.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261212200000 +0000" stop="20261212210000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Officer Nolan is taken hostage by a man with nothing to lose; Officer Jackson and his training officer, Officer Doug Stanton, reach a tipping point in their relationship that could end Jackson's career.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261212210000 +0000" stop="20261212220000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Officer Nolan's decision to return to school to become a training officer proves to be much harder than he expected; Officer Chen considers going into undercover work after getting a taste of the job.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261212220000 +0000" stop="20261212230000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>The team gets the true crime docuseries treatment when it analyzes a recent case featuring a former child actor whose adult life has garnered him a cult following.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261212230000 +0000" stop="20261213000000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Officer Nolan, Officer Harper and Detective Lopez are assigned to the kidnapping of the son of a criminal court judge who has a long list of enemies who could possibly be involved.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213000000 +0000" stop="20261213010000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>An Amber Alert sends the team on a race against time to find a newborn infant who was stolen from a local hospital; Officers Jackson and Chen work their last shift as rookies as Officer Nolan continues for 30 more days.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213010000 +0000" stop="20261213020000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Harper and Nolan respond to a bank robbery in progress and realize the motives of the thief run much deeper than just needing money; Jackson and Chen's first day riding without training officers isn't what they thought it would be.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213020000 +0000" stop="20261213030000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>When professor Fiona Ryan's car window is smashed following a series of mysterious notes, Nolan volunteers to guard her house overnight; Lucy notices that Tim is being much nicer to his new trainee than he was with her, and she does not like it.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213030000 +0000" stop="20261213040000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>After rushing his son to the hospital following his collapse, Nolan is reunited with his ex-wife, and they must come together to help their son; Detective Lopez discovers La Fiera is in the same hospital and wants to find out exactly why.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213040000 +0000" stop="20261213050000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Officers Nolan and Bradford hope they can de-escalate a drug war before any innocent lives are lost; Officer Harper hopes she can get Officer Chen ready to go undercover.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213050000 +0000" stop="20261213060000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Officer Nolan mildly injures himself while chasing down a shoplifter and the local district attorney wants to charge the suspect with assault, despite Nolan's wishes; Lucy goes undercover; Lopez's wedding venue is seized by the FBI.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213060000 +0000" stop="20261213070000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Officer Nolan and the entire team race against the clock to locate Lopez after she is kidnapped on her wedding day, not only to save her life but her unborn child's.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213070000 +0000" stop="20261213080000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Officer Nolan and Officer Chen's run-in with an infamous thief tips them off to a potentially big heist surrounding the Getty's big gala event; Nolan works up the courage to ask Bailey out on a date.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213080000 +0000" stop="20261213083000 +0000">
+    <title lang="zh">See Wrinkles and Bags Vanish Instantly With GEN90!!</title>
+    <desc>GEN90 Instant Wrinkle Treatment with Retinol will turn back the clock! The Pharmacist's solution for wrinkles, instant and long-term! Visibly reduces the appearance of crow's feet and fine lines instantly! Get fast, visible, long-lasting results!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213083000 +0000" stop="20261213090000 +0000">
+    <title lang="zh">Natural Blood Pressure Management</title>
+    <desc>Unleash the power of My Best Heart's patented Red Spinach-Potassium Nitrate combination, plus 8 natural dietary blood pressure regulators to maintain a normal healthy range. Improve circulation and restore more youthful energy and vitality.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213090000 +0000" stop="20261213093000 +0000">
+    <title lang="zh">Cindy Crawford talks about the latest breakthroughs in skincare</title>
+    <desc>Join Cindy Crawford as she talks to real customers about the breakthrough skincare system that keeps them looking their best. Take a trip to the stunning French countryside to see the rare French melon that defies the aging process.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213093000 +0000" stop="20261213100000 +0000">
+    <title lang="zh">Paid Programming</title>
+    <desc>Paid programming.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213100000 +0000" stop="20261213103000 +0000">
+    <title lang="zh">Paid Programming</title>
+    <desc>Paid programming.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213103000 +0000" stop="20261213110000 +0000">
+    <title lang="zh">Under Eye Bags? SOLUTION!</title>
+    <desc>Plexaderm helps reduce Under Eye Bags, Dark Circles, and Wrinkles in just 10 minutes!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213110000 +0000" stop="20261213113000 +0000">
+    <title lang="zh">Euro Arts</title>
+    <desc>Toscanini, the hot-headed conductor, bravely defies Mussolini early on; Furtwängler, a dyed-in-the-wool conservative, on the other hand, proclaims that art is always apolitical and reluctantly makes a pact with the Nazis.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213113000 +0000" stop="20261213120000 +0000">
+    <title lang="zh">The Sunday Mass</title>
+    <desc>Please join us each Sunday for the celebration of The Sunday Mass.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213120000 +0000" stop="20261213125900 +0000">
+    <title lang="zh">In Touch With Dr. Charles Stanley</title>
+    <desc>Charles Stanley, pastor of the First Baptist Church in Atlanta, shares his insights on Christian faith and enlightens viewers with spiritual motivation.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213125900 +0000" stop="20261213133000 +0000">
+    <title lang="zh">Your Move With Andy Stanley</title>
+    <desc>God uses imperfect people to accomplish his perfect plan.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213133000 +0000" stop="20261213140000 +0000">
+    <title lang="zh">The Pastor's Study</title>
+    <desc>Biblical preaching to bring unbelievers to saving faith in Jesus Christ and to strengthen the faith of those who are already believers.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213140000 +0000" stop="20261213150000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>A convicted killer resorts to drastic measures to avoid deportation, leading Charlie and Rex to re-open his case.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213150000 +0000" stop="20261213160000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>When Sarah's old friend suffers an attack that leaves him in a coma, she travels to Toronto to confront his wife, while Charlie and Rex find suspects closer to home.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213160000 +0000" stop="20261213170000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>Charlie and Rex's routine gets derailed when they discover a stranger dying in their kitchen, turning their home into a crime scene.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213170000 +0000" stop="20261213180000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>When a so-called time traveler warns Major Crimes about a bomb threat, Charlie and Rex are enlisted to protect a prominent political figure at risk of assassination.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213180000 +0000" stop="20261213190000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>Jesse's music teacher is killed at his recording studio; Charlie and Rex link the crime to a seemingly unrelated murder.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213190000 +0000" stop="20261213200000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>When a murder investigation devolves into a kidnapping, Rex's nose leads him and Charlie to Bell Island, and right into the middle of a double murder plot.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213200000 +0000" stop="20261213210000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>With the rest of the team racing to stop an illicit weapons sale, Rex resolves to bring justice all on his own when he witnesses a murder while stuck at home.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213210000 +0000" stop="20261213220000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>Donovan tracks a marine smuggling operation, the team investigates the night of a wedding to uncover why the best man ended up at the bottom of the Atlantic.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213220000 +0000" stop="20261213230000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>A K9-in-training leads her partner to a real crime scene; she uses her personal connection to the case to help Major Crimes bring justice to the victim's family.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261213230000 +0000" stop="20261214000000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>After the confrontation between a murder writer and a victim's wife goes viral, the team reopens the seven-year-old cold case, uncovering new evidence.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214000000 +0000" stop="20261214010000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>The beekeeping association's president is discovered dead from bee stings; a mysterious note prompts the investigative team to look into the unusual circumstances.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214010000 +0000" stop="20261214020000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>Jesse and Stella's band gig goes sour when they become the victims of a mass poisoning, becoming key witnesses in piecing together a deadly night at the pub.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214020000 +0000" stop="20261214030000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>After a man is stabbed by an intruder who left no trace of a break-in, Rex's senses reveal it was only a practice run for a scheme that goes much deeper.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214030000 +0000" stop="20261214040000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>When the sole witness against the son of a powerful mob boss goes missing in the woods, it's up to Mark, Rex and Jesse to track him down. Unfortunately, the mob boss has already hired an assassin to find the witness as well. It becomes a deadly game as Mark, Rex, Jesse and the witness are hunted by the skilled and cunning hired gun.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214040000 +0000" stop="20261214050000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>A young lawyer is snatched off the street, but the team can't track her down until they locate the sole witness - a child who disappeared from the scene. Rex connects with the traumatized boy, who communicates primarily through drawing. The team races to uncover who is behind the kidnapping and at the centre of a money laundering scheme before the criminal rids themselves of their depreciating ass</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214050000 +0000" stop="20261214060000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>When businessman Jake Kaufman is found dead on his yacht, all suspicion falls onto a deckhand who ran from the scene; as Mark and Rex search for motives and clues, it seems that the businessman's missing watch might be what the killer was after; Rex being unable to find traces of the watch on any of the suspects, the hunt for the elusive watch and the killer becomes a race against time to save ano</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214060000 +0000" stop="20261214070000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>An announcement on the future of the Devereaux Gin Distillery is cut short when the owner is found drowned in his own spirits; the three heirs to the family business become prime suspects as Rex sniffs out the secret ingredient behind a groundbreaking new gin recipe, while Mark revisits the night of the murder to put the family drama to rest.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214070000 +0000" stop="20261214080000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>When a survivalist competition broadcasts a finalist's body live on air, the team must figure out who was serious about burying their competition. Mark and Rex discover that the staged bear attack was actually murder, but the show must go on. Rex's keen hearing reveals a dead giveaway in the botched broadcast, leading the team to stage their own finale to catch the killer - live on TV.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214080000 +0000" stop="20261214083000 +0000">
+    <title lang="zh">The Aging Brain</title>
+    <desc>Learn what's behind mental decline with age, and how to improve memory, focus and concentration with NeuroQ's Darrin Peterson and Dale Bredesen MD.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214083000 +0000" stop="20261214090000 +0000">
+    <title lang="zh">See Wrinkles and Bags Vanish Instantly With GEN90!!</title>
+    <desc>GEN90 Instant Wrinkle Treatment with Retinol will turn back the clock! The Pharmacist's solution for wrinkles, instant and long-term! Visibly reduces the appearance of crow's feet and fine lines instantly! Get fast, visible, long-lasting results!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214090000 +0000" stop="20261214093000 +0000">
+    <title lang="zh">Ready for a safer shower? Enjoy a one-day bath remodel with Jacuzzi.</title>
+    <desc>Trusted brand Jacuzzi Bath Remodel and interior designer Christina Hall share their secrets on how you can easily and affordably transform your bathroom into a gorgeous custom, safe, stylish space in 1 day! Call for a FREE quote &amp; installation.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214093000 +0000" stop="20261214100000 +0000">
+    <title lang="zh">Paid Programming</title>
+    <desc>Paid programming.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214100000 +0000" stop="20261214103000 +0000">
+    <title lang="zh">Natural Blood Pressure Management</title>
+    <desc>Unleash the power of My Best Heart's patented Red Spinach-Potassium Nitrate combination, plus 8 natural dietary blood pressure regulators to maintain a normal healthy range. Improve circulation and restore more youthful energy and vitality.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214103000 +0000" stop="20261214110000 +0000">
+    <title lang="zh">CSN Mint - 2027 Silver Eagles MS70 First Strike Presale</title>
+    <desc>Be among the first to reserve the new 2027 Silver American Eagle! CSN Mint offers these stunning coins certified PERFECT MS70 First Strike by ANACS, individually numbered out of 35,000; don't miss this exclusive presale opportunity!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214110000 +0000" stop="20261214120000 +0000">
+    <title lang="zh">Heartland</title>
+    <desc>Amy and Jack retrain Edwin's horse for carriage racing, bringing Amy and Edwin closer; Logan takes on his first client horse; election night arrives for Lou just as the family faces a difficult loss.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214120000 +0000" stop="20261214140000 +0000">
+    <title lang="zh">A Cape Cod Christmas</title>
+    <desc>When a children's author hosts one last Christmas dinner with her disagreeable siblings before they sell the family house, she reunites with her childhood sweetheart who helps her find a way to keep the home she loves so dearly.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214140000 +0000" stop="20261214160000 +0000">
+    <title lang="zh">Christmas Catch</title>
+    <desc>Detective Mackenzie Bennett is hot on the trail of Carson, a suspected diamond thief, and goes undercover to catch him in the act. While working, Mack not only falls for Carson but begins to suspect that he's been framed.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214160000 +0000" stop="20261214170000 +0000">
+    <title lang="zh">The Waltons</title>
+    <desc>Ben, his pride wounded by a girl, leaves home as the Waltons compete with another lumber company for an important railroad contract.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214170000 +0000" stop="20261214173000 +0000">
+    <title lang="zh">Reba</title>
+    <desc>Kyra contemplates moving in with Brock and Barbra Jean; Cheyenne and Van make plans to use Kyra's room as a nursery.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214173000 +0000" stop="20261214180000 +0000">
+    <title lang="zh">Reba</title>
+    <desc>The entire family must deal with the fact that Kyra is leaving the home to go live with Brock and Barbara Jean.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214180000 +0000" stop="20261214183000 +0000">
+    <title lang="zh">Reba</title>
+    <desc>The entire family must deal with the fact that Kyra is leaving the home to go live with Brock and Barbara Jean.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214183000 +0000" stop="20261214190000 +0000">
+    <title lang="zh">Reba</title>
+    <desc>Reba feels closer than ever to Kyra since she moved in with Brock and Barbra Jean, especially because Kyra is driving them crazy.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214190000 +0000" stop="20261214193000 +0000">
+    <title lang="zh">Last Man Standing</title>
+    <desc>When Vanessa wants to board a foreign exchange student, Mike must work overtime to impress her father; Kristen and Ryan try to remain cool when Boyd invites a girl over.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214193000 +0000" stop="20261214200000 +0000">
+    <title lang="zh">Last Man Standing</title>
+    <desc>Vanessa's mother comes to visit and hits it off with Ed; Mandy and Kyle tutor Boyd, but they may be the ones getting outsmarted.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214200000 +0000" stop="20261214203000 +0000">
+    <title lang="zh">Last Man Standing</title>
+    <desc>Mandy nearly gives up on her dream of becoming a fashion designer when she is faced with rejection; Vanessa looks back at her own career path, which stirs up regrets; Mike steps in to help the women in his family realize their dreams.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214203000 +0000" stop="20261214210000 +0000">
+    <title lang="zh">Last Man Standing</title>
+    <desc>Kyle's first day in Outdoor Man human resources is more than he bargained for when Chuck and Joe file a complaint against Mike; Ryan finds himself in the doghouse when he, Kristen and Boyd take care of a neighbor's puppy.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214210000 +0000" stop="20261214220000 +0000">
+    <title lang="zh">Father Brown</title>
+    <desc>Father Brown investigates when rivalries escalate to murderous heights at the Kembleston Olimpicks.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214220000 +0000" stop="20261214230000 +0000">
+    <title lang="zh">Father Brown</title>
+    <desc>Father Brown investigates when his old friend Sister Boniface is implicated in the murder of a renowned artist.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261214230000 +0000" stop="20261215000000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>After the owner of a construction company is found dead, Charlie and Rex track the killer to an underground casino; Major Crimes goes undercover to solve the case.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261215000000 +0000" stop="20261215010000 +0000">
+    <title lang="zh">Hudson &amp; Rex</title>
+    <desc>While St. John's celebrates Mardi Gras, Charlie and Rex investigate a targeted killing spree.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261215010000 +0000" stop="20261215020000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>In the midst of a heatwave and a citywide blackout, Nolan and Aaron follow increasingly large leads after they discover criminals hiding at the station; Chen makes an alarming discovery after being called to a scene with a pungent smell.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261215020000 +0000" stop="20261215030000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Officer John Nolan and Bailey search for a mystery gunman after a shooting hits a little too close to home; Aaron struggles to live within his means; Wesley suspects that a judge is taking bribes.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261215030000 +0000" stop="20261215040000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>With help from the FBI, Lopez puts everything on the line to help Elijah Stone take down a gang leader in exchange for her safety; Nolan and Bailey must deal with the secrets and shady dealings his late mother left behind.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261215040000 +0000" stop="20261215050000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>The team must stop a militia from detonating a highly combustible truck in their possession; Nolan, Thorson, Juarez and Harper search for three men who may have been exposed to Ebola.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-up-tv" start="20261215050000 +0000" stop="20261215160000 +0000">
+    <title lang="zh">The Rookie</title>
+    <desc>Now that Elijah and Abril have become allies, the team must rely on Monica, Elijah's lawyer, to uncover their plans; Officers Nolan and Juarez reopen her sister's case and discover a discrepancy that leads them on a new trail.</desc>
     <date>20261215</date>
     <audio>
       <stereo>stereo</stereo>

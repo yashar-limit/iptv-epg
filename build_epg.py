@@ -168,6 +168,7 @@ def norm_name(s):
         ("hallmark movies mysteries", "hallmark mystery"),
         ("me tv", "metv"),  # source feed name "Me TV Network"
         ("lmn", "lifetime movie"),  # source feed name "LMN HD"
+        ("uptv", "up"),  # source feed name "UPtv"
     ):
         s = s.replace(a, b)
     s = re.sub(r"\b(hd|sd|fhd|uhd|4k|8k|hq)\b", " ", s)
