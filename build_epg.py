@@ -1117,6 +1117,51 @@ def write_fixed_playlist(src_path, dst_path, logo_by_tid, group_re=None, trim=Fa
     return changed
 
 
+def split_playlist_by_group(src_path, out_dir):
+    """Split a playlist file into one .m3u per group-title category.
+
+    Returns {group: (path, entry_count)}. Channel ids/logosin the entries
+    are preserved, so every split file works with the same EPG.
+    """
+    blocks = []
+    cur = None
+    with open(src_path, encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            if line.startswith("#EXTINF"):
+                if cur is not None:
+                    blocks.append(cur)
+                m = re.search(r'group-title="([^"]*)"', line)
+                cur = [m.group(1) if m else "", [line]]
+            elif cur is not None and not line.startswith("#EXTM3U"):
+                cur[1].append(line)
+    if cur is not None:
+        blocks.append(cur)
+
+    def slug(g):
+        s = unicodedata.normalize("NFKD", g.lower())
+        s = "".join(c for c in s if not unicodedata.combining(c))
+        return re.sub(r"[^a-z0-9]+", "-", s).strip("-") or "uncategorized"
+
+    os.makedirs(out_dir, exist_ok=True)
+    counts = {}
+    handles = {}
+    try:
+        for g, lines in blocks:
+            if g not in handles:
+                path = os.path.join(out_dir, slug(g) + ".m3u")
+                fh = open(path, "w", encoding="utf-8")
+                fh.write("#EXTM3U\n")
+                handles[g] = (fh, path)
+                counts[g] = [path, 0]
+            fh, _path = handles[g]
+            fh.writelines(lines)
+            counts[g][1] += 1
+    finally:
+        for fh, _path in handles.values():
+            fh.close()
+    return {g: (p, n) for g, (p, n) in counts.items()}
+
+
 def write_xmltv(path, channels, programmes):
     """channels: [(id, [display names], logo)], programmes: [(id, element)] sorted."""
     with open(path, "w", encoding="utf-8") as f:
