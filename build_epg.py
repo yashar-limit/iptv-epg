@@ -792,6 +792,7 @@ def parse_source(
     # indexes for the extra fuzzy rules (playlist mode only)
     cs_index = defaultdict(list)  # callsign -> [tid]
     first_idx = defaultdict(list)  # single-token norm -> [tid]
+    prefix_words_by3 = defaultdict(list)  # first 3 chars -> [(single-token norm>=6, tid)]
     norm_tokens = {}  # tid -> set(tokens of primary norm)
     token_idx = defaultdict(set)  # token -> {tid}
     for t in targets:
@@ -803,6 +804,8 @@ def parse_source(
         toks = (t.get("norm") or "").split()
         if len(toks) == 1:
             first_idx[toks[0]].append(tid)
+            if len(toks[0]) >= 6:
+                prefix_words_by3[toks[0][:3]].append((toks[0], tid))
         elif len(toks) >= 2:
             norm_tokens[tid] = set(toks)
             for tok in set(toks):
@@ -907,6 +910,13 @@ def parse_source(
                         for tid in cand:
                             if src_set <= norm_tokens.get(tid, set()):
                                 add_hit(tid, 3)
+                # single-word brand is a prefix of the joined source name
+                # ("brazzers" -> "BraZZers TV Plus" joined "brazzerstvplus")
+                if not hits:
+                    sj = "".join(n.split())
+                    for wnorm, tid in prefix_words_by3.get(sj[:3], ()):
+                        if sj.startswith(wnorm) and sj != wnorm:
+                            add_hit(tid, 3)
             if hits:
                 source_matches[sid] = hits
                 for tid in hits:

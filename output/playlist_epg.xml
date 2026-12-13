@@ -1287,6 +1287,7 @@
 <channel id="ca-food-network-hd"><display-name>CA - FOOD NETWORK HD</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/ca-food-network-hd.png" /></channel>
 <channel id="ca-fx-hd"><display-name>CA - FX HD</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/ca-fx-hd.png" /></channel>
 <channel id="ca-fxx-hd"><display-name>CA - FXX HD</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/ca-fxx-hd.png" /></channel>
+<channel id="ca-gametv-hd"><display-name>CA - GAMETV HD</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/ca-gametv-hd.png" /></channel>
 <channel id="ca-hbo-1-hd"><display-name>CA - HBO 1 HD</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/ca-hbo-1-hd.png" /></channel>
 <channel id="ca-hbo-2-hd"><display-name>CA - HBO 2 HD</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/ca-hbo-2-hd.png" /></channel>
 <channel id="ca-hgtv-hd"><display-name>CA - HGTV HD</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/ca-hgtv-hd.png" /></channel>
@@ -1401,8 +1402,10 @@
 <channel id="adult"><display-name>★☆★ ADULT ★☆★</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/adult.png" /></channel>
 <channel id="stars-exclusive-angela-white"><display-name>STARS EXCLUSIVE: ANGELA WHITE</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/stars-exclusive-angela-white.png" /></channel>
 <channel id="xxx-reality-kings-tv"><display-name>XXX: REALITY KINGS TV</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/xxx-reality-kings-tv.png" /></channel>
+<channel id="brazzers"><display-name>BRAZZERS</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/brazzers.png" /></channel>
 <channel id="porn-world-hardcore"><display-name>PORN WORLD HARDCORE</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/porn-world-hardcore.png" /></channel>
 <channel id="reality"><display-name>REALITY</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/reality.png" /></channel>
+<channel id="brazzers-hd"><display-name>Brazzers HD</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/brazzers-hd.png" /></channel>
 <channel id="dorcel-tv-fhd"><display-name>Dorcel Tv FHD</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/dorcel-tv-fhd.png" /></channel>
 <channel id="dorcel-tv-hd"><display-name>Dorcel Tv HD</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/dorcel-tv-hd.png" /></channel>
 <channel id="angela-white"><display-name>ANGELA WHITE</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/angela-white.png" /></channel>
@@ -1423,11 +1426,13 @@
 <channel id="pornbox-my-tiny-wish"><display-name>PORNBOX: MY TINY WISH</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/pornbox-my-tiny-wish.png" /></channel>
 <channel id="pornbox-the-white-boxxx"><display-name>PORNBOX: THE WHITE BOXXX</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/pornbox-the-white-boxxx.png" /></channel>
 <channel id="x4-angela-white"><display-name>X4 | Angela White</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/x4-angela-white.png" /></channel>
+<channel id="x4-brazzers"><display-name>X4 | Brazzers</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/x4-brazzers.png" /></channel>
 <channel id="x4-raw-white-meat"><display-name>X4 | Raw White Meat</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/x4-raw-white-meat.png" /></channel>
 <channel id="x4-reality-kings"><display-name>X4 | Reality Kings</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/x4-reality-kings.png" /></channel>
 <channel id="x4-she-will-cheat"><display-name>X4 | She Will Cheat</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/x4-she-will-cheat.png" /></channel>
 <channel id="x4-teen"><display-name>X4 | Teen</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/x4-teen.png" /></channel>
 <channel id="x4-the-white-boxxx"><display-name>X4 | The White Boxxx</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/x4-the-white-boxxx.png" /></channel>
+<channel id="x4-tiktok"><display-name>X4 | Tiktok</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/x4-tiktok.png" /></channel>
 <channel id="x4-tru-kait"><display-name>X4 | Tru Kait</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/x4-tru-kait.png" /></channel>
 <programme channel="4seven" start="20261211170000 +0000" stop="20261211171500 +0000">
     <title lang="zh">Find It, Fix It, Flog It</title>
@@ -124819,6 +124824,662 @@
       <stereo>stereo</stereo>
     </audio>
   </programme>
+<programme channel="brazzers" start="20261211170000 +0000" stop="20261211183000 +0000">
+    <title lang="zh">Surprise! Unplanned Threesomes</title>
+    <desc>Steamy threesomes erupt from surprise encounters! Watch cheating temptations, hidden spies and interrupted hookups explode into wild, cooch-pounding group bangs with hot babes and hung men.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261211183000 +0000" stop="20261211200000 +0000">
+    <title lang="zh">Double Bubble Butt Lesbians</title>
+    <desc>Filthy lesbians use every trick in the book to get each other off! Whether sitting on each other's faces, scissoring their wet holes together, or ramming each other with dildos, each babe is desperate for an orgasm!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261211200000 +0000" stop="20261211213000 +0000">
+    <title lang="zh">Thicc Babes Get A Deep Donging</title>
+    <desc>Curvy goddesses with juicy butts and massive boobs take monster shaft balls-deep! From oily massages to sneaky threesomes, they grind and bounce on thick rods, milking every drop in sloppy sessions. Thick thighs save lives-- and crave the plunge!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261211213000 +0000" stop="20261211230000 +0000">
+    <title lang="zh">The Most Amazing Box Munching Lesbians</title>
+    <desc>No scenario is too sneaky, no setting too unexpected - these mischievous beauties will take any excuse to dive between each other's thighs! From countertops to stakeout vans, hungry tongues &amp; clever fingers take over until everyone's shaking &amp; spent.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261211230000 +0000" stop="20261212003000 +0000">
+    <title lang="zh">MILFs Want Group Sex</title>
+    <desc>Stepmoms, rivals and naughty neighbors collide in passionate encounters where experienced women indulge their desires before the night is through.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212003000 +0000" stop="20261212020000 +0000">
+    <title lang="zh">Erotic Moments With Lesbian Lovers</title>
+    <desc>From thong-clad babes to busty roommates, these scorching hot lesbians will leave you breathless with their passionate make-outs, sensual touch and explosive orgasms.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212020000 +0000" stop="20261212033000 +0000">
+    <title lang="zh">Over 30, Double-D &amp; Dirty</title>
+    <desc>No talking, no plot -- just busty, horny and wet beauties getting their hot pinks worshipped and stuffed by king-sized dongs.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212033000 +0000" stop="20261212050000 +0000">
+    <title lang="zh">Grannies Gone Wild</title>
+    <desc>Horny old women crank up the heat, seducing younger studs and joining taboo romps that leave everyone drenched in spizz!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212050000 +0000" stop="20261212063000 +0000">
+    <title lang="zh">Banging At Work to Pass The Time</title>
+    <desc>Office nymphos turn boring shifts into filthy sex fests! From sneaky secretary romps to boardroom battles turning threesomes, these naughty workers sneak shaft under desks and on counters, pounding away the hours in raw, uninhibited passion.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212063000 +0000" stop="20261212080000 +0000">
+    <title lang="zh">Two Chicks At Once: Enough Spunk To Share!</title>
+    <desc>If you bang two chicks at the same time, you can shove your shaft down one girl's throat while the other one gasps for breath. Watch them eat each other out while you smash cooch and let them share your spunk in a kiss!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212080000 +0000" stop="20261212093000 +0000">
+    <title lang="zh">What a MILF Really Wants Is Some Snizz</title>
+    <desc>Sexy MILFs dominate, finger bang, eat out and scissor younger women until each sexy babe has reached an explosive orgasm.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212093000 +0000" stop="20261212110000 +0000">
+    <title lang="zh">Cheating Housewives Pounded Until They Drool</title>
+    <desc>Sexy housewives get their throats pounded by hard shaft till they drool. Feeling his throbbing meat pumping her mouth makes them dripping wet and desperate for a hard cooch-pounding and a hot load!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212110000 +0000" stop="20261212123000 +0000">
+    <title lang="zh">Thick Beauties Crave Thick Dongs!</title>
+    <desc>From morning quickies to oily massages and cheating feasts-- curvy vixens like Abigail, Jadynn, Georgina, and Natasha devour massive shafts, deepthroating, riding, and creaming in raunchy, hole-filling romps!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212123000 +0000" stop="20261212140000 +0000">
+    <title lang="zh">Wild Public Airport Sex</title>
+    <desc>Horny travelers and airport staff unleash wild airport sex! Flight attendants, security agents and even pilots get nasty with suck jobs, public screws, threesomes and hole-stuffing romps with busty babes!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212140000 +0000" stop="20261212153000 +0000">
+    <title lang="zh">Rub Me, Tease Me, Please Me</title>
+    <desc>Whether these women are giving the massage or receiving it, each of them is looking for an intimate encounter.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212153000 +0000" stop="20261212170000 +0000">
+    <title lang="zh">Nice Rack! Let's Bone</title>
+    <desc>Check out her alluring figure in this sensual showcase. Enjoy these intimate moments as she takes center stage.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212170000 +0000" stop="20261212183000 +0000">
+    <title lang="zh">Sexy Masseuse Rubs Everything The Right Way</title>
+    <desc>Pretty girls drizzle oil over throbbing erections and give sensual rubdowns before getting pounded and pasted with man cream!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212183000 +0000" stop="20261212200000 +0000">
+    <title lang="zh">Poolside Poundings: She Loves To Get Wet</title>
+    <desc>Gorgeous women on holiday have passionate, intimate encounters poolside! She loves the feeling of the sun kissing her bare skin as she shares an intimate and romantic moment with her lover.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212200000 +0000" stop="20261212213000 +0000">
+    <title lang="zh">Lesbian Threeways Just Hit Harder</title>
+    <desc>Four steamy scenes featuring some of the hottest lesbian action out there, including strap-ons, dildos and some seriously intense scissoring.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212213000 +0000" stop="20261212230000 +0000">
+    <title lang="zh">Busty Bombshells Take A Stiff Rod Deep</title>
+    <desc>From stealing their friend's man to teaching their lame boyfriends a lesson, these stacked beauties use every trick in the book to chase down the enormous shafts they need!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261212230000 +0000" stop="20261213003000 +0000">
+    <title lang="zh">Stacked: These Boobs Are Made For Bouncing</title>
+    <desc>Confident and alluring, these busty bombshells use their charms to seduce and tease their partners in cars, hotels, and bedrooms with no apologies.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213003000 +0000" stop="20261213020000 +0000">
+    <title lang="zh">Big Black Men 5: Tiny White Coeds Take It</title>
+    <desc>Tiny white teens' hunger for black meat; only a monster onyx man shaft can stretch and satisfy them the way they like, and only a massive black mamba can hit their back walls and make them shiver with pleasure.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213020000 +0000" stop="20261213033000 +0000">
+    <title lang="zh">Naughty Nurses Take a Load Off</title>
+    <desc>Sexy nurses in uniform are getting freaky with patients and boyfriends and are all prescribing a healthy dose of nut-busting!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213033000 +0000" stop="20261213050000 +0000">
+    <title lang="zh">Sexy Oil Soaked Lesbian Massages</title>
+    <desc>Beautiful lesbians sensually rub oil into their hot bodies before exploring each other's wet sex. Slick, wet bodies writhe in pleasure as their lesbian lovers tongue their holes to orgasm!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213050000 +0000" stop="20261213063000 +0000">
+    <title lang="zh">Perfect Massages End With a Hard Pounding</title>
+    <desc>Get ready for the hottest massage sessions you've ever seen, as five gorgeous babes let their therapists go wild on their bodies. From sensual oil rubdowns to passionate jobs and hard poundings, these steamy encounters will leave you breathless.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213063000 +0000" stop="20261213080000 +0000">
+    <title lang="zh">Fight Over My Dong: Intense Threeway Action</title>
+    <desc>Training and working out quickly turns into something more. The mayhem continues with a hot and mean session that escalates into an intense threesome that can't be stopped!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213080000 +0000" stop="20261213093000 +0000">
+    <title lang="zh">Ebony Sex Fiends Need A Hot Facial</title>
+    <desc>Horny black girls crave massive shafts! Sexy hotties suck, screw, and ride huge poles in mile-high pounding, latex hardcore, office conquests, and cheating ecstasy.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213093000 +0000" stop="20261213110000 +0000">
+    <title lang="zh">Sinful Encounters: Passion and Unrelenting Lust</title>
+    <desc>Showcasing seductive and sinful scenes from the world of erotica, featuring stunning beauties as they indulge in passionate affairs, forbidden encounters and unrelenting lust.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213110000 +0000" stop="20261213123000 +0000">
+    <title lang="zh">Big Tit Lesbian MILFs Need a Face Full of Box</title>
+    <desc>Mature, curvy lesbians unleash their passion and lust on gorgeous younger women, their tongues sliding in and out of mouths and slits as they take control and devour every inch of their lover's body.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213123000 +0000" stop="20261213140000 +0000">
+    <title lang="zh">Filthy Stepfamily Threeways: Stepmom is a Sex Fiend</title>
+    <desc>Horny women insert themselves into younger couples' sexual escapades! MILFs teach college women how to properly suck and screw in filthy three-ways!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213140000 +0000" stop="20261213153000 +0000">
+    <title lang="zh">Dirty Lesbian Maids Clean Their Bosses' Wet Carpets</title>
+    <desc>Horny lesbians are getting their muffs buffed by sexy maids! She's so eager to spread her legs and offer up her wet, delicious peach.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213153000 +0000" stop="20261213170000 +0000">
+    <title lang="zh">Romantic Engagements</title>
+    <desc>Experience the ultimate erotic escapades where passionate couples dive into steamy foreplay, mind-blowing oral pleasures, and intense penetrations that build to explosive climaxes.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213170000 +0000" stop="20261213183000 +0000">
+    <title lang="zh">Raunchy Threesomes End With Gooey Creampies</title>
+    <desc>Scorching threesomes end in gooey creampies! Demonic bangs banish spirits with spizz-swaps; cheating horndogs turn busts into trios; innocent temptations ignite MILF love triangles; interrupted lesbians pull BF into bliss.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213183000 +0000" stop="20261213200000 +0000">
+    <title lang="zh">3 Girls, 1 Shaft Vol. 2: Even More for Them to Share!</title>
+    <desc>Girls line up three at a time to take on the most impressive meat missiles in all of porn! Babes get split by the most massive poles they've ever seen and finger and lick each other's wet kitties while they wait their turn!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213200000 +0000" stop="20261213213000 +0000">
+    <title lang="zh">Juggy MILF Sexpots Ride Younger Men</title>
+    <desc>Busty, insatiable cougars seduce and ride hung younger men, from neighbors to sons' pals, in taboo trysts of ball-draining ecstasy!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213213000 +0000" stop="20261213230000 +0000">
+    <title lang="zh">My Doctor Made Me Moan During the Exam!</title>
+    <desc>Sexy female patients orgasm for their doctors! These babes have conditions that only a deep drilling and a sticky load of spunk can alleviate, and their doctors are more than happy to cure them themselves!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261213230000 +0000" stop="20261214003000 +0000">
+    <title lang="zh">Cheating Feels UNBELIEVABLY Good</title>
+    <desc>One act of betrayal ignites a wildfire - retaliation sex, sneaky encounters behind closed doors and chain-reaction cheating that drags everyone in, leaving nothing but satisfied bodies and zero regrets.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261214003000 +0000" stop="20261214020000 +0000">
+    <title lang="zh">Huge Boobs On A Huge Black Shaft</title>
+    <desc>Girls with massive boobs-- superstar Angela White, a trophy wife getting a massage, an obsessed ex, and a bikini babe-- seduce hung black men for explosive suck jobs and hardcore pounding!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261214020000 +0000" stop="20261214033000 +0000">
+    <title lang="zh">MILFs in Action: Mature Seductions</title>
+    <desc>Filthy, busty MILFs need a pounding from a big fat dong, and they don't care if they get it from their close circle.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261214033000 +0000" stop="20261214050000 +0000">
+    <title lang="zh">Big Boob Professionals Get Drilled at Work</title>
+    <desc>Co-workers take their workplace romance to new heights with elevator sex. A naturally busty diner waitress gets boned. A strip club bartender takes her private dance to the next level. Chloe Surreal gets banged at a barbershop!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers" start="20261214050000 +0000" stop="20261214160000 +0000">
+    <title lang="zh">Kinky Orgasms With Horny Babes</title>
+    <desc>These gorgeous women like their sex a little bit kinky-- with blindfolds, spanking, or BDSM.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261211170000 +0000" stop="20261211183000 +0000">
+    <title lang="zh">Surprise! Unplanned Threesomes</title>
+    <desc>Steamy threesomes erupt from surprise encounters! Watch cheating temptations, hidden spies and interrupted hookups explode into wild, cooch-pounding group bangs with hot babes and hung men.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261211183000 +0000" stop="20261211200000 +0000">
+    <title lang="zh">Double Bubble Butt Lesbians</title>
+    <desc>Filthy lesbians use every trick in the book to get each other off! Whether sitting on each other's faces, scissoring their wet holes together, or ramming each other with dildos, each babe is desperate for an orgasm!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261211200000 +0000" stop="20261211213000 +0000">
+    <title lang="zh">Thicc Babes Get A Deep Donging</title>
+    <desc>Curvy goddesses with juicy butts and massive boobs take monster shaft balls-deep! From oily massages to sneaky threesomes, they grind and bounce on thick rods, milking every drop in sloppy sessions. Thick thighs save lives-- and crave the plunge!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261211213000 +0000" stop="20261211230000 +0000">
+    <title lang="zh">The Most Amazing Box Munching Lesbians</title>
+    <desc>No scenario is too sneaky, no setting too unexpected - these mischievous beauties will take any excuse to dive between each other's thighs! From countertops to stakeout vans, hungry tongues &amp; clever fingers take over until everyone's shaking &amp; spent.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261211230000 +0000" stop="20261212003000 +0000">
+    <title lang="zh">MILFs Want Group Sex</title>
+    <desc>Stepmoms, rivals and naughty neighbors collide in passionate encounters where experienced women indulge their desires before the night is through.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212003000 +0000" stop="20261212020000 +0000">
+    <title lang="zh">Erotic Moments With Lesbian Lovers</title>
+    <desc>From thong-clad babes to busty roommates, these scorching hot lesbians will leave you breathless with their passionate make-outs, sensual touch and explosive orgasms.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212020000 +0000" stop="20261212033000 +0000">
+    <title lang="zh">Over 30, Double-D &amp; Dirty</title>
+    <desc>No talking, no plot -- just busty, horny and wet beauties getting their hot pinks worshipped and stuffed by king-sized dongs.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212033000 +0000" stop="20261212050000 +0000">
+    <title lang="zh">Grannies Gone Wild</title>
+    <desc>Horny old women crank up the heat, seducing younger studs and joining taboo romps that leave everyone drenched in spizz!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212050000 +0000" stop="20261212063000 +0000">
+    <title lang="zh">Banging At Work to Pass The Time</title>
+    <desc>Office nymphos turn boring shifts into filthy sex fests! From sneaky secretary romps to boardroom battles turning threesomes, these naughty workers sneak shaft under desks and on counters, pounding away the hours in raw, uninhibited passion.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212063000 +0000" stop="20261212080000 +0000">
+    <title lang="zh">Two Chicks At Once: Enough Spunk To Share!</title>
+    <desc>If you bang two chicks at the same time, you can shove your shaft down one girl's throat while the other one gasps for breath. Watch them eat each other out while you smash cooch and let them share your spunk in a kiss!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212080000 +0000" stop="20261212093000 +0000">
+    <title lang="zh">What a MILF Really Wants Is Some Snizz</title>
+    <desc>Sexy MILFs dominate, finger bang, eat out and scissor younger women until each sexy babe has reached an explosive orgasm.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212093000 +0000" stop="20261212110000 +0000">
+    <title lang="zh">Cheating Housewives Pounded Until They Drool</title>
+    <desc>Sexy housewives get their throats pounded by hard shaft till they drool. Feeling his throbbing meat pumping her mouth makes them dripping wet and desperate for a hard cooch-pounding and a hot load!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212110000 +0000" stop="20261212123000 +0000">
+    <title lang="zh">Thick Beauties Crave Thick Dongs!</title>
+    <desc>From morning quickies to oily massages and cheating feasts-- curvy vixens like Abigail, Jadynn, Georgina, and Natasha devour massive shafts, deepthroating, riding, and creaming in raunchy, hole-filling romps!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212123000 +0000" stop="20261212140000 +0000">
+    <title lang="zh">Wild Public Airport Sex</title>
+    <desc>Horny travelers and airport staff unleash wild airport sex! Flight attendants, security agents and even pilots get nasty with suck jobs, public screws, threesomes and hole-stuffing romps with busty babes!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212140000 +0000" stop="20261212153000 +0000">
+    <title lang="zh">Rub Me, Tease Me, Please Me</title>
+    <desc>Whether these women are giving the massage or receiving it, each of them is looking for an intimate encounter.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212153000 +0000" stop="20261212170000 +0000">
+    <title lang="zh">Nice Rack! Let's Bone</title>
+    <desc>Check out her alluring figure in this sensual showcase. Enjoy these intimate moments as she takes center stage.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212170000 +0000" stop="20261212183000 +0000">
+    <title lang="zh">Sexy Masseuse Rubs Everything The Right Way</title>
+    <desc>Pretty girls drizzle oil over throbbing erections and give sensual rubdowns before getting pounded and pasted with man cream!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212183000 +0000" stop="20261212200000 +0000">
+    <title lang="zh">Poolside Poundings: She Loves To Get Wet</title>
+    <desc>Gorgeous women on holiday have passionate, intimate encounters poolside! She loves the feeling of the sun kissing her bare skin as she shares an intimate and romantic moment with her lover.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212200000 +0000" stop="20261212213000 +0000">
+    <title lang="zh">Lesbian Threeways Just Hit Harder</title>
+    <desc>Four steamy scenes featuring some of the hottest lesbian action out there, including strap-ons, dildos and some seriously intense scissoring.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212213000 +0000" stop="20261212230000 +0000">
+    <title lang="zh">Busty Bombshells Take A Stiff Rod Deep</title>
+    <desc>From stealing their friend's man to teaching their lame boyfriends a lesson, these stacked beauties use every trick in the book to chase down the enormous shafts they need!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261212230000 +0000" stop="20261213003000 +0000">
+    <title lang="zh">Stacked: These Boobs Are Made For Bouncing</title>
+    <desc>Confident and alluring, these busty bombshells use their charms to seduce and tease their partners in cars, hotels, and bedrooms with no apologies.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213003000 +0000" stop="20261213020000 +0000">
+    <title lang="zh">Big Black Men 5: Tiny White Coeds Take It</title>
+    <desc>Tiny white teens' hunger for black meat; only a monster onyx man shaft can stretch and satisfy them the way they like, and only a massive black mamba can hit their back walls and make them shiver with pleasure.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213020000 +0000" stop="20261213033000 +0000">
+    <title lang="zh">Naughty Nurses Take a Load Off</title>
+    <desc>Sexy nurses in uniform are getting freaky with patients and boyfriends and are all prescribing a healthy dose of nut-busting!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213033000 +0000" stop="20261213050000 +0000">
+    <title lang="zh">Sexy Oil Soaked Lesbian Massages</title>
+    <desc>Beautiful lesbians sensually rub oil into their hot bodies before exploring each other's wet sex. Slick, wet bodies writhe in pleasure as their lesbian lovers tongue their holes to orgasm!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213050000 +0000" stop="20261213063000 +0000">
+    <title lang="zh">Perfect Massages End With a Hard Pounding</title>
+    <desc>Get ready for the hottest massage sessions you've ever seen, as five gorgeous babes let their therapists go wild on their bodies. From sensual oil rubdowns to passionate jobs and hard poundings, these steamy encounters will leave you breathless.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213063000 +0000" stop="20261213080000 +0000">
+    <title lang="zh">Fight Over My Dong: Intense Threeway Action</title>
+    <desc>Training and working out quickly turns into something more. The mayhem continues with a hot and mean session that escalates into an intense threesome that can't be stopped!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213080000 +0000" stop="20261213093000 +0000">
+    <title lang="zh">Ebony Sex Fiends Need A Hot Facial</title>
+    <desc>Horny black girls crave massive shafts! Sexy hotties suck, screw, and ride huge poles in mile-high pounding, latex hardcore, office conquests, and cheating ecstasy.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213093000 +0000" stop="20261213110000 +0000">
+    <title lang="zh">Sinful Encounters: Passion and Unrelenting Lust</title>
+    <desc>Showcasing seductive and sinful scenes from the world of erotica, featuring stunning beauties as they indulge in passionate affairs, forbidden encounters and unrelenting lust.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213110000 +0000" stop="20261213123000 +0000">
+    <title lang="zh">Big Tit Lesbian MILFs Need a Face Full of Box</title>
+    <desc>Mature, curvy lesbians unleash their passion and lust on gorgeous younger women, their tongues sliding in and out of mouths and slits as they take control and devour every inch of their lover's body.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213123000 +0000" stop="20261213140000 +0000">
+    <title lang="zh">Filthy Stepfamily Threeways: Stepmom is a Sex Fiend</title>
+    <desc>Horny women insert themselves into younger couples' sexual escapades! MILFs teach college women how to properly suck and screw in filthy three-ways!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213140000 +0000" stop="20261213153000 +0000">
+    <title lang="zh">Dirty Lesbian Maids Clean Their Bosses' Wet Carpets</title>
+    <desc>Horny lesbians are getting their muffs buffed by sexy maids! She's so eager to spread her legs and offer up her wet, delicious peach.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213153000 +0000" stop="20261213170000 +0000">
+    <title lang="zh">Romantic Engagements</title>
+    <desc>Experience the ultimate erotic escapades where passionate couples dive into steamy foreplay, mind-blowing oral pleasures, and intense penetrations that build to explosive climaxes.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213170000 +0000" stop="20261213183000 +0000">
+    <title lang="zh">Raunchy Threesomes End With Gooey Creampies</title>
+    <desc>Scorching threesomes end in gooey creampies! Demonic bangs banish spirits with spizz-swaps; cheating horndogs turn busts into trios; innocent temptations ignite MILF love triangles; interrupted lesbians pull BF into bliss.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213183000 +0000" stop="20261213200000 +0000">
+    <title lang="zh">3 Girls, 1 Shaft Vol. 2: Even More for Them to Share!</title>
+    <desc>Girls line up three at a time to take on the most impressive meat missiles in all of porn! Babes get split by the most massive poles they've ever seen and finger and lick each other's wet kitties while they wait their turn!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213200000 +0000" stop="20261213213000 +0000">
+    <title lang="zh">Juggy MILF Sexpots Ride Younger Men</title>
+    <desc>Busty, insatiable cougars seduce and ride hung younger men, from neighbors to sons' pals, in taboo trysts of ball-draining ecstasy!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213213000 +0000" stop="20261213230000 +0000">
+    <title lang="zh">My Doctor Made Me Moan During the Exam!</title>
+    <desc>Sexy female patients orgasm for their doctors! These babes have conditions that only a deep drilling and a sticky load of spunk can alleviate, and their doctors are more than happy to cure them themselves!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261213230000 +0000" stop="20261214003000 +0000">
+    <title lang="zh">Cheating Feels UNBELIEVABLY Good</title>
+    <desc>One act of betrayal ignites a wildfire - retaliation sex, sneaky encounters behind closed doors and chain-reaction cheating that drags everyone in, leaving nothing but satisfied bodies and zero regrets.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261214003000 +0000" stop="20261214020000 +0000">
+    <title lang="zh">Huge Boobs On A Huge Black Shaft</title>
+    <desc>Girls with massive boobs-- superstar Angela White, a trophy wife getting a massage, an obsessed ex, and a bikini babe-- seduce hung black men for explosive suck jobs and hardcore pounding!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261214020000 +0000" stop="20261214033000 +0000">
+    <title lang="zh">MILFs in Action: Mature Seductions</title>
+    <desc>Filthy, busty MILFs need a pounding from a big fat dong, and they don't care if they get it from their close circle.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261214033000 +0000" stop="20261214050000 +0000">
+    <title lang="zh">Big Boob Professionals Get Drilled at Work</title>
+    <desc>Co-workers take their workplace romance to new heights with elevator sex. A naturally busty diner waitress gets boned. A strip club bartender takes her private dance to the next level. Chloe Surreal gets banged at a barbershop!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="brazzers-hd" start="20261214050000 +0000" stop="20261214160000 +0000">
+    <title lang="zh">Kinky Orgasms With Horny Babes</title>
+    <desc>These gorgeous women like their sex a little bit kinky-- with blindfolds, spanking, or BDSM.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
 <programme channel="ca-a-e-hd" start="20261211160000 +0000" stop="20261211163000 +0000">
     <title lang="zh">Live PD Presents: PD Cam</title>
     <desc>An elderly woman calls for help from her burning home; two officers uniquely handle a noise complaint.</desc>
@@ -164647,6 +165308,966 @@
 <programme channel="ca-game-show-network-hd" start="20261215053000 +0000" stop="20261215160000 +0000">
     <title lang="zh">Family Feud</title>
     <desc>Family Feud is an American television game show where two families compete to name the responses to survey questions in order to win cash and prizes.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211160000 +0000" stop="20261211163000 +0000">
+    <title lang="zh">Anything You Can Do</title>
+    <desc>Male and female teams compete in a series of timed stunts.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211163000 +0000" stop="20261211170000 +0000">
+    <title lang="zh">Bumper Stumpers</title>
+    <desc />
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211170000 +0000" stop="20261211173000 +0000">
+    <title lang="zh">Family Feud Canada</title>
+    <desc>Two families compete to guess the most popular answers to family-friendly survey questions, with a Canadian twist.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211173000 +0000" stop="20261211180000 +0000">
+    <title lang="zh">Family Feud Canada</title>
+    <desc>Two families compete to guess the most popular answers to family-friendly survey questions, with a Canadian twist.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211180000 +0000" stop="20261211190000 +0000">
+    <title lang="zh">The Price Is Right</title>
+    <desc>Television's longest-running game show, featuring host Drew Carey, where audience members try to win cash and prizes.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211190000 +0000" stop="20261211193000 +0000">
+    <title lang="zh">Tattletales</title>
+    <desc>Celebrity couples answer questions to win money for the audience.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211193000 +0000" stop="20261211200000 +0000">
+    <title lang="zh">Match Game</title>
+    <desc>Gene Rayburn hosts this comedy-game show hybrid in which contestants try to match answers given by celebrities to humorous, and often risque, fill-in-the-blank questions. The contestant with the most points at the end of the game advances to play the bonus round, in which the contestant has a chance to win thousands of dollars, with the actual amount dependent on the rules in place at the time of </desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211200000 +0000" stop="20261211203000 +0000">
+    <title lang="zh">Match Game</title>
+    <desc>Gene Rayburn hosts this comedy-game show hybrid in which contestants try to match answers given by celebrities to humorous, and often risque, fill-in-the-blank questions. The contestant with the most points at the end of the game advances to play the bonus round, in which the contestant has a chance to win thousands of dollars, with the actual amount dependent on the rules in place at the time of </desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211203000 +0000" stop="20261211210000 +0000">
+    <title lang="zh">Password</title>
+    <desc>Two contestants, each teamed with a celebrity partner, compete in a word-association game. One player tries to guess a word based on clues offered by his or her partner. The game is timed, and if the clue-giver inadvertently says part of the word, a buzzer sounds and that round is lost. When the time is up, the team with the most points wins, and the non-celebrity contestants wins cash.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211210000 +0000" stop="20261211213000 +0000">
+    <title lang="zh">Card Sharks</title>
+    <desc>Contestants vie for money and prizes with playing cards by guessing whether the next in a set will be higher or lower.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211213000 +0000" stop="20261211220000 +0000">
+    <title lang="zh">Sale of the Century</title>
+    <desc>Three contestants compete in a rapid fire question &amp; answer game, with players offered a chance to spend their accumulated bankroll to buy instant bargains of merchandise.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211220000 +0000" stop="20261211223000 +0000">
+    <title lang="zh">Supermarket Sweep</title>
+    <desc>Teams answer questions to earn time and advantages over their competitors before going on a supermarket shopping spree; the team that adds the most valuable items to its cart wins.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211223000 +0000" stop="20261211230000 +0000">
+    <title lang="zh">Pyramid</title>
+    <desc>Tim Stack ("Son of the Beach") vs. Elaine Hendrix ("Inspector Gadget 2").</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211230000 +0000" stop="20261211233000 +0000">
+    <title lang="zh">Family Feud</title>
+    <desc>Kirkpatrick family vs. Warren family.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261211233000 +0000" stop="20261212000000 +0000">
+    <title lang="zh">Family Feud</title>
+    <desc>Family Feud is an American television game show where two families compete to name the responses to survey questions in order to win cash and prizes.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212000000 +0000" stop="20261212010000 +0000">
+    <title lang="zh">The Price Is Right</title>
+    <desc>Television's longest-running game show, featuring host Drew Carey, where audience members try to win cash and prizes.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212010000 +0000" stop="20261212020000 +0000">
+    <title lang="zh">The Price Is Right</title>
+    <desc>Television's longest-running game show, featuring host Drew Carey, where audience members try to win cash and prizes.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212020000 +0000" stop="20261212030000 +0000">
+    <title lang="zh">Face Off</title>
+    <desc>The artists must create original robots tailored to a specific profession.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212030000 +0000" stop="20261212053000 +0000">
+    <title lang="zh">22 Jump Street</title>
+    <desc>Although they made their way through high school successfully, an investigation at a local college brings big changes for undercover officers Jenko and Schmidt. When Jenko meets a kindred spirit on the football team and Schmidt infiltrates the bohemian art-major scene, both men begin to question their partnership. Not only do they have to crack the case, but now the two overgrown adolescents must </desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212053000 +0000" stop="20261212063000 +0000">
+    <title lang="zh">Face Off</title>
+    <desc>The artists must create original robots tailored to a specific profession.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212063000 +0000" stop="20261212070000 +0000">
+    <title lang="zh">Match Game</title>
+    <desc>Gene Rayburn hosts this comedy-game show hybrid in which contestants try to match answers given by celebrities to humorous, and often risque, fill-in-the-blank questions. The contestant with the most points at the end of the game advances to play the bonus round, in which the contestant has a chance to win thousands of dollars, with the actual amount dependent on the rules in place at the time of </desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212070000 +0000" stop="20261212073000 +0000">
+    <title lang="zh">Supermarket Sweep</title>
+    <desc>Teams answer questions to earn time and advantages over their competitors before going on a supermarket shopping spree; the team that adds the most valuable items to its cart wins.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212073000 +0000" stop="20261212080000 +0000">
+    <title lang="zh">Tattletales</title>
+    <desc>Celebrity couples answer questions to win money for the audience.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212080000 +0000" stop="20261212083000 +0000">
+    <title lang="zh">Card Sharks</title>
+    <desc>Contestants vie for money and prizes with playing cards by guessing whether the next in a set will be higher or lower.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212083000 +0000" stop="20261212090000 +0000">
+    <title lang="zh">Sale of the Century</title>
+    <desc>Three contestants compete in a rapid fire question &amp; answer game, with players offered a chance to spend their accumulated bankroll to buy instant bargains of merchandise.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212090000 +0000" stop="20261212100000 +0000">
+    <title lang="zh">The Price Is Right</title>
+    <desc>Television's longest-running game show, featuring host Drew Carey, where audience members try to win cash and prizes.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212100000 +0000" stop="20261212110000 +0000">
+    <title lang="zh">America's Funniest Home Videos</title>
+    <desc>Six previous winning videos compete for the $100,000 prize.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212110000 +0000" stop="20261212113000 +0000">
+    <title lang="zh">Bumper Stumpers</title>
+    <desc />
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212113000 +0000" stop="20261212120000 +0000">
+    <title lang="zh">Bumper Stumpers</title>
+    <desc />
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212120000 +0000" stop="20261212123000 +0000">
+    <title lang="zh">Split Second</title>
+    <desc>Contestants are asked a series of questions.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212123000 +0000" stop="20261212130000 +0000">
+    <title lang="zh">Split Second</title>
+    <desc>Contestants are asked a series of questions.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212130000 +0000" stop="20261212133000 +0000">
+    <title lang="zh">Split Second</title>
+    <desc>Contestants are asked a series of questions.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212133000 +0000" stop="20261212140000 +0000">
+    <title lang="zh">Pop Whiz</title>
+    <desc>Pop Whiz is a travelling trivia game show that will challenge teens from across Canada on their pop culture knowledge.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212140000 +0000" stop="20261212143000 +0000">
+    <title lang="zh">Pop Whiz</title>
+    <desc>Pop Whiz is a travelling trivia game show that will challenge teens from across Canada on their pop culture knowledge.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212143000 +0000" stop="20261212150000 +0000">
+    <title lang="zh">Pop Whiz</title>
+    <desc>Pop Whiz is a travelling trivia game show that will challenge teens from across Canada on their pop culture knowledge.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212150000 +0000" stop="20261212153000 +0000">
+    <title lang="zh">Who Wants to Be a Millionaire</title>
+    <desc>Contestants use lifelines to answer trivia questions for cash prizes.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212153000 +0000" stop="20261212160000 +0000">
+    <title lang="zh">Who Wants to Be a Millionaire</title>
+    <desc>Contestants use lifelines to answer trivia questions for cash prizes.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212160000 +0000" stop="20261212170000 +0000">
+    <title lang="zh">The Price Is Right</title>
+    <desc>Games include Double Prices, Any Number and Check Out.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212170000 +0000" stop="20261212180000 +0000">
+    <title lang="zh">Let's Make a Deal</title>
+    <desc>Contestants in quirky costumes bargain with host Wayne Brady, trading for cash or mystery prizes.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212180000 +0000" stop="20261212183000 +0000">
+    <title lang="zh">Body Language</title>
+    <desc>Two teams, each consisting of a contestant and a celebrity guest, compete in a game of charades to guess clue words for a puzzle.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212183000 +0000" stop="20261212190000 +0000">
+    <title lang="zh">Body Language</title>
+    <desc>Two teams, each consisting of a contestant and a celebrity guest, compete in a game of charades to guess clue words for a puzzle.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212190000 +0000" stop="20261212193000 +0000">
+    <title lang="zh">Body Language</title>
+    <desc>Two teams, each consisting of a contestant and a celebrity guest, compete in a game of charades to guess clue words for a puzzle.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212193000 +0000" stop="20261212200000 +0000">
+    <title lang="zh">Hollywood Squares</title>
+    <desc>The long-running celebrity tic-tac-toe game show features celebrities placed in strategic positions. They are asked questions and the contestants have to judge whether the answer is correct or a lie. The first contestant to successfully get three Xs or Os in a row wins, as is the norm with tic-tac-toe.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212200000 +0000" stop="20261212203000 +0000">
+    <title lang="zh">Hollywood Squares</title>
+    <desc>The long-running celebrity tic-tac-toe game show features celebrities placed in strategic positions. They are asked questions and the contestants have to judge whether the answer is correct or a lie. The first contestant to successfully get three Xs or Os in a row wins, as is the norm with tic-tac-toe.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212203000 +0000" stop="20261212210000 +0000">
+    <title lang="zh">Hollywood Squares</title>
+    <desc>The long-running celebrity tic-tac-toe game show features celebrities placed in strategic positions. They are asked questions and the contestants have to judge whether the answer is correct or a lie. The first contestant to successfully get three Xs or Os in a row wins, as is the norm with tic-tac-toe.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212210000 +0000" stop="20261212220000 +0000">
+    <title lang="zh">America's Funniest Home Videos</title>
+    <desc>A woman accidentally cheers for a girl that is not her daughter during a swim meet; a man wrestles with a giant fish; naughty cats.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212220000 +0000" stop="20261212230000 +0000">
+    <title lang="zh">Face Off</title>
+    <desc>The artists play the part of mad scientist and must create a human guinea pig inspired by bizarre medical devices.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212230000 +0000" stop="20261212233000 +0000">
+    <title lang="zh">Family Feud Canada</title>
+    <desc>Two families compete to guess the most popular answers to family-friendly survey questions, with a Canadian twist.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261212233000 +0000" stop="20261213000000 +0000">
+    <title lang="zh">Family Feud Canada</title>
+    <desc>The Elrafie and Fernandez-Hamed families face off for the chance to play Fast Money and win $10,000.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213000000 +0000" stop="20261213003000 +0000">
+    <title lang="zh">Funny You Should Ask</title>
+    <desc>Jon Lovitz; Raven-Symoné; Howie Mandel; Byron Allen; Whitney Cummings; Jeff Ross.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213003000 +0000" stop="20261213010000 +0000">
+    <title lang="zh">Funny You Should Ask</title>
+    <desc>Jon Lovitz; Raven-Symoné; Howie Mandel; Byron Allen; Whitney Cummings; Jeff Ross.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213010000 +0000" stop="20261213013000 +0000">
+    <title lang="zh">Pop Whiz</title>
+    <desc>Pop Whiz is a traveling trivia game show that challenges teens from across Canada on their pop culture knowledge.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213013000 +0000" stop="20261213020000 +0000">
+    <title lang="zh">Pop Whiz</title>
+    <desc>Pop Whiz is a traveling trivia game show that challenges teens from across Canada on their pop culture knowledge.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213020000 +0000" stop="20261213040000 +0000">
+    <title lang="zh">Hot Tub Time Machine 2</title>
+    <desc>After their first adventure with the "Hot Tub Time Machine," Lou (Rob Corddry) and Nick (Craig Robinson) are living very well off their ill-gotten gains, while Jacob (Clark Duke) still cannot rely on Lou to be a positive role model. When an unknown assailant breaks into Lou's mansion and shoots him, Nick and Jacob take him for another trip in the hot tub. They emerge in the year 2025, where they m</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213040000 +0000" stop="20261213060000 +0000">
+    <title lang="zh">Step Brothers</title>
+    <desc>Brennan Huff (Will Ferrell) and Dale Doback (John C. Reilly) have one thing in common: they are both lazy, unemployed leeches who still live with their parents. When Brennan's mother and Dale's father marry and move in together, it turns the overgrown boys' world upside down. Their insane rivalry and narcissism pull the new family apart, forcing them to work together to reunite their parents.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213060000 +0000" stop="20261213080000 +0000">
+    <title lang="zh">Hot Tub Time Machine 2</title>
+    <desc>After their first adventure with the "Hot Tub Time Machine," Lou (Rob Corddry) and Nick (Craig Robinson) are living very well off their ill-gotten gains, while Jacob (Clark Duke) still cannot rely on Lou to be a positive role model. When an unknown assailant breaks into Lou's mansion and shoots him, Nick and Jacob take him for another trip in the hot tub. They emerge in the year 2025, where they m</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213080000 +0000" stop="20261213083000 +0000">
+    <title lang="zh">Family Feud Canada</title>
+    <desc>Two families compete to guess the most popular answers to family-friendly survey questions, with a Canadian twist.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213083000 +0000" stop="20261213090000 +0000">
+    <title lang="zh">Family Feud Canada</title>
+    <desc>The Elrafie and Fernandez-Hamed families face off for the chance to play Fast Money and win $10,000.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213090000 +0000" stop="20261213100000 +0000">
+    <title lang="zh">Let's Make a Deal</title>
+    <desc>Contestants in quirky costumes bargain with host Wayne Brady, trading for cash or mystery prizes.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213100000 +0000" stop="20261213110000 +0000">
+    <title lang="zh">America's Funniest Home Videos</title>
+    <desc>A woman accidentally cheers for a girl that is not her daughter during a swim meet; a man wrestles with a giant fish; naughty cats.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213110000 +0000" stop="20261213113000 +0000">
+    <title lang="zh">Talkabout</title>
+    <desc>A pair of contestants choose one of two subjects to talk about and have 20 seconds each to rapidly explain the subject while trying to hit as many of the 10 keywords related to the subject as possible.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213113000 +0000" stop="20261213120000 +0000">
+    <title lang="zh">Talkabout</title>
+    <desc>A pair of contestants choose one of two subjects to talk about and have 20 seconds each to rapidly explain the subject while trying to hit as many of the 10 keywords related to the subject as possible.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213120000 +0000" stop="20261213123000 +0000">
+    <title lang="zh">Anything You Can Do</title>
+    <desc>Male and female teams compete in a series of timed stunts.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213123000 +0000" stop="20261213130000 +0000">
+    <title lang="zh">Anything You Can Do</title>
+    <desc>Male and female teams compete in a series of timed stunts.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213130000 +0000" stop="20261213133000 +0000">
+    <title lang="zh">Anything You Can Do</title>
+    <desc>Male and female teams compete in a series of timed stunts.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213133000 +0000" stop="20261213140000 +0000">
+    <title lang="zh">Cash Cab</title>
+    <desc>Unsuspecting members of the public climbing into an apparently normal taxicab, only to find themselves on national television, with a chance to win a small fortune; hosted by Adam Growe.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213140000 +0000" stop="20261213143000 +0000">
+    <title lang="zh">Cash Cab</title>
+    <desc>Unsuspecting members of the public climbing into an apparently normal taxicab, only to find themselves on national television, with a chance to win a small fortune; hosted by Adam Growe.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213143000 +0000" stop="20261213150000 +0000">
+    <title lang="zh">Cash Cab</title>
+    <desc>Unsuspecting members of the public climbing into an apparently normal taxicab, only to find themselves on national television, with a chance to win a small fortune; hosted by Adam Growe.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213150000 +0000" stop="20261213160000 +0000">
+    <title lang="zh">Wipeout</title>
+    <desc>A makeup artist and a photobomber are among the contestants competing for the $50,000 prize.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213160000 +0000" stop="20261213170000 +0000">
+    <title lang="zh">The Price Is Right</title>
+    <desc>Games include Eazy Az 123, Bonkers and Pass The Buck; Drew Carey hosts.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213170000 +0000" stop="20261213180000 +0000">
+    <title lang="zh">Let's Make a Deal</title>
+    <desc>A trader tries to keep on rolling all the way to $15,000, and a clown goes for a "Gold Rush"; Tiffany gets a protégé, Jonathan reads minds and a pair of pirates play together.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213180000 +0000" stop="20261213183000 +0000">
+    <title lang="zh">Blockbusters</title>
+    <desc>A question-and-answer game pits two players or teams against a single player in a race to connect boxes from one side of the Blockbuster game board to the other.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213183000 +0000" stop="20261213190000 +0000">
+    <title lang="zh">Blockbusters</title>
+    <desc>A question-and-answer game pits two players or teams against a single player in a race to connect boxes from one side of the Blockbuster game board to the other.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213190000 +0000" stop="20261213193000 +0000">
+    <title lang="zh">Blockbusters</title>
+    <desc>A question-and-answer game pits two players or teams against a single player in a race to connect boxes from one side of the Blockbuster game board to the other.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213193000 +0000" stop="20261213200000 +0000">
+    <title lang="zh">Password Plus</title>
+    <desc>Guests: Elizabeth Montgomery, Robert Foxworth.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213200000 +0000" stop="20261213203000 +0000">
+    <title lang="zh">Password Plus</title>
+    <desc>Guests: Elizabeth Montgomery, Robert Foxworth.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213203000 +0000" stop="20261213210000 +0000">
+    <title lang="zh">Password Plus</title>
+    <desc>Guests: Elizabeth Montgomery, Robert Foxworth.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213210000 +0000" stop="20261213220000 +0000">
+    <title lang="zh">America's Funniest Home Videos</title>
+    <desc>A dog steals a birthday cupcake; a woman forgets bears can climb; a montage of things that can go wrong while fishing; "Fight, Flight or Freak Out.".</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213220000 +0000" stop="20261213230000 +0000">
+    <title lang="zh">Press Your Luck</title>
+    <desc>Contestants from Wisconsin and California compete.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213230000 +0000" stop="20261213233000 +0000">
+    <title lang="zh">The $100,000 Pyramid</title>
+    <desc>Celebrity contestants Jordin Sparks, Jason Ritter, Nikki Glaser and Wayne Knight.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261213233000 +0000" stop="20261214000000 +0000">
+    <title lang="zh">The $100,000 Pyramid</title>
+    <desc>Celebrity contestants Jesse Tyler Ferguson, Rosie O'Donnell, Holly Robinson Peete and Rodney Peete.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214000000 +0000" stop="20261214010000 +0000">
+    <title lang="zh">Celebrity Wheel of Fortune</title>
+    <desc>Celebrity contestants Rainn Wilson, Ellie Kemper and Oscar Nuñez.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214010000 +0000" stop="20261214023000 +0000">
+    <title lang="zh">The Masked Singer UK</title>
+    <desc>Prominent celebrities walk on stage in head-to-toe costumes to conceal their identity while they perform to enthrall the audience.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214023000 +0000" stop="20261214050000 +0000">
+    <title lang="zh">The Spy Who Dumped Me</title>
+    <desc>Best friends Audrey and Morgan are going about their humdrum lives in Los Angeles -- until Audrey's ex-boyfriend suddenly shows up with a team of deadly assassins on his trail. Unexpectedly thrust into an international conspiracy, the gals soon find themselves dodging killers and a suspicious British agent while hatching a plan to save the world.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214050000 +0000" stop="20261214070000 +0000">
+    <title lang="zh">Hot Pursuit</title>
+    <desc>Straight-arrow policewoman Cooper (Reese Witherspoon) is excited and thrilled about her next assignment. Her task is to escort Daniella Riva (Sofía Vergara), a wisecracking Colombian beauty, from San Antonio to Dallas so both she and her husband can testify against a drug lord. Plans go awry when Mr. Riva gets ambushed, leaving Daniella a widow. Cooper and her witness must now use their wits to es</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214070000 +0000" stop="20261214093000 +0000">
+    <title lang="zh">The Spy Who Dumped Me</title>
+    <desc>Best friends Audrey and Morgan are going about their humdrum lives in Los Angeles -- until Audrey's ex-boyfriend suddenly shows up with a team of deadly assassins on his trail. Unexpectedly thrust into an international conspiracy, the gals soon find themselves dodging killers and a suspicious British agent while hatching a plan to save the world.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214093000 +0000" stop="20261214100000 +0000">
+    <title lang="zh">Pop Whiz</title>
+    <desc>Pop Whiz is a traveling trivia game show that challenges teens from across Canada on their pop culture knowledge.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214100000 +0000" stop="20261214110000 +0000">
+    <title lang="zh">America's Funniest Home Videos</title>
+    <desc>A dog steals a birthday cupcake; a woman forgets bears can climb; a montage of things that can go wrong while fishing; "Fight, Flight or Freak Out.".</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214110000 +0000" stop="20261214113000 +0000">
+    <title lang="zh">The Past and the Curious</title>
+    <desc>Brigid looks at a baseball card featuring the groundbreaking Jackie Robinson; Jay looks at a vintage tricycle that has found new life performing with Milo the Clown.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214113000 +0000" stop="20261214120000 +0000">
+    <title lang="zh">Pop Whiz</title>
+    <desc>Pop Whiz is a travelling trivia game sh.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214120000 +0000" stop="20261214123000 +0000">
+    <title lang="zh">Cash Cab</title>
+    <desc>Unsuspecting members of the public climbing into an apparently normal taxicab, only to find themselves on national television, with a chance to win a small fortune; hosted by Adam Growe.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214123000 +0000" stop="20261214130000 +0000">
+    <title lang="zh">Talkabout</title>
+    <desc>A pair of contestants choose one of two subjects to talk about and have 20 seconds each to rapidly explain the subject while trying to hit as many of the 10 keywords related to the subject as possible.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214130000 +0000" stop="20261214133000 +0000">
+    <title lang="zh">Split Second</title>
+    <desc>Contestants are asked a series of questions.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214133000 +0000" stop="20261214140000 +0000">
+    <title lang="zh">Anything You Can Do</title>
+    <desc>Male and female teams compete in a series of timed stunts.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214140000 +0000" stop="20261214143000 +0000">
+    <title lang="zh">Bumper Stumpers</title>
+    <desc />
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214143000 +0000" stop="20261214150000 +0000">
+    <title lang="zh">Cash Cab</title>
+    <desc>Unsuspecting members of the public climbing into an apparently normal taxicab, only to find themselves on national television, with a chance to win a small fortune; hosted by Adam Growe.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214150000 +0000" stop="20261214153000 +0000">
+    <title lang="zh">Talkabout</title>
+    <desc>A pair of contestants choose one of two subjects to talk about and have 20 seconds each to rapidly explain the subject while trying to hit as many of the 10 keywords related to the subject as possible.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214153000 +0000" stop="20261214160000 +0000">
+    <title lang="zh">Split Second</title>
+    <desc>Contestants are asked a series of questions.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214160000 +0000" stop="20261214163000 +0000">
+    <title lang="zh">Anything You Can Do</title>
+    <desc>Male and female teams compete in a series of timed stunts.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214163000 +0000" stop="20261214170000 +0000">
+    <title lang="zh">Bumper Stumpers</title>
+    <desc />
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214170000 +0000" stop="20261214173000 +0000">
+    <title lang="zh">Family Feud Canada</title>
+    <desc>The Heigh family returns to face the Deboer family.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214173000 +0000" stop="20261214180000 +0000">
+    <title lang="zh">Family Feud Canada</title>
+    <desc>Two families compete to guess the most popular answers to family-friendly survey questions, with a Canadian twist.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214180000 +0000" stop="20261214190000 +0000">
+    <title lang="zh">The Price Is Right</title>
+    <desc>Television's longest-running game show, featuring host Drew Carey, where audience members try to win cash and prizes.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214190000 +0000" stop="20261214193000 +0000">
+    <title lang="zh">Tattletales</title>
+    <desc>Celebrity couples answer questions to win money for the audience.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214193000 +0000" stop="20261214200000 +0000">
+    <title lang="zh">Match Game</title>
+    <desc>Gene Rayburn hosts this comedy-game show hybrid in which contestants try to match answers given by celebrities to humorous, and often risque, fill-in-the-blank questions. The contestant with the most points at the end of the game advances to play the bonus round, in which the contestant has a chance to win thousands of dollars, with the actual amount dependent on the rules in place at the time of </desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214200000 +0000" stop="20261214203000 +0000">
+    <title lang="zh">Match Game</title>
+    <desc>Gene Rayburn hosts this comedy-game show hybrid in which contestants try to match answers given by celebrities to humorous, and often risque, fill-in-the-blank questions. The contestant with the most points at the end of the game advances to play the bonus round, in which the contestant has a chance to win thousands of dollars, with the actual amount dependent on the rules in place at the time of </desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214203000 +0000" stop="20261214210000 +0000">
+    <title lang="zh">Password</title>
+    <desc>Two contestants, each teamed with a celebrity partner, compete in a word-association game. One player tries to guess a word based on clues offered by his or her partner. The game is timed, and if the clue-giver inadvertently says part of the word, a buzzer sounds and that round is lost. When the time is up, the team with the most points wins, and the non-celebrity contestants wins cash.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214210000 +0000" stop="20261214213000 +0000">
+    <title lang="zh">Card Sharks</title>
+    <desc>Contestants vie for money and prizes with playing cards by guessing whether the next in a set will be higher or lower.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214213000 +0000" stop="20261214220000 +0000">
+    <title lang="zh">Sale of the Century</title>
+    <desc>Three contestants compete in a rapid fire question &amp; answer game, with players offered a chance to spend their accumulated bankroll to buy instant bargains of merchandise.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214220000 +0000" stop="20261214223000 +0000">
+    <title lang="zh">Supermarket Sweep</title>
+    <desc>Teams answer questions to earn time and advantages over their competitors before going on a supermarket shopping spree; the team that adds the most valuable items to its cart wins.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214223000 +0000" stop="20261214230000 +0000">
+    <title lang="zh">Pyramid</title>
+    <desc>Annette O'Toole ("Smallville") vs. Michael McKean ("A Mighty Wind.").</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214230000 +0000" stop="20261214233000 +0000">
+    <title lang="zh">Family Feud</title>
+    <desc>Kirkpatrick family vs. Tolbert family.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261214233000 +0000" stop="20261215000000 +0000">
+    <title lang="zh">Family Feud</title>
+    <desc>Family Feud is an American television game show where two families compete to name the responses to survey questions in order to win cash and prizes.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261215000000 +0000" stop="20261215010000 +0000">
+    <title lang="zh">The Price Is Right</title>
+    <desc>Television's longest-running game show, featuring host Drew Carey, where audience members try to win cash and prizes.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261215010000 +0000" stop="20261215020000 +0000">
+    <title lang="zh">The Price Is Right</title>
+    <desc>Television's longest-running game show, featuring host Drew Carey, where audience members try to win cash and prizes.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261215020000 +0000" stop="20261215030000 +0000">
+    <title lang="zh">Press Your Luck</title>
+    <desc>Contestants from Texas, California and Georgia compete.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261215030000 +0000" stop="20261215033000 +0000">
+    <title lang="zh">Family Feud</title>
+    <desc>Kirkpatrick family vs. Tolbert family.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261215033000 +0000" stop="20261215040000 +0000">
+    <title lang="zh">Family Feud</title>
+    <desc>Family Feud is an American television game show where two families compete to name the responses to survey questions in order to win cash and prizes.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261215040000 +0000" stop="20261215050000 +0000">
+    <title lang="zh">The Price Is Right</title>
+    <desc>Television's longest-running game show, featuring host Drew Carey, where audience members try to win cash and prizes.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="ca-gametv-hd" start="20261215050000 +0000" stop="20261215160000 +0000">
+    <title lang="zh">Press Your Luck</title>
+    <desc>Contestants from Texas, California and Georgia compete.</desc>
     <date>20261215</date>
     <audio>
       <stereo>stereo</stereo>
@@ -986982,6 +988603,334 @@
       <stereo>stereo</stereo>
     </audio>
   </programme>
+<programme channel="x4-brazzers" start="20261211170000 +0000" stop="20261211183000 +0000">
+    <title lang="zh">Surprise! Unplanned Threesomes</title>
+    <desc>Steamy threesomes erupt from surprise encounters! Watch cheating temptations, hidden spies and interrupted hookups explode into wild, cooch-pounding group bangs with hot babes and hung men.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261211183000 +0000" stop="20261211200000 +0000">
+    <title lang="zh">Double Bubble Butt Lesbians</title>
+    <desc>Filthy lesbians use every trick in the book to get each other off! Whether sitting on each other's faces, scissoring their wet holes together, or ramming each other with dildos, each babe is desperate for an orgasm!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261211200000 +0000" stop="20261211213000 +0000">
+    <title lang="zh">Thicc Babes Get A Deep Donging</title>
+    <desc>Curvy goddesses with juicy butts and massive boobs take monster shaft balls-deep! From oily massages to sneaky threesomes, they grind and bounce on thick rods, milking every drop in sloppy sessions. Thick thighs save lives-- and crave the plunge!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261211213000 +0000" stop="20261211230000 +0000">
+    <title lang="zh">The Most Amazing Box Munching Lesbians</title>
+    <desc>No scenario is too sneaky, no setting too unexpected - these mischievous beauties will take any excuse to dive between each other's thighs! From countertops to stakeout vans, hungry tongues &amp; clever fingers take over until everyone's shaking &amp; spent.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261211230000 +0000" stop="20261212003000 +0000">
+    <title lang="zh">MILFs Want Group Sex</title>
+    <desc>Stepmoms, rivals and naughty neighbors collide in passionate encounters where experienced women indulge their desires before the night is through.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212003000 +0000" stop="20261212020000 +0000">
+    <title lang="zh">Erotic Moments With Lesbian Lovers</title>
+    <desc>From thong-clad babes to busty roommates, these scorching hot lesbians will leave you breathless with their passionate make-outs, sensual touch and explosive orgasms.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212020000 +0000" stop="20261212033000 +0000">
+    <title lang="zh">Over 30, Double-D &amp; Dirty</title>
+    <desc>No talking, no plot -- just busty, horny and wet beauties getting their hot pinks worshipped and stuffed by king-sized dongs.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212033000 +0000" stop="20261212050000 +0000">
+    <title lang="zh">Grannies Gone Wild</title>
+    <desc>Horny old women crank up the heat, seducing younger studs and joining taboo romps that leave everyone drenched in spizz!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212050000 +0000" stop="20261212063000 +0000">
+    <title lang="zh">Banging At Work to Pass The Time</title>
+    <desc>Office nymphos turn boring shifts into filthy sex fests! From sneaky secretary romps to boardroom battles turning threesomes, these naughty workers sneak shaft under desks and on counters, pounding away the hours in raw, uninhibited passion.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212063000 +0000" stop="20261212080000 +0000">
+    <title lang="zh">Two Chicks At Once: Enough Spunk To Share!</title>
+    <desc>If you bang two chicks at the same time, you can shove your shaft down one girl's throat while the other one gasps for breath. Watch them eat each other out while you smash cooch and let them share your spunk in a kiss!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212080000 +0000" stop="20261212093000 +0000">
+    <title lang="zh">What a MILF Really Wants Is Some Snizz</title>
+    <desc>Sexy MILFs dominate, finger bang, eat out and scissor younger women until each sexy babe has reached an explosive orgasm.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212093000 +0000" stop="20261212110000 +0000">
+    <title lang="zh">Cheating Housewives Pounded Until They Drool</title>
+    <desc>Sexy housewives get their throats pounded by hard shaft till they drool. Feeling his throbbing meat pumping her mouth makes them dripping wet and desperate for a hard cooch-pounding and a hot load!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212110000 +0000" stop="20261212123000 +0000">
+    <title lang="zh">Thick Beauties Crave Thick Dongs!</title>
+    <desc>From morning quickies to oily massages and cheating feasts-- curvy vixens like Abigail, Jadynn, Georgina, and Natasha devour massive shafts, deepthroating, riding, and creaming in raunchy, hole-filling romps!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212123000 +0000" stop="20261212140000 +0000">
+    <title lang="zh">Wild Public Airport Sex</title>
+    <desc>Horny travelers and airport staff unleash wild airport sex! Flight attendants, security agents and even pilots get nasty with suck jobs, public screws, threesomes and hole-stuffing romps with busty babes!</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212140000 +0000" stop="20261212153000 +0000">
+    <title lang="zh">Rub Me, Tease Me, Please Me</title>
+    <desc>Whether these women are giving the massage or receiving it, each of them is looking for an intimate encounter.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212153000 +0000" stop="20261212170000 +0000">
+    <title lang="zh">Nice Rack! Let's Bone</title>
+    <desc>Check out her alluring figure in this sensual showcase. Enjoy these intimate moments as she takes center stage.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212170000 +0000" stop="20261212183000 +0000">
+    <title lang="zh">Sexy Masseuse Rubs Everything The Right Way</title>
+    <desc>Pretty girls drizzle oil over throbbing erections and give sensual rubdowns before getting pounded and pasted with man cream!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212183000 +0000" stop="20261212200000 +0000">
+    <title lang="zh">Poolside Poundings: She Loves To Get Wet</title>
+    <desc>Gorgeous women on holiday have passionate, intimate encounters poolside! She loves the feeling of the sun kissing her bare skin as she shares an intimate and romantic moment with her lover.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212200000 +0000" stop="20261212213000 +0000">
+    <title lang="zh">Lesbian Threeways Just Hit Harder</title>
+    <desc>Four steamy scenes featuring some of the hottest lesbian action out there, including strap-ons, dildos and some seriously intense scissoring.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212213000 +0000" stop="20261212230000 +0000">
+    <title lang="zh">Busty Bombshells Take A Stiff Rod Deep</title>
+    <desc>From stealing their friend's man to teaching their lame boyfriends a lesson, these stacked beauties use every trick in the book to chase down the enormous shafts they need!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261212230000 +0000" stop="20261213003000 +0000">
+    <title lang="zh">Stacked: These Boobs Are Made For Bouncing</title>
+    <desc>Confident and alluring, these busty bombshells use their charms to seduce and tease their partners in cars, hotels, and bedrooms with no apologies.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213003000 +0000" stop="20261213020000 +0000">
+    <title lang="zh">Big Black Men 5: Tiny White Coeds Take It</title>
+    <desc>Tiny white teens' hunger for black meat; only a monster onyx man shaft can stretch and satisfy them the way they like, and only a massive black mamba can hit their back walls and make them shiver with pleasure.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213020000 +0000" stop="20261213033000 +0000">
+    <title lang="zh">Naughty Nurses Take a Load Off</title>
+    <desc>Sexy nurses in uniform are getting freaky with patients and boyfriends and are all prescribing a healthy dose of nut-busting!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213033000 +0000" stop="20261213050000 +0000">
+    <title lang="zh">Sexy Oil Soaked Lesbian Massages</title>
+    <desc>Beautiful lesbians sensually rub oil into their hot bodies before exploring each other's wet sex. Slick, wet bodies writhe in pleasure as their lesbian lovers tongue their holes to orgasm!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213050000 +0000" stop="20261213063000 +0000">
+    <title lang="zh">Perfect Massages End With a Hard Pounding</title>
+    <desc>Get ready for the hottest massage sessions you've ever seen, as five gorgeous babes let their therapists go wild on their bodies. From sensual oil rubdowns to passionate jobs and hard poundings, these steamy encounters will leave you breathless.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213063000 +0000" stop="20261213080000 +0000">
+    <title lang="zh">Fight Over My Dong: Intense Threeway Action</title>
+    <desc>Training and working out quickly turns into something more. The mayhem continues with a hot and mean session that escalates into an intense threesome that can't be stopped!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213080000 +0000" stop="20261213093000 +0000">
+    <title lang="zh">Ebony Sex Fiends Need A Hot Facial</title>
+    <desc>Horny black girls crave massive shafts! Sexy hotties suck, screw, and ride huge poles in mile-high pounding, latex hardcore, office conquests, and cheating ecstasy.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213093000 +0000" stop="20261213110000 +0000">
+    <title lang="zh">Sinful Encounters: Passion and Unrelenting Lust</title>
+    <desc>Showcasing seductive and sinful scenes from the world of erotica, featuring stunning beauties as they indulge in passionate affairs, forbidden encounters and unrelenting lust.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213110000 +0000" stop="20261213123000 +0000">
+    <title lang="zh">Big Tit Lesbian MILFs Need a Face Full of Box</title>
+    <desc>Mature, curvy lesbians unleash their passion and lust on gorgeous younger women, their tongues sliding in and out of mouths and slits as they take control and devour every inch of their lover's body.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213123000 +0000" stop="20261213140000 +0000">
+    <title lang="zh">Filthy Stepfamily Threeways: Stepmom is a Sex Fiend</title>
+    <desc>Horny women insert themselves into younger couples' sexual escapades! MILFs teach college women how to properly suck and screw in filthy three-ways!</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213140000 +0000" stop="20261213153000 +0000">
+    <title lang="zh">Dirty Lesbian Maids Clean Their Bosses' Wet Carpets</title>
+    <desc>Horny lesbians are getting their muffs buffed by sexy maids! She's so eager to spread her legs and offer up her wet, delicious peach.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213153000 +0000" stop="20261213170000 +0000">
+    <title lang="zh">Romantic Engagements</title>
+    <desc>Experience the ultimate erotic escapades where passionate couples dive into steamy foreplay, mind-blowing oral pleasures, and intense penetrations that build to explosive climaxes.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213170000 +0000" stop="20261213183000 +0000">
+    <title lang="zh">Raunchy Threesomes End With Gooey Creampies</title>
+    <desc>Scorching threesomes end in gooey creampies! Demonic bangs banish spirits with spizz-swaps; cheating horndogs turn busts into trios; innocent temptations ignite MILF love triangles; interrupted lesbians pull BF into bliss.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213183000 +0000" stop="20261213200000 +0000">
+    <title lang="zh">3 Girls, 1 Shaft Vol. 2: Even More for Them to Share!</title>
+    <desc>Girls line up three at a time to take on the most impressive meat missiles in all of porn! Babes get split by the most massive poles they've ever seen and finger and lick each other's wet kitties while they wait their turn!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213200000 +0000" stop="20261213213000 +0000">
+    <title lang="zh">Juggy MILF Sexpots Ride Younger Men</title>
+    <desc>Busty, insatiable cougars seduce and ride hung younger men, from neighbors to sons' pals, in taboo trysts of ball-draining ecstasy!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213213000 +0000" stop="20261213230000 +0000">
+    <title lang="zh">My Doctor Made Me Moan During the Exam!</title>
+    <desc>Sexy female patients orgasm for their doctors! These babes have conditions that only a deep drilling and a sticky load of spunk can alleviate, and their doctors are more than happy to cure them themselves!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261213230000 +0000" stop="20261214003000 +0000">
+    <title lang="zh">Cheating Feels UNBELIEVABLY Good</title>
+    <desc>One act of betrayal ignites a wildfire - retaliation sex, sneaky encounters behind closed doors and chain-reaction cheating that drags everyone in, leaving nothing but satisfied bodies and zero regrets.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261214003000 +0000" stop="20261214020000 +0000">
+    <title lang="zh">Huge Boobs On A Huge Black Shaft</title>
+    <desc>Girls with massive boobs-- superstar Angela White, a trophy wife getting a massage, an obsessed ex, and a bikini babe-- seduce hung black men for explosive suck jobs and hardcore pounding!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261214020000 +0000" stop="20261214033000 +0000">
+    <title lang="zh">MILFs in Action: Mature Seductions</title>
+    <desc>Filthy, busty MILFs need a pounding from a big fat dong, and they don't care if they get it from their close circle.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261214033000 +0000" stop="20261214050000 +0000">
+    <title lang="zh">Big Boob Professionals Get Drilled at Work</title>
+    <desc>Co-workers take their workplace romance to new heights with elevator sex. A naturally busty diner waitress gets boned. A strip club bartender takes her private dance to the next level. Chloe Surreal gets banged at a barbershop!</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-brazzers" start="20261214050000 +0000" stop="20261214160000 +0000">
+    <title lang="zh">Kinky Orgasms With Horny Babes</title>
+    <desc>These gorgeous women like their sex a little bit kinky-- with blindfolds, spanking, or BDSM.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
 <programme channel="x4-raw-white-meat" start="20261211170000 +0000" stop="20261211230000 +0000">
     <title lang="zh">Next game: Chicago White Sox at Los Angeles Dodgers at 02/19/2027 03:05 PM EST</title>
     <desc>Next game: Chicago White Sox at Los Angeles Dodgers @ Camelback Ranch - Glendale in Phoenix at 02/19/2027 03:05 PM EST</desc>
@@ -989779,6 +991728,174 @@
     <title lang="zh">Next game: Chicago White Sox at Los Angeles Dodgers at 02/19/2027 03:05 PM EST</title>
     <desc>Next game: Chicago White Sox at Los Angeles Dodgers @ Camelback Ranch - Glendale in Phoenix at 02/19/2027 03:05 PM EST</desc>
     <date>20261218</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261211190000 +0000" stop="20261211230000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261211230000 +0000" stop="20261212030000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261212030000 +0000" stop="20261212070000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261212070000 +0000" stop="20261212110000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261212110000 +0000" stop="20261212150000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261212150000 +0000" stop="20261212190000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261212190000 +0000" stop="20261212230000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261212230000 +0000" stop="20261213030000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261213030000 +0000" stop="20261213070000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261213070000 +0000" stop="20261213110000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261213110000 +0000" stop="20261213150000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261213150000 +0000" stop="20261213190000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261213190000 +0000" stop="20261213230000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261213230000 +0000" stop="20261214030000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261214030000 +0000" stop="20261214070000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261214070000 +0000" stop="20261214110000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261214110000 +0000" stop="20261214150000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261214150000 +0000" stop="20261214190000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261214190000 +0000" stop="20261214230000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261214230000 +0000" stop="20261215030000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261215</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="x4-tiktok" start="20261215030000 +0000" stop="20261215160000 +0000">
+    <title lang="zh">TikTok Radio on Stingray</title>
+    <desc>Trending songs straight from the tastemakers.</desc>
+    <date>20261215</date>
     <audio>
       <stereo>stereo</stereo>
     </audio>
