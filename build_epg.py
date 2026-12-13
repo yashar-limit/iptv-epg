@@ -131,7 +131,19 @@ def norm_name(s):
     s = re.sub(r"\+\s*(\d+)", r" plus \1 ", s)  # "+1" and "+" -> plus token
     s = s.replace("'", " ")  # F'ball -> f ball
     s = s.replace("reseau des sports", "rds")
-    for a, b in (("skysp", "sky sports"), ("mainev", "main event"), ("fball", "football"), ("buzzer", "buzzr"), ("fxm", "fx movie")):
+    for a, b in (
+        ("skysp", "sky sports"),
+        ("mainev", "main event"),
+        ("fball", "football"),
+        ("buzzer", "buzzr"),
+        ("fxm", "fx movie"),
+        # Great American Media rebrands: GAC -> GAC Family -> Great American Family;
+        # GAC Living (ex-Ride TV) -> Great American Faith & Living
+        ("great american country", "great american family"),
+        ("gac family", "great american family"),
+        ("gac living", "great american faith and living"),
+        ("great american living", "great american faith and living"),
+    ):
         s = s.replace(a, b)
     s = re.sub(r"\b(hd|sd|fhd|uhd|4k|8k|hq)\b", " ", s)
     s = re.sub(r"\b(east|west|pacific|mountain|central)\b", " ", s)

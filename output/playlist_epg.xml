@@ -55,7 +55,10 @@
 <channel id="us-fx-east"><display-name>US: FX EAST</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-fx-east.png" /></channel>
 <channel id="us-fxx-east"><display-name>US: FXX EAST</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-fxx-east.png" /></channel>
 <channel id="us-fxm"><display-name>US: FXM</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-fxm.png" /></channel>
+<channel id="us-gac-family"><display-name>US: GAC FAMILY</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-gac-family.png" /></channel>
+<channel id="us-gac-living"><display-name>US: GAC LIVING</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-gac-living.png" /></channel>
 <channel id="us-game-show-network"><display-name>US: GAME SHOW NETWORK</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-game-show-network.png" /></channel>
+<channel id="us-great-american-country"><display-name>US: GREAT AMERICAN COUNTRY</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-great-american-country.png" /></channel>
 <channel id="us-grit-tv"><display-name>US: GRIT TV</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-grit-tv.png" /></channel>
 <channel id="us-heroes-and-icons-east"><display-name>US: HEROES AND ICONS EAST</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-heroes-and-icons-east.png" /></channel>
 <channel id="us-heroes-and-icons-west"><display-name>US: HEROES AND ICONS WEST</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-heroes-and-icons-west.png" /></channel>
@@ -829506,6 +829509,502 @@
       <stereo>stereo</stereo>
     </audio>
   </programme>
+<programme channel="us-gac-family" start="20261211170000 +0000" stop="20261211190000 +0000">
+    <title lang="zh">The Christmas Yes List</title>
+    <desc>A chronic people-pleaser returns home for Christmas, determined to finally say yes to herself. An unexpected romance helps her discover that life's greatest gifts often come when you stop fearing the answer.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261211190000 +0000" stop="20261211210000 +0000">
+    <title lang="zh">A Sweet Christmas Anniversary</title>
+    <desc>In the third Home Sweet Christmas story, Sophie and Sam travel to festive Budapest to celebrate their first anniversary, but their romantic getaway soon turns into a mystery when a charismatic hotelier pulls them into a world of surprises.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261211210000 +0000" stop="20261211230000 +0000">
+    <title lang="zh">Get Him Back for Christmas</title>
+    <desc>Up-and-coming singer-songwriter Bella Harlan comes home for Christmas and enlists her high-school songwriting partner Jack Grayton to craft a song to win back her rock star boyfriend by Christmas. As the two reunite for the first time in a decade, they embark on a Christmas journey down memory lane, and soon realize true love may be closer than they thought.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261211230000 +0000" stop="20261212010000 +0000">
+    <title lang="zh">Another Sweet Christmas</title>
+    <desc>When Sophie and Sam's picture-perfect love story is transformed into a Christmas movie, their hometown of Waynesbridge, Washington, becomes a dazzling holiday film set. But as the spotlight grows brighter, real-life challenges soon follow.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261212010000 +0000" stop="20261212030000 +0000">
+    <title lang="zh">Jingle Bell Princess</title>
+    <desc>After a series of mishaps, sophisticated Princess Amelia becomes stranded in the small town of Tucker Maine, where she becomes a guest of the unsuspecting Cutler family, widowed father Sam and daughter Sophie, but doesn't tell them she's a princess.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261212030000 +0000" stop="20261212050000 +0000">
+    <title lang="zh">Christmas by the Spoonful</title>
+    <desc>When a food critic with no culinary abilities of her own is tasked with preparing her family's first Christmas dinner since the passing of their beloved matriarch, she is forced to enlist the help of a local French food truck owner whom she nearly put out of business with a bad review.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261212050000 +0000" stop="20261212070000 +0000">
+    <title lang="zh">Bringing Christmas Home</title>
+    <desc>A professor of military history teams with an antique store owner to help track down the original owner of a historic World War II uniform and the love letters in its pockets.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261212070000 +0000" stop="20261212090000 +0000">
+    <title lang="zh">Christmas North of Nashville</title>
+    <desc>A woman rediscovers love, community, and the holiday spirit after returning home to save her family's Christmas carnival.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261212090000 +0000" stop="20261212110000 +0000">
+    <title lang="zh">The Trouble With Christmas Mistletoe</title>
+    <desc>An executive returns home for Christmas and reconnects with the former fiancé she left behind. As the traditions of her hometown rekindle old memories, she begins to wonder if the life she walked away from may still be the one meant for her.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261212110000 +0000" stop="20261212130000 +0000">
+    <title lang="zh">Joy for Christmas</title>
+    <desc>A publicist introduces a famous athlete to the joys of Christmas in the hopes that he will assist her in saving her family's annual charity.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261212130000 +0000" stop="20261212150000 +0000">
+    <title lang="zh">Three Generations, One Christmas</title>
+    <desc>Three generations of family are drawn into an emotional journey when a legendary song-and-dance man prepares to sell his beloved restaurant lounge.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261212150000 +0000" stop="20261212170000 +0000">
+    <title lang="zh">A Christmas Miracle for Daisy</title>
+    <desc>Interior designer Whitney Alder agrees to work for her ex-boyfriend Cormac, who has adopted his orphaned niece, Daisy. Daisy's Christmas wish is for Whitney and Cormac to get together so she can have the mother she always wanted.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261212170000 +0000" stop="20261212190000 +0000">
+    <title lang="zh">Letters This Christmas</title>
+    <desc>When a once-beloved Christmas novelist returns home to Starlight Point to save her career, she's pulled back into the traditions she shared with her late father - including writing the town pageant.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261212190000 +0000" stop="20261212210000 +0000">
+    <title lang="zh">Christmas in Pine Valley</title>
+    <desc>A reporter interviews an entrepreneur thinking her company is family owned, not knowing it is run by her friends.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261212210000 +0000" stop="20261212230000 +0000">
+    <title lang="zh">Journey to Christmas</title>
+    <desc>A winter storm forces a New York City fashion model to spend the week before Christmas with her chauffeur and his extended family in rural America.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261212230000 +0000" stop="20261213010000 +0000">
+    <title lang="zh">The Christmas Ornament Library</title>
+    <desc>A librarian — Alice Montgomery and newspaper reporter Noah Conrad discover a forgotten room hidden beneath their town's historic library, filled with hundreds of Christmas ornaments containing handwritten memories from generations past.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261213010000 +0000" stop="20261213030000 +0000">
+    <title lang="zh">A Very Evergreen Christmas</title>
+    <desc>Abby inherits her aunt's tree farm under the condition she spends two weeks working there. With the help of Ethan, the farm's longtime caretaker and Abby's best childhood friend, Abby learns that the farm is much more than just a place.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261213030000 +0000" stop="20261213050000 +0000">
+    <title lang="zh">A Merry Christmas Wish</title>
+    <desc>An NYC advertising executive returns to her hometown to sell the family farm but instead reconnects with her childhood friend and gets involved with organizing the yearly Winter Wonderland, which takes place on the property.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261213050000 +0000" stop="20261213070000 +0000">
+    <title lang="zh">Silver Bells at Christmas</title>
+    <desc>Determined to save her mother's Christmas shop, Ginny must choose between protecting the past she loves and embracing a future that could change her heart forever.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261213070000 +0000" stop="20261213090000 +0000">
+    <title lang="zh">Have We Met This Christmas</title>
+    <desc>After a car wreck leaves her with amnesia, a real estate exec recovers at a small town inn at Christmas. Unaware of their past connection, she falls for the innkeeper's son - until her returning memories jeopardize their budding romance.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261213090000 +0000" stop="20261213110000 +0000">
+    <title lang="zh">A Christmas Prayer</title>
+    <desc>Struggling with creative burnout, a children's book illustrator finds unexpected inspiration when she learns about a girl's Christmas wish for her recently widowed father to find happiness again.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261213110000 +0000" stop="20261213130000 +0000">
+    <title lang="zh">A Very Arctic Christmas</title>
+    <desc>Stranded in an arctic town during Christmastime, a single father and his 20-year-old daughter meet a wildlife conservationist who helps them navigate the frozen wilderness.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261213130000 +0000" stop="20261213150000 +0000">
+    <title lang="zh">Christmas at Moose Lake</title>
+    <desc>When successful New Yorker Alyssa Dawson retreats to her family's lakeside cabin for Christmas to heal from a painful breakup, she is forced to confront shifting family dynamics and past grief. But as she reconnects with Sean, a thoughtful.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261213150000 +0000" stop="20261213170000 +0000">
+    <title lang="zh">A Christmas Blessing</title>
+    <desc>A TV chef is divinely inspired to take over her late aunt's charity with help from a new friend and handsome neighbor.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261213170000 +0000" stop="20261213190000 +0000">
+    <title lang="zh">Fir Crazy</title>
+    <desc>A reluctant Christmas-tree seller (Sarah Lancaster) finds renewed holiday spirit and new romance with a repeat customer (Eric Johnson), but a mean-spirited executive (Colin Mochrie) threatens to shut down her family's business.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261213190000 +0000" stop="20261213210000 +0000">
+    <title lang="zh">A Rescue Dog for Christmas</title>
+    <desc>A physician and a traveling veterinarian unite to organize a Christmas pet adoption event and discover that the greatest Christmas miracle may be finding a place where both hearts find shelter.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261213210000 +0000" stop="20261213230000 +0000">
+    <title lang="zh">A Second Chance Christmas</title>
+    <desc>Divorced for five years, Anna and James reluctantly agree to meet their daughter's boyfriend at a rustic cabin. But when an ice storm traps them in the mountains, they're forced to confront the history they share as old feelings resurface.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261213230000 +0000" stop="20261214010000 +0000">
+    <title lang="zh">A Very Evergreen Christmas</title>
+    <desc>Abby inherits her aunt's tree farm under the condition she spends two weeks working there. With the help of Ethan, the farm's longtime caretaker and Abby's best childhood friend, Abby learns that the farm is much more than just a place.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261214010000 +0000" stop="20261214030000 +0000">
+    <title lang="zh">A Sweet Christmas Anniversary</title>
+    <desc>In the third Home Sweet Christmas story, Sophie and Sam travel to festive Budapest to celebrate their first anniversary, but their romantic getaway soon turns into a mystery when a charismatic hotelier pulls them into a world of surprises.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261214030000 +0000" stop="20261214050000 +0000">
+    <title lang="zh">Karen Kingsbury's The Christmas Ring</title>
+    <desc>A military widow meets an antiques dealer while searching for her family's long-lost heirloom ring. Their friendship promises to turn into a breathtaking romance, but shocking news hits right before Christmas.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-family" start="20261214050000 +0000" stop="20261214160000 +0000">
+    <title lang="zh">The Greatest Christmas Gift</title>
+    <desc>When a setback threatens their Christmas wedding, Emma and Caleb rely on faith, love and community.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261211170000 +0000" stop="20261211190000 +0000">
+    <title lang="zh">A Christmas Castle Proposal</title>
+    <desc>Despite busy schedules causing distance, Olivia and Prince Alexander travel to Torovia for Christmas with his family. Clashing cultures between their families lead to various mishaps.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261211190000 +0000" stop="20261211210000 +0000">
+    <title lang="zh">A Royal Christmas Tail</title>
+    <desc>A prince swaps a glass slipper for a dog tag in his Christmas search for the woman and her dog who stole his heart during one enchanted holiday encounter.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261211210000 +0000" stop="20261211230000 +0000">
+    <title lang="zh">Aisle Be Home for Christmas</title>
+    <desc>Due to a sudden blizzard, a group of Christmas shoppers and employees, old flings Drew and Michelle included, are stranded in their local big box store. As they put together a makeshift Christmas celebration, Drew and Michelle realise just how much joy they've been missing out on by not being in each other's lives. But when Drew reveals he's only in town to visit family, Drew and Michelle will hav</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261211230000 +0000" stop="20261212010000 +0000">
+    <title lang="zh">A Royal Christmas Ballet</title>
+    <desc>A retired ballerina finds unexpected romance while working with a visiting team of royal ambassadors to stage the holiday season's performance of "The Nutcracker.".</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261212010000 +0000" stop="20261212030000 +0000">
+    <title lang="zh">A Very Curious Christmas</title>
+    <desc>A rising star reporter must uncover the identity of a local late-night bandit who has been stealing beautiful home Christmas displays across the city.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261212030000 +0000" stop="20261212050000 +0000">
+    <title lang="zh">A Royal Christmas Holiday</title>
+    <desc>An ambitious reporter tracks down a prince who is in town for the dedication of a naval museum honoring his late grandfather. She convinces him to show his followers that his work is more than just a job, and the two begin to fall for each other.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261212050000 +0000" stop="20261212070000 +0000">
+    <title lang="zh">The Jingle Bell Jubilee</title>
+    <desc>A city manager recruits the help of a childhood friend to save his town's Christmas charity event, while she attempts to set him up with her close friend.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261212070000 +0000" stop="20261212090000 +0000">
+    <title lang="zh">The Great Christmas Switch</title>
+    <desc>In an effort to get away from their problems, identical twins Bianca, a single city girl with a Scrooge-like boss, and Kaelynn, a single mother of two, decide to switch places for Christmas.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261212090000 +0000" stop="20261212110000 +0000">
+    <title lang="zh">Snowmance</title>
+    <desc>A true romantic finally gets her chance at the love she's always dreamed of when a little Christmas magic brings her snowman to life.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261212110000 +0000" stop="20261212130000 +0000">
+    <title lang="zh">Mrs. Miracle</title>
+    <desc>A single man (James Van Der Beek) hires a nanny (Doris Roberts) to help him care for his 6-year-old twins.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261212130000 +0000" stop="20261212150000 +0000">
+    <title lang="zh">The Spruces and the Pines</title>
+    <desc>The Spruces and the Pines, rival tree farm-owning families, have been feuding for years. When the respective heirs fall in love, they must keep their growing romance a secret, or they'll risk a Christmas blow-up that could destroy everything.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261212150000 +0000" stop="20261212170000 +0000">
+    <title lang="zh">Designing Christmas With You</title>
+    <desc>With her career on the line, a decorator must work with an unexpected partner to showcase a house for an upcoming Christmas gala.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261212170000 +0000" stop="20261212190000 +0000">
+    <title lang="zh">Coupled Up for Christmas</title>
+    <desc>Tiffany finally reunites with her longtime crush, Brett, only to find out he has a serious girlfriend. She decides to pair up with a recently heartbroken Peter to win back the affection of their respective soulmates.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261212190000 +0000" stop="20261212210000 +0000">
+    <title lang="zh">Our Christmas Wedding</title>
+    <desc>Roles reverse as Nicole's boss plans newly engaged Nicole and Michael's wedding in two weeks at Christmas.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261212210000 +0000" stop="20261212230000 +0000">
+    <title lang="zh">A Cinderella Christmas</title>
+    <desc>At a holiday masquerade ball, fledgling event planner Angie Wells and wealthy playboy Nicholas Karmichael, who needs to marry to retain his inheritance, meet and fall for each other anonymously. While Nicholas tries to locate the girl of his dreams, Angie must choose between pursuing her lifelong dream of running a business or following her heart.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261212230000 +0000" stop="20261213010000 +0000">
+    <title lang="zh">Christmas Sweethearts</title>
+    <desc>When a woman returns home to find her ex in a relationship, she enlists her best friend to act as her fake boyfriend.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261213010000 +0000" stop="20261213030000 +0000">
+    <title lang="zh">A Wisconsin Christmas Pie</title>
+    <desc>A pastry chef returns to Wisconsin when she learns her family's farm is on the brink of being sold to developers. Reconnecting with her high school sweetheart, they discover love may just be the recipe for saving the farm -- and their hearts.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261213030000 +0000" stop="20261213050000 +0000">
+    <title lang="zh">Christmas Wreaths and Ribbons</title>
+    <desc>A woman receives help from a selfless neighbor when an arm injury puts her holiday wreath deliveries in jeopardy.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261213050000 +0000" stop="20261213070000 +0000">
+    <title lang="zh">Pencil Me in for Christmas</title>
+    <desc>An aspiring illustrator teams up with a demanding author to work on a children's book. As they create their Christmas-themed project in a nostalgic small town, they find themselves rediscovering the holiday spirit.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261213070000 +0000" stop="20261213090000 +0000">
+    <title lang="zh">Christmas at Mistletoe Manor</title>
+    <desc>When a cooking show influencer travels to a centuries-old English castle to honor a World War II nurse, she finds herself swept up by the castle's holiday magic and the unexpected warmth of its charming proprietor.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261213090000 +0000" stop="20261213110000 +0000">
+    <title lang="zh">A Belgian Chocolate Christmas</title>
+    <desc>A photographer takes her best friend's place at a Belgian culinary school during the holidays and connects with the chocolatier leading the class. A case of mistaken identity impacts their blossoming romance.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261213110000 +0000" stop="20261213130000 +0000">
+    <title lang="zh">Santa, Maybe</title>
+    <desc>Theater director Lila must rise to the challenge of putting on the perfect Christmas ballet alongside a difficult new colleague, while also discovering her office secret Santa in the process.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261213130000 +0000" stop="20261213150000 +0000">
+    <title lang="zh">Tails of Christmas</title>
+    <desc>Caleb gets injured in the army and begins recovering through help from shelter therapy dogs. As a sign of thanks, Caleb returns home to help Amber run the local shelter and in the process, discovers his feelings for Amber go beyond gratitude.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261213150000 +0000" stop="20261213170000 +0000">
+    <title lang="zh">Christmas on Every Page</title>
+    <desc>A woman returns home for the holidays to help her mother's struggling bookstore. As she reconnects with her roots, she starts to question whether success is measured by career milestones -- or by love, creativity, and the joy of truly belonging.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261213170000 +0000" stop="20261213190000 +0000">
+    <title lang="zh">Meet Me Under the Mistletoe</title>
+    <desc>Rival real estate agents both make the same wish during the first snow of the winter: to win the most coveted listing in town. As the business competitors begrudgingly work together, they learn the house comes with a special commission: love.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261213190000 +0000" stop="20261213210000 +0000">
+    <title lang="zh">Christmas of Giving</title>
+    <desc>Belle Carter has devoted her whole life to making the holidays bright for those in need. With Christmas approaching and the community's hopes hanging in the balance, she discovers believing in the best of people is the greatest gift of all.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261213210000 +0000" stop="20261213230000 +0000">
+    <title lang="zh">Crown Prince of Christmas</title>
+    <desc>Madison jokingly tells her overbearing family that she is dating the prince of a small European nation. The joke goes too far as her friend/co-worker Sebastian is roped into impersonating the prince while visiting her family in New Jersey.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261213230000 +0000" stop="20261214010000 +0000">
+    <title lang="zh">Christmas Angel</title>
+    <desc>Ashley gets a new job from her neighbor Nick as his assistant in the best work: being a Secret Santa. Nick has sworn her to secrecy, which includes her new friend Will, a reporter in search of a Christmas story for his magazine.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261214010000 +0000" stop="20261214030000 +0000">
+    <title lang="zh">A Vintage Christmas</title>
+    <desc>A dedicated preservationist battles a developer's ambitions to tear down a historic Post Office with ties to her family. The choice of old versus new threatens to divide the small town unless there is a solution for the greater good of all concerned.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261214030000 +0000" stop="20261214050000 +0000">
+    <title lang="zh">Destined at Christmas</title>
+    <desc>After Kim and Theo meet in the midst of Black Friday shopping madness, they are determined to meet again.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-gac-living" start="20261214050000 +0000" stop="20261214160000 +0000">
+    <title lang="zh">12 Games of Christmas</title>
+    <desc>Two old friends and a group of their neighbors are transported into a Christmas-themed board game during a Christmas party.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
 <programme channel="us-galavision-east-hd" start="20261211160000 +0000" stop="20261211170000 +0000">
     <title lang="zh">Bola de locos</title>
     <desc>Poncho de Nigris es el encargado de una nueva obra, pero esta obra amenaza a los inquilinos de la vecindad de tirar sus casas para crear un centro comercial.</desc>
@@ -831653,6 +832152,254 @@
 <programme channel="us-golf-channel" start="20261214030000 +0000" stop="20261214160000 +0000">
     <title lang="zh">PGA Tour Golf</title>
     <desc>From Tiburon Golf Club in Naples, Fla.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261211170000 +0000" stop="20261211190000 +0000">
+    <title lang="zh">The Christmas Yes List</title>
+    <desc>A chronic people-pleaser returns home for Christmas, determined to finally say yes to herself. An unexpected romance helps her discover that life's greatest gifts often come when you stop fearing the answer.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261211190000 +0000" stop="20261211210000 +0000">
+    <title lang="zh">A Sweet Christmas Anniversary</title>
+    <desc>In the third Home Sweet Christmas story, Sophie and Sam travel to festive Budapest to celebrate their first anniversary, but their romantic getaway soon turns into a mystery when a charismatic hotelier pulls them into a world of surprises.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261211210000 +0000" stop="20261211230000 +0000">
+    <title lang="zh">Get Him Back for Christmas</title>
+    <desc>Up-and-coming singer-songwriter Bella Harlan comes home for Christmas and enlists her high-school songwriting partner Jack Grayton to craft a song to win back her rock star boyfriend by Christmas. As the two reunite for the first time in a decade, they embark on a Christmas journey down memory lane, and soon realize true love may be closer than they thought.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261211230000 +0000" stop="20261212010000 +0000">
+    <title lang="zh">Another Sweet Christmas</title>
+    <desc>When Sophie and Sam's picture-perfect love story is transformed into a Christmas movie, their hometown of Waynesbridge, Washington, becomes a dazzling holiday film set. But as the spotlight grows brighter, real-life challenges soon follow.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261212010000 +0000" stop="20261212030000 +0000">
+    <title lang="zh">Jingle Bell Princess</title>
+    <desc>After a series of mishaps, sophisticated Princess Amelia becomes stranded in the small town of Tucker Maine, where she becomes a guest of the unsuspecting Cutler family, widowed father Sam and daughter Sophie, but doesn't tell them she's a princess.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261212030000 +0000" stop="20261212050000 +0000">
+    <title lang="zh">Christmas by the Spoonful</title>
+    <desc>When a food critic with no culinary abilities of her own is tasked with preparing her family's first Christmas dinner since the passing of their beloved matriarch, she is forced to enlist the help of a local French food truck owner whom she nearly put out of business with a bad review.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261212050000 +0000" stop="20261212070000 +0000">
+    <title lang="zh">Bringing Christmas Home</title>
+    <desc>A professor of military history teams with an antique store owner to help track down the original owner of a historic World War II uniform and the love letters in its pockets.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261212070000 +0000" stop="20261212090000 +0000">
+    <title lang="zh">Christmas North of Nashville</title>
+    <desc>A woman rediscovers love, community, and the holiday spirit after returning home to save her family's Christmas carnival.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261212090000 +0000" stop="20261212110000 +0000">
+    <title lang="zh">The Trouble With Christmas Mistletoe</title>
+    <desc>An executive returns home for Christmas and reconnects with the former fiancé she left behind. As the traditions of her hometown rekindle old memories, she begins to wonder if the life she walked away from may still be the one meant for her.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261212110000 +0000" stop="20261212130000 +0000">
+    <title lang="zh">Joy for Christmas</title>
+    <desc>A publicist introduces a famous athlete to the joys of Christmas in the hopes that he will assist her in saving her family's annual charity.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261212130000 +0000" stop="20261212150000 +0000">
+    <title lang="zh">Three Generations, One Christmas</title>
+    <desc>Three generations of family are drawn into an emotional journey when a legendary song-and-dance man prepares to sell his beloved restaurant lounge.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261212150000 +0000" stop="20261212170000 +0000">
+    <title lang="zh">A Christmas Miracle for Daisy</title>
+    <desc>Interior designer Whitney Alder agrees to work for her ex-boyfriend Cormac, who has adopted his orphaned niece, Daisy. Daisy's Christmas wish is for Whitney and Cormac to get together so she can have the mother she always wanted.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261212170000 +0000" stop="20261212190000 +0000">
+    <title lang="zh">Letters This Christmas</title>
+    <desc>When a once-beloved Christmas novelist returns home to Starlight Point to save her career, she's pulled back into the traditions she shared with her late father - including writing the town pageant.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261212190000 +0000" stop="20261212210000 +0000">
+    <title lang="zh">Christmas in Pine Valley</title>
+    <desc>A reporter interviews an entrepreneur thinking her company is family owned, not knowing it is run by her friends.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261212210000 +0000" stop="20261212230000 +0000">
+    <title lang="zh">Journey to Christmas</title>
+    <desc>A winter storm forces a New York City fashion model to spend the week before Christmas with her chauffeur and his extended family in rural America.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261212230000 +0000" stop="20261213010000 +0000">
+    <title lang="zh">The Christmas Ornament Library</title>
+    <desc>A librarian — Alice Montgomery and newspaper reporter Noah Conrad discover a forgotten room hidden beneath their town's historic library, filled with hundreds of Christmas ornaments containing handwritten memories from generations past.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261213010000 +0000" stop="20261213030000 +0000">
+    <title lang="zh">A Very Evergreen Christmas</title>
+    <desc>Abby inherits her aunt's tree farm under the condition she spends two weeks working there. With the help of Ethan, the farm's longtime caretaker and Abby's best childhood friend, Abby learns that the farm is much more than just a place.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261213030000 +0000" stop="20261213050000 +0000">
+    <title lang="zh">A Merry Christmas Wish</title>
+    <desc>An NYC advertising executive returns to her hometown to sell the family farm but instead reconnects with her childhood friend and gets involved with organizing the yearly Winter Wonderland, which takes place on the property.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261213050000 +0000" stop="20261213070000 +0000">
+    <title lang="zh">Silver Bells at Christmas</title>
+    <desc>Determined to save her mother's Christmas shop, Ginny must choose between protecting the past she loves and embracing a future that could change her heart forever.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261213070000 +0000" stop="20261213090000 +0000">
+    <title lang="zh">Have We Met This Christmas</title>
+    <desc>After a car wreck leaves her with amnesia, a real estate exec recovers at a small town inn at Christmas. Unaware of their past connection, she falls for the innkeeper's son - until her returning memories jeopardize their budding romance.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261213090000 +0000" stop="20261213110000 +0000">
+    <title lang="zh">A Christmas Prayer</title>
+    <desc>Struggling with creative burnout, a children's book illustrator finds unexpected inspiration when she learns about a girl's Christmas wish for her recently widowed father to find happiness again.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261213110000 +0000" stop="20261213130000 +0000">
+    <title lang="zh">A Very Arctic Christmas</title>
+    <desc>Stranded in an arctic town during Christmastime, a single father and his 20-year-old daughter meet a wildlife conservationist who helps them navigate the frozen wilderness.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261213130000 +0000" stop="20261213150000 +0000">
+    <title lang="zh">Christmas at Moose Lake</title>
+    <desc>When successful New Yorker Alyssa Dawson retreats to her family's lakeside cabin for Christmas to heal from a painful breakup, she is forced to confront shifting family dynamics and past grief. But as she reconnects with Sean, a thoughtful.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261213150000 +0000" stop="20261213170000 +0000">
+    <title lang="zh">A Christmas Blessing</title>
+    <desc>A TV chef is divinely inspired to take over her late aunt's charity with help from a new friend and handsome neighbor.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261213170000 +0000" stop="20261213190000 +0000">
+    <title lang="zh">Fir Crazy</title>
+    <desc>A reluctant Christmas-tree seller (Sarah Lancaster) finds renewed holiday spirit and new romance with a repeat customer (Eric Johnson), but a mean-spirited executive (Colin Mochrie) threatens to shut down her family's business.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261213190000 +0000" stop="20261213210000 +0000">
+    <title lang="zh">A Rescue Dog for Christmas</title>
+    <desc>A physician and a traveling veterinarian unite to organize a Christmas pet adoption event and discover that the greatest Christmas miracle may be finding a place where both hearts find shelter.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261213210000 +0000" stop="20261213230000 +0000">
+    <title lang="zh">A Second Chance Christmas</title>
+    <desc>Divorced for five years, Anna and James reluctantly agree to meet their daughter's boyfriend at a rustic cabin. But when an ice storm traps them in the mountains, they're forced to confront the history they share as old feelings resurface.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261213230000 +0000" stop="20261214010000 +0000">
+    <title lang="zh">A Very Evergreen Christmas</title>
+    <desc>Abby inherits her aunt's tree farm under the condition she spends two weeks working there. With the help of Ethan, the farm's longtime caretaker and Abby's best childhood friend, Abby learns that the farm is much more than just a place.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261214010000 +0000" stop="20261214030000 +0000">
+    <title lang="zh">A Sweet Christmas Anniversary</title>
+    <desc>In the third Home Sweet Christmas story, Sophie and Sam travel to festive Budapest to celebrate their first anniversary, but their romantic getaway soon turns into a mystery when a charismatic hotelier pulls them into a world of surprises.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261214030000 +0000" stop="20261214050000 +0000">
+    <title lang="zh">Karen Kingsbury's The Christmas Ring</title>
+    <desc>A military widow meets an antiques dealer while searching for her family's long-lost heirloom ring. Their friendship promises to turn into a breathtaking romance, but shocking news hits right before Christmas.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-great-american-country" start="20261214050000 +0000" stop="20261214160000 +0000">
+    <title lang="zh">The Greatest Christmas Gift</title>
+    <desc>When a setback threatens their Christmas wedding, Emma and Caleb rely on faith, love and community.</desc>
     <date>20261214</date>
     <audio>
       <stereo>stereo</stereo>
