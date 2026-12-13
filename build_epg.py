@@ -825,10 +825,16 @@ def esc_time(t):
     return t
 
 
-def write_fixed_playlist(src_path, dst_path, logo_by_tid, group_re=None):
-    """Copy the playlist, replacing tvg-logo with working logos where known."""
+def write_fixed_playlist(src_path, dst_path, logo_by_tid, group_re=None, trim=False):
+    """Copy the playlist, replacing tvg-logo with working logos where known.
+
+    With trim=True only entries matching group_re are kept (lightweight file
+    that players can actually load); entry ids are assigned in the same order
+    as in parse_playlist so they match the EPG ids.
+    """
     seen = set()
     changed = 0
+    keep = True
     with open(src_path, encoding="utf-8", errors="ignore") as fin, open(
         dst_path, "w", encoding="utf-8"
     ) as fout:
@@ -837,7 +843,9 @@ def write_fixed_playlist(src_path, dst_path, logo_by_tid, group_re=None):
                 after = re.sub(r"^\s*-?\d+(?:\.\d+)?", "", line[len("#EXTINF:"):])
                 attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', after))
                 group = attrs.get("group-title", "")
-                if not group_re or group_re.search(group):
+                matched = not group_re or bool(group_re.search(group))
+                keep = matched or not trim
+                if matched:
                     m = re.match(r'^\s*(?:[\w-]+="[^"]*"\s*)*,(.*)$', after)
                     name = (m.group(1) if m else attrs.get("tvg-name", "")).strip()
                     e = {
@@ -881,7 +889,8 @@ def write_fixed_playlist(src_path, dst_path, logo_by_tid, group_re=None):
                         if new != line:
                             changed += 1
                         line = new
-            fout.write(line)
+            if keep:
+                fout.write(line)
     return changed
 
 
@@ -953,6 +962,12 @@ def main():
         "--fix-playlist",
         action="store_true",
         help="also write a copy of the playlist with working tvg-logo values",
+    )
+    ap.add_argument(
+        "--trim-playlist",
+        action="store_true",
+        help="with --fix-playlist: keep only entries matching --group "
+        "(small file that players can load fast)",
     )
     args = ap.parse_args()
     if args.all and args.playlist:
@@ -1240,8 +1255,13 @@ def main():
         if not args.playlist:
             ap.error("--fix-playlist requires --playlist")
         logo_by_tid = {tid: logo for tid, _names, logo in channels_out if logo}
-        fixed_path = os.path.splitext(args.out)[0] + "_fixed.m3u"
-        changed = write_fixed_playlist(pl_path, fixed_path, logo_by_tid, group_re)
+        fixed_path = (
+            os.path.splitext(args.out)[0]
+            + ("_fixed_trimmed.m3u" if args.trim_playlist else "_fixed.m3u")
+        )
+        changed = write_fixed_playlist(
+            pl_path, fixed_path, logo_by_tid, group_re, trim=args.trim_playlist
+        )
         log(
             f"wrote {fixed_path} ({changed} logos replaced) - "
             "keep it private: it contains your stream links"
