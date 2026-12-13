@@ -81,6 +81,7 @@ def download(url, dest, refresh=False):
 ABBREVIATIONS = {
     "skysp": "sky sports",
     "sp": "sports",
+    "sport": "sports",
     "mainev": "main event",
     "ev": "event",
     "fball": "football",
