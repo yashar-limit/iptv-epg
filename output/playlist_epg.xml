@@ -63,6 +63,7 @@
 <channel id="us-heroes-and-icons-east"><display-name>US: HEROES AND ICONS EAST</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-heroes-and-icons-east.png" /></channel>
 <channel id="us-heroes-and-icons-west"><display-name>US: HEROES AND ICONS WEST</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-heroes-and-icons-west.png" /></channel>
 <channel id="us-hallmark-channel"><display-name>US: HALLMARK CHANNEL</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-hallmark-channel.png" /></channel>
+<channel id="us-hallmark-movies-mysteries"><display-name>US: HALLMARK MOVIES &amp; MYSTERIES</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-hallmark-movies-mysteries.png" /></channel>
 <channel id="us-hgtv"><display-name>US: HGTV</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-hgtv.png" /></channel>
 <channel id="us-hgtv-west"><display-name>US: HGTV WEST</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-hgtv-west.png" /></channel>
 <channel id="us-hln"><display-name>US: HLN</display-name><icon src="https://yashar-limit.github.io/iptv-epg/picons/us-hln.png" /></channel>
@@ -833121,6 +833122,254 @@
 <programme channel="us-hallmark-channel" start="20261214050000 +0000" stop="20261214160000 +0000">
     <title lang="zh">Christmas Under Wraps</title>
     <desc>After unexpectedly moving to Alaska, an ambitious doctor starts a new romance and learns that her small town is hiding a holiday secret.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261211170000 +0000" stop="20261211190000 +0000">
+    <title lang="zh">O Little Christmas Market</title>
+    <desc>An artist fights to save her town's beloved Christmas market from a developer, but a budding romance with the architect tied to the deal may help bring about a Christmas miracle.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261211190000 +0000" stop="20261211210000 +0000">
+    <title lang="zh">My Christmas Guide</title>
+    <desc>After losing his eyesight, a college professor adopts a seeing-eye dog from a guide dog trainer. As they all spend time together, his confidence returns and his heart begins to open.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261211210000 +0000" stop="20261211230000 +0000">
+    <title lang="zh">Magic Stocking</title>
+    <desc>Lindsey, a widowed single mother, stays closed off to life after losing her husband. When she buys a stocking at a craft fair, her family members begin finding items in it that have importance in their lives.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261211230000 +0000" stop="20261212010000 +0000">
+    <title lang="zh">A Christmas Melody</title>
+    <desc>A single mother moves back to her hometown with her young daughter. Having a hard time adjusting, the daughter seeks help from her music teacher to write a song for the Christmas variety show.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261212010000 +0000" stop="20261212030000 +0000">
+    <title lang="zh">My Christmas Family Tree</title>
+    <desc>A woman meets long-lost relatives for the first time after discovering her family tree during the holidays.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261212030000 +0000" stop="20261212050000 +0000">
+    <title lang="zh">A Season for Family</title>
+    <desc>Maddy's adopted son, Wesley, has just one wish for Christmas -- to meet his brother, Cody, who was adopted into a different family. Circumstances soon bring the two siblings together while sparks fly between their respective parents.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261212050000 +0000" stop="20261212070000 +0000">
+    <title lang="zh">Silver Bells</title>
+    <desc>A teenage runaway (Michael Mitchell) connects his widowed father (Tate Donovan) and a woman (Anne Heche) who lost her husband during a past Christmas holiday.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261212070000 +0000" stop="20261212090000 +0000">
+    <title lang="zh">A Reason for the Season</title>
+    <desc>In order to earn her trust fund and with the help of a handsome local attorney, Evie is tasked with granting Christmas wishes to the people who saved her life on the night of her birth.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261212090000 +0000" stop="20261212110000 +0000">
+    <title lang="zh">Reunited at Christmas</title>
+    <desc>As a child, Samantha spent every Christmas at her beloved Nana's house building the traditions of fun and joy with her family. Sam is facing the first Christmas without Nana and still struggling to find the Christmas spirit when she gets a surprise.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261212110000 +0000" stop="20261212130000 +0000">
+    <title lang="zh">Journey Back to Christmas</title>
+    <desc>A nurse from World War II is transported in time to 2016 and meets a man who helps her discover the bonds of family and that the true meaning of Christmas is timeless.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261212130000 +0000" stop="20261212150000 +0000">
+    <title lang="zh">Karen Kingsbury's Maggie's Christmas Miracle</title>
+    <desc>Maggie tries to maintain the balance of being a mother and having a career. When her son Jordan needs help at school, he meets Casey, a tutor, and the two quickly bond. As Casey becomes a father figure, Jordan wishes his mom could find love again.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261212150000 +0000" stop="20261212170000 +0000">
+    <title lang="zh">Christmas Festival of Ice</title>
+    <desc>Emma is determined to keep her hometown's Christmas ice-sculpting contest going. She enlists sponsors and artists, but Nick, the town's ace artisan, isn't interested in competing until he sees what Emma has accomplished.</desc>
+    <date>20261212</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261212170000 +0000" stop="20261212190000 +0000">
+    <title lang="zh">Christmas at Pemberley Manor</title>
+    <desc>A rich man falls back in love with Christmas and a party planner.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261212190000 +0000" stop="20261212210000 +0000">
+    <title lang="zh">A Bride for Christmas</title>
+    <desc>Aiden (Andrew Walker) bets his friends that he can convince a woman to marry him by Christmas, and he sets his sights on Jessie (Arielle Kebbel), a young woman who has sworn off serious relationships.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261212210000 +0000" stop="20261212230000 +0000">
+    <title lang="zh">Mistletoe Murders: We Three Kims</title>
+    <desc>Emily and Sam search for a missing figure skater, in town with a traveling show. Sue reconnects with her estranged nephew, the show's choreographer. Violet is excited to spend time with Kyle.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261212230000 +0000" stop="20261213010000 +0000">
+    <title lang="zh">Five More Minutes</title>
+    <desc>Inspired by Scotty McCreery's song "Five More Minutes," a woman's Christmas wish is answered in unexpected ways when her late grandfather's journal turns up and reveals an untold romance.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261213010000 +0000" stop="20261213030000 +0000">
+    <title lang="zh">A Bramble House Christmas</title>
+    <desc>While settling his father's estate, a man becomes suspicious as to why the man left his nurse a large sum of money after knowing her for less than two months before he died.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261213030000 +0000" stop="20261213050000 +0000">
+    <title lang="zh">A Very Merry Bridesmaid</title>
+    <desc>Leah's 30th birthday is on Christmas Eve, the same day as her brother's wedding. Her childhood crush is back in town for the ceremony, and he's determined to make sure her special day doesn't go by the wayside.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261213050000 +0000" stop="20261213070000 +0000">
+    <title lang="zh">The Christmas Quest</title>
+    <desc>An archeologist and her ex-husband, an expert in ancient Norse languages, are sent to Iceland at Christmastime to search for the legendary treasure of the Yule Lads. When others join in the hunt, the pair find themselves swept into a thrilling adventure as they race to keep it from falling into the wrong hands.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261213070000 +0000" stop="20261213090000 +0000">
+    <title lang="zh">Window Wonderland</title>
+    <desc>Two department store employees with secrets vie for the coveted window dressing job for the height of the Christmas shopping season. As the competition heats up, the two realize they have more in common than they thought.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261213090000 +0000" stop="20261213110000 +0000">
+    <title lang="zh">Mingle All the Way</title>
+    <desc>A young entrepreneur is trying to win over investors for the dating app she has developed. To help bring on investors for expansion, she promises to take part in using it in the coming weeks before Christmas to find love and track her progress.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261213110000 +0000" stop="20261213130000 +0000">
+    <title lang="zh">The Christmas Promise</title>
+    <desc>Nicole learns to deal with grief, with the help of her grandfather and a carpenter she hires to renovate the home that was once meant for her and her fiancé.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261213130000 +0000" stop="20261213150000 +0000">
+    <title lang="zh">Good Morning Christmas!</title>
+    <desc>Two squabbling TV hosts travel to a small town over Christmas, and while pretending to get along for the sake of appearances, they slowly discover there is more to each other than they thought.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261213150000 +0000" stop="20261213170000 +0000">
+    <title lang="zh">My Norwegian Holiday</title>
+    <desc>A grieving woman forges a deep connection with a Norwegian man when he discovers she has a troll figurine from his hometown. She soon agrees to accompany him to Norway to uncover the troll's origins and find her own path to healing, love and family.</desc>
+    <date>20261213</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261213170000 +0000" stop="20261213190000 +0000">
+    <title lang="zh">My Sweet Austrian Holiday</title>
+    <desc>Charlotte inherits a chocolate shop from her grandparents but soon finds herself in a battle with a large developer who wants to buy the building to turn it into an exclusive shopping boutique.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261213190000 +0000" stop="20261213210000 +0000">
+    <title lang="zh">Christmas in Rome</title>
+    <desc>Angela, an American tour guide in Rome, agrees to teach a culture-shocked businessman named Oliver about the heart of Rome at Christmas.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261213210000 +0000" stop="20261213230000 +0000">
+    <title lang="zh">Rocky Mountain Christmas</title>
+    <desc>Sarah heads to her uncle's ranch to escape New York and the spotlight from a breakup. Returning home for the first time since her aunt passed, complications arise when Graham, a Hollywood star, arrives at the ranch to prepare for his next film.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261213230000 +0000" stop="20261214010000 +0000">
+    <title lang="zh">My Christmas Dream</title>
+    <desc>A department store manager sets out to create an amazing holiday display window to impress the owner. She asks a recently-fired employee to help her make the display, and as they work together, they start to fall in love.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261214010000 +0000" stop="20261214030000 +0000">
+    <title lang="zh">Christmas Next Door</title>
+    <desc>Eric Randall, an author of bachelor lifestyle books, is left in charge of his young niece and nephew for the holidays. Unsure of himself, Eric turns to his neighbor April, a lover of all things Christmas, for help.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261214030000 +0000" stop="20261214050000 +0000">
+    <title lang="zh">Debbie Macomber's Dashing Through the Snow</title>
+    <desc>A young woman becomes stranded in an airport at Christmastime and accepts a ride from a man who rented the last rental car in town. As they head north, a hint of romance develops when they encounter a few bumps on the road.</desc>
+    <date>20261214</date>
+    <audio>
+      <stereo>stereo</stereo>
+    </audio>
+  </programme>
+<programme channel="us-hallmark-movies-mysteries" start="20261214050000 +0000" stop="20261214160000 +0000">
+    <title lang="zh">Switched for Christmas</title>
+    <desc>At their obligatory pre-Christmas lunch, estranged identical twins decide to swap lives up until Christmas Day.</desc>
     <date>20261214</date>
     <audio>
       <stereo>stereo</stereo>

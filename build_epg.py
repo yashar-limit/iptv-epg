@@ -131,6 +131,7 @@ def norm_name(s):
     s = re.sub(r"\+\s*(\d+)", r" plus \1 ", s)  # "+1" and "+" -> plus token
     s = s.replace("'", " ")  # F'ball -> f ball
     s = s.replace("reseau des sports", "rds")
+    s = re.sub(r"\s+", " ", s)
     for a, b in (
         ("skysp", "sky sports"),
         ("mainev", "main event"),
@@ -143,6 +144,9 @@ def norm_name(s):
         ("gac family", "great american family"),
         ("gac living", "great american faith and living"),
         ("great american living", "great american faith and living"),
+        # Hallmark Movies & Mysteries was rebranded Hallmark Mystery (2024)
+        ("hallmark movies and mysteries", "hallmark mystery"),
+        ("hallmark movies mysteries", "hallmark mystery"),
     ):
         s = s.replace(a, b)
     s = re.sub(r"\b(hd|sd|fhd|uhd|4k|8k|hq)\b", " ", s)
