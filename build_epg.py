@@ -568,8 +568,17 @@ def resolve_logo_candidates(target, tv_index, m3u_logos, api_logos, iptv_id_by_n
     return [u for u in out if not (u in seen or seen.add(u))]
 
 
+PICON_CANVAS = 512  # uniform square canvas for every channel logo
+PICON_PADDING = 28  # safe margin so logos never overflow the frame
+
+
 def fetch_image_png(url, timeout=15):
-    """Download an image and return PNG bytes (verified with PIL), or None."""
+    """Download an image, normalise it onto a uniform square canvas, return PNG bytes.
+
+    The logo is trimmed (transparent borders removed), scaled to fit inside
+    the canvas with padding and centred - so every picon has the same size
+    and aspect, whatever the source was. Returns None if not a real image.
+    """
     import io
 
     from PIL import Image
@@ -580,17 +589,25 @@ def fetch_image_png(url, timeout=15):
             data = r.read()
         im = Image.open(io.BytesIO(data))
         im.load()
-        if im.mode not in ("RGBA", "LA"):
-            im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
-        im.thumbnail((512, 512))
+        if im.mode != "RGBA":
+            im = im.convert("RGBA")
+        bbox = im.getchannel("A").getbbox()
+        if bbox:
+            im = im.crop(bbox)
+        inner = PICON_CANVAS - 2 * PICON_PADDING
+        im.thumbnail((inner, inner), Image.LANCZOS)
+        canvas = Image.new("RGBA", (PICON_CANVAS, PICON_CANVAS), (0, 0, 0, 0))
+        canvas.alpha_composite(
+            im, ((PICON_CANVAS - im.width) // 2, (PICON_CANVAS - im.height) // 2)
+        )
         buf = io.BytesIO()
-        im.save(buf, "PNG")
+        canvas.save(buf, "PNG", optimize=True)
         return buf.getvalue()
     except Exception:  # noqa: BLE001 - broken logo is not fatal
         return None
 
 
-def make_picon(name, path, width=512, height=288):
+def make_picon(name, path, width=PICON_CANVAS, height=PICON_CANVAS):
     """Render a simple name picon (dark tile with the channel name)."""
     import colorsys
     import zlib
