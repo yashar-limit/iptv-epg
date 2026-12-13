@@ -82,12 +82,22 @@ def download(url, dest, refresh=False):
         return dest
     log(f"downloading {url} ...")
     tmp = dest + ".part"
-    with urllib.request.urlopen(url, timeout=120) as r, open(tmp, "wb") as f:
-        while True:
-            chunk = r.read(1 << 20)
-            if not chunk:
-                break
-            f.write(chunk)
+    last_err = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=180) as r, open(tmp, "wb") as f:
+                while True:
+                    chunk = r.read(1 << 20)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+            break
+        except Exception as e:  # noqa: BLE001 - retry transient network errors
+            last_err = e
+            log(f"download attempt {attempt + 1} failed ({e}); retrying...")
+            time.sleep(5)
+    else:
+        raise last_err
     os.replace(tmp, dest)
     log(f"saved {dest} ({os.path.getsize(dest) / 1e6:.1f} MB)")
     return dest
