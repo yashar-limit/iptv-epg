@@ -16,7 +16,7 @@
     { "id": "FoxWeather.us", "name": "Fox Weather", "match": ["fox weather( hd)?"] },
 
     { "id": "ABC.us", "name": "ABC", "match": ["abc national feed( pacific)?"] },
-    { "id": "CBS.us", "name": "CBS", "match": ["cbs west", "cbs streaming sd east feed", "cbs( hd)?"], "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/CBS_logo.svg/500px-CBS_logo.svg.png" },
+    { "id": "CBS.us", "name": "CBS", "match": ["cbs west", "cbs streaming sd east feed", "cbs( hd)?"], "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/cbs-logo-white-us.png" },
     { "id": "NBC.us", "name": "NBC", "match": ["nbc (east|west) stream( hd)?"] },
     { "id": "PBS.us", "name": "PBS", "match": ["pbs stream", "pbs( hd)?"] },
     { "id": "TheCW.us", "name": "The CW", "match": ["cw"] },

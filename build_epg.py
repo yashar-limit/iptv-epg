@@ -45,6 +45,12 @@ TVLOGOS_FOLDERS = {  # suffix -> folder in the tv-logos repository
     "uk": "united-kingdom",
     "ca": "canada",
 }
+# unified CBS network eye (white on transparent - visible on dark player themes);
+# tv-logos has no plain cbs file, and playlist/api logos for CBS are often wrong locals
+CBS_EYE_URL = (
+    "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/"
+    "united-states/cbs-logo-white-us.png"
+)
 
 CACHE_MAX_AGE = 12 * 3600  # seconds
 
@@ -559,6 +565,11 @@ def resolve_logo_candidates(target, tv_index, m3u_logos, api_logos, iptv_id_by_n
         else:
             m = re.match(r"^(.*)-(us|uk|ca)\.png$", custom)
             out.append(TVLOGOS_RAW + TVLOGOS_FOLDERS[m.group(2) if m else "us"] + "/" + custom)
+    # CBS network channels (main + affiliates) share one unified eye logo;
+    # CBS News / CBS Sports sub-brands keep their own logos
+    _toks = norm_name(target["name"]).split()
+    if _toks and _toks[0] == "cbs" and (len(_toks) == 1 or _toks[1] not in ("sports", "news")):
+        out.append(CBS_EYE_URL)
     country = target.get("country")
     suffixes = ([country] if country else []) + [s for s in TVLOGOS_FOLDERS if s != country]
 
