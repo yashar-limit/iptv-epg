@@ -951,6 +951,56 @@ def normalize_group(g):
     return re.sub(r"\s+", " ", g.replace("\xa0", " ")).strip()
 
 
+FRENCH_CA_MARKERS = (
+    "RDS", "LCN", "TVA", "ICI", "ADDIK", "CANAL VIE", "EVASION", "PRISE",
+    "SUPER ECRAN", "SUPER ÉCRAN", "CINEPOP", "TELETOON", "TÉLÉTOON",
+    "TELEQUEBEC", "TÉLÉ-QUÉBEC", "TELE QUEBEC", "METEO", "MÉTÉO",
+    "TELEMAGINO", "TÉLÉMAGINO", "NOOVOO", "Z TV",
+)
+
+
+def categorize_group(group, name):
+    """Map a playlist group to a cleaner category for players like IPTVnator.
+
+    Keeps the existing country buckets but splits national feeds from local
+    affiliates, gathers sports-event feeds and VOD movie groups, and pulls
+    French-language Canadian channels out of the general Canada bucket.
+    """
+    g = normalize_group(group)
+    up = name.upper()
+    if g.startswith("GOLF"):
+        if "GOLF UK" in up:
+            return "UK • SPORT"
+        if "GOLF CA" in up:
+            return "CA • SPORT"
+        return "US • SPORT"
+    if g in ("UK • VISION", "UK • CINEMA", "UK • THRILLER"):
+        return "UK • Movies (VOD)"
+    if g == "US • MOVIES - CINEMA":
+        return "US • Movies (VOD)"
+    if "EVENT" in g:
+        if g.startswith("UK") or "EFL" in g or "EPL" in g:
+            return "UK • Sports Events"
+        return "US • Sports Events"
+    if g == "UK • DOKU":
+        return "UK • Documentary"
+    if g in ("UK • SKY SPORT", "UK • SPORT", "UK • TNT SPORT"):
+        return "UK • SPORT"
+    m = re.match(r"^US • (ABC|CBS|NBC|FOX|CW & PBS)$", g)
+    if m:
+        is_local = re.search(r"\b[KW][A-Z]{3,4}\b", up) or re.match(
+            r"^(ABC|CBS|NBC|FOX|CW)\s*-\s", up
+        )
+        if is_local:
+            return f"US • {m.group(1)} Local"
+        return "US • Networks"
+    if g == "CA • CANADA" and (
+        any(k in up for k in FRENCH_CA_MARKERS) or re.search(r"[ÉÈÀ]", up)
+    ):
+        return "CA • Français"
+    return g
+
+
 def _fix_extinf_line(line, tid, logo, set_id):
     """Set tvg-id/tvg-logo on an #EXTINF line; return (line, logo_changed)."""
     changed = False
@@ -1037,7 +1087,7 @@ def write_fixed_playlist(src_path, dst_path, logo_by_tid, group_re=None, trim=Fa
                     )
                     changed += int(did)
                     if trim:
-                        ng = normalize_group(group)
+                        ng = categorize_group(group, name)
                         if 'group-title="' in line:
                             line = re.sub(
                                 r'group-title="[^"]*"',
