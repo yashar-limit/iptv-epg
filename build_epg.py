@@ -825,21 +825,71 @@ def esc_time(t):
     return t
 
 
+def normalize_group(g):
+    """Normalise a group-title: NBSP -> space, collapse whitespace, strip."""
+    return re.sub(r"\s+", " ", g.replace("\xa0", " ")).strip()
+
+
+def _fix_extinf_line(line, tid, logo, set_id):
+    """Set tvg-id/tvg-logo on an #EXTINF line; return (line, logo_changed)."""
+    changed = False
+    if set_id and tid:
+        if 'tvg-id="' in line:
+            line = re.sub(
+                r'tvg-id="[^"]*"', lambda _m: f'tvg-id="{tid}"', line, count=1
+            )
+        else:
+            line = re.sub(
+                r"^(#EXTINF:-?\d+(?:\.\d+)?)",
+                lambda m: f'{m.group(1)} tvg-id="{tid}"',
+                line,
+                count=1,
+            )
+    if logo:
+        if 'tvg-logo="' in line:
+            new = re.sub(
+                r'tvg-logo="[^"]*"', lambda _m: f'tvg-logo="{logo}"', line, count=1
+            )
+        else:
+            new = re.sub(
+                r"^(#EXTINF:-?\d+(?:\.\d+)?)",
+                lambda m: f'{m.group(1)} tvg-logo="{logo}"',
+                line,
+                count=1,
+            )
+        changed = new != line
+        line = new
+    return line, changed
+
+
 def write_fixed_playlist(src_path, dst_path, logo_by_tid, group_re=None, trim=False):
     """Copy the playlist, replacing tvg-logo with working logos where known.
 
     With trim=True only entries matching group_re are kept (lightweight file
-    that players can actually load); entry ids are assigned in the same order
-    as in parse_playlist so they match the EPG ids.
+    that players can actually load), group titles are normalised and entries
+    are emitted grouped contiguously; entry ids are assigned in the same
+    order as in parse_playlist so they match the EPG ids.
     """
     seen = set()
     changed = 0
     keep = True
+    blocks = []  # trim mode: (normalised group, [lines])
+    cur = None
+    header = None
     with open(src_path, encoding="utf-8", errors="ignore") as fin, open(
         dst_path, "w", encoding="utf-8"
     ) as fout:
         for line in fin:
+            if line.startswith("#EXTM3U"):
+                if trim:
+                    header = line
+                else:
+                    fout.write(line)
+                continue
             if line.startswith("#EXTINF:"):
+                if trim and cur is not None:
+                    blocks.append(cur)
+                    cur = None
                 after = re.sub(r"^\s*-?\d+(?:\.\d+)?", "", line[len("#EXTINF:"):])
                 attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', after))
                 group = attrs.get("group-title", "")
@@ -855,42 +905,38 @@ def write_fixed_playlist(src_path, dst_path, logo_by_tid, group_re=None, trim=Fa
                     }
                     tid, _ = entry_tid(e, seen)
                     logo = logo_by_tid.get(tid) if tid else None
-                    if tid and tid in logo_by_tid:
-                        # exact EPG matching in players: tvg-id == EPG channel id
-                        if 'tvg-id="' in line:
+                    line, did = _fix_extinf_line(
+                        line, tid, logo, bool(tid and tid in logo_by_tid)
+                    )
+                    changed += int(did)
+                    if trim:
+                        ng = normalize_group(group)
+                        if 'group-title="' in line:
                             line = re.sub(
-                                r'tvg-id="[^"]*"',
-                                lambda _m: f'tvg-id="{tid}"',
+                                r'group-title="[^"]*"',
+                                lambda _m: f'group-title="{ng}"',
                                 line,
                                 count=1,
                             )
-                        else:
-                            line = re.sub(
-                                r"^(#EXTINF:-?\d+(?:\.\d+)?)",
-                                lambda m: f'{m.group(1)} tvg-id="{tid}"',
-                                line,
-                                count=1,
-                            )
-                    if logo:
-                        if 'tvg-logo="' in line:
-                            new = re.sub(
-                                r'tvg-logo="[^"]*"',
-                                lambda _m: f'tvg-logo="{logo}"',
-                                line,
-                                count=1,
-                            )
-                        else:
-                            new = re.sub(
-                                r"^(#EXTINF:-?\d+(?:\.\d+)?)",
-                                lambda m: f'{m.group(1)} tvg-logo="{logo}"',
-                                line,
-                                count=1,
-                            )
-                        if new != line:
-                            changed += 1
-                        line = new
-            if keep:
+                        cur = (ng, [line])
+                        continue
+            if trim:
+                if cur is not None:
+                    cur[1].append(line)
+            elif keep:
                 fout.write(line)
+        if trim:
+            if cur is not None:
+                blocks.append(cur)
+            fout.write(header or "#EXTM3U\n")
+            order, grouped = [], {}
+            for g, lines in blocks:
+                if g not in grouped:
+                    grouped[g] = []
+                    order.append(g)
+                grouped[g].extend(lines)
+            for g in order:
+                fout.writelines(grouped[g])
     return changed
 
 
