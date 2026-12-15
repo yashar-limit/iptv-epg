@@ -4,5 +4,8 @@ __pycache__/
 output/*.part
 output/us_epg_full.xml
 output/us_epg_playlist.xml
+output/us_epg_playlist.xml.gz
+output/playlist_source_*.m3u
 output/playlist_report.txt
 *_fixed.m3u
+*_fixed_trimmed.m3u

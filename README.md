@@ -10,9 +10,12 @@
 iptv-us-epg/
 ├── build_epg.py          # اسکریپت ساخت و به‌روزرسانی EPG
 ├── channels.json         # لیست کانال‌ها و الگوی تطبیق نام هر کدام
+├── playlist_channels.m3u # شناسه/نام/گروه کانال‌های پلی‌لیست شخصی (بدون لینک استریم)
 └── output/
     ├── us_epg.xml        # خروجی XMLTV (~۱۰۵ کانال، ~۷ هزار برنامه)
     ├── us_epg.xml.gz     # همان فایل، فشرده (برای هاست کردن، ~۰.۵ مگابایت)
+    ├── playlist_epg.xml  # EPG ترکیبی آمریکا + بریتانیا + کانادا (~۱۴۴۲ کانال)
+    ├── playlist_epg.xml.gz
     ├── us_epg_full.xml   # نسخهٔ کامل با تمام کانال‌هایی که تطبیق می‌خورند
     └── mapping_report.txt# گزارش اینکه هر کانال از کدام فید سورس گرفته شد
 ```
@@ -23,11 +26,11 @@ iptv-us-epg/
 - EPG کانال‌های منتخب آمریکا (هر ۶ ساعت خودکار به‌روز می‌شود):
   - XML: <https://yashar-limit.github.io/iptv-epg/us_epg.xml>
   - فشرده: <https://yashar-limit.github.io/iptv-epg/us_epg.xml.gz>
-- EPG ساخته‌شده از پلی‌لیست شخصی (آمریکا + بریتانیا + کانادا، ۱۱۱۰ کانال — به‌روزرسانی دستی):
+- EPG ساخته‌شده از پلی‌لیست شخصی (آمریکا + بریتانیا + کانادا، ~۱۴۴۲ کانال — هر ۶ ساعت خودکار به‌روز می‌شود):
   - XML: <https://yashar-limit.github.io/iptv-epg/playlist_epg.xml>
   - فشرده: <https://yashar-limit.github.io/iptv-epg/playlist_epg.xml.gz>
 
-Workflow داخل `.github/workflows/refresh-epg.yml` هر ۶ ساعت EPG کانال‌های منتخب آمریکا را دوباره می‌سازد و کل پوشه `output` را روی GitHub Pages منتشر می‌کند.
+Workflow داخل `.github/workflows/refresh-epg.yml` هر ۶ ساعت هم EPG کانال‌های منتخب آمریکا و هم EPG ترکیبی پلی‌لیست (`playlist_epg.xml`) را دوباره می‌سازد و کل پوشه `output` را روی GitHub Pages منتشر می‌کند. فهرست `playlist_channels.m3u` فقط شناسه، نام و گروه کانال‌هاست و هیچ لینک استریم یا اطلاعات اشتراکی ندارد.
 
 ## استفاده سریع
 
