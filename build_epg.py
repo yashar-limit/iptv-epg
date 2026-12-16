@@ -808,10 +808,10 @@ def _glass_base(size=PICON_CANVAS):
         t = y / (size - 1)
         strip.putpixel((0, y), tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(4)))
     grad = strip.resize((size, size))
-    inset = 28
+    inset = 6
     mask = Image.new("L", (size, size), 0)
     ImageDraw.Draw(mask).rounded_rectangle(
-        [inset, inset, size - inset, size - inset], radius=72, fill=255
+        [inset, inset, size - inset, size - inset], radius=64, fill=255
     )
     base = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     base.paste(grad, (0, 0), mask)
@@ -824,7 +824,7 @@ def _glass_base(size=PICON_CANVAS):
     clipped.paste(base, (0, 0), mask)
     ImageDraw.Draw(clipped).rounded_rectangle(
         [inset, inset, size - inset, size - inset],
-        radius=72,
+        radius=64,
         outline=(255, 255, 255, 110),
         width=3,
     )
@@ -846,7 +846,7 @@ def glassify_picon(path, inner=None):
         im = im.crop(bbox)
     size = PICON_CANVAS
     if inner is None:
-        inner = size - 2 * (28 + 40)
+        inner = size - 2 * (6 + 18)  # logo fills ~91% of the frame
     scale = min(inner / im.width, inner / im.height, 2.5)
     if scale != 1.0:
         im = im.resize(
@@ -1762,8 +1762,8 @@ def main():
                 f"picons for channels without EPG: {n_real} real logos, {n_gen} generated"
             )
 
-    # every channel gets a uniform frosted-glass tile (UK included, slightly
-    # tighter padding elsewhere so logos fill the frame like the ABC badge)
+    # every channel gets a uniform frosted-glass tile with the logo scaled
+    # to fill the frame (readable even at small list sizes)
     if args.playlist and picon_dir:
         g_done = 0
         for t in targets:
@@ -1773,7 +1773,7 @@ def main():
                 picon_dir, re.sub(r"[^A-Za-z0-9._-]+", "-", t["id"]) + ".png"
             )
             if os.path.exists(p):
-                glassify_picon(p, inner=None if t.get("country") == "uk" else 408)
+                glassify_picon(p)
                 g_done += 1
         if g_done:
             log(f"glass picons applied to {g_done} channels")
