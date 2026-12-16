@@ -832,8 +832,12 @@ def _glass_base(size=PICON_CANVAS):
     return clipped
 
 
-def glassify_picon(path):
-    """Re-render one picon file onto the uniform glass tile."""
+def glassify_picon(path, inner=None):
+    """Re-render one picon file onto the uniform glass tile.
+
+    The logo is scaled to fill the tile (upscaling small sources up to 2.5x)
+    so every channel reads clearly at small list sizes, like the ABC badge.
+    """
     from PIL import Image
 
     im = Image.open(path).convert("RGBA")
@@ -841,8 +845,14 @@ def glassify_picon(path):
     if bbox:
         im = im.crop(bbox)
     size = PICON_CANVAS
-    inner = size - 2 * (28 + 40)
-    im.thumbnail((inner, inner), Image.LANCZOS)
+    if inner is None:
+        inner = size - 2 * (28 + 40)
+    scale = min(inner / im.width, inner / im.height, 2.5)
+    if scale != 1.0:
+        im = im.resize(
+            (max(1, round(im.width * scale)), max(1, round(im.height * scale))),
+            Image.LANCZOS,
+        )
     tile = _glass_base(size).copy()
     tile.alpha_composite(im, ((size - im.width) // 2, (size - im.height) // 2))
     tile.save(path, "PNG", optimize=True)
@@ -1752,20 +1762,21 @@ def main():
                 f"picons for channels without EPG: {n_real} real logos, {n_gen} generated"
             )
 
-    # UK channels get a uniform frosted-glass tile treatment
+    # every channel gets a uniform frosted-glass tile (UK included, slightly
+    # tighter padding elsewhere so logos fill the frame like the ABC badge)
     if args.playlist and picon_dir:
-        uk_done = 0
+        g_done = 0
         for t in targets:
-            if t.get("country") != "uk" or t["id"] not in full_logo_map:
+            if t["id"] not in full_logo_map:
                 continue
             p = os.path.join(
                 picon_dir, re.sub(r"[^A-Za-z0-9._-]+", "-", t["id"]) + ".png"
             )
             if os.path.exists(p):
-                glassify_picon(p)
-                uk_done += 1
-        if uk_done:
-            log(f"glass picons applied to {uk_done} UK channels")
+                glassify_picon(p, inner=None if t.get("country") == "uk" else 408)
+                g_done += 1
+        if g_done:
+            log(f"glass picons applied to {g_done} channels")
 
     # keep channels and programmes grouped per channel, channels first
     programmes_out.sort(key=lambda x: (x[0], utc_key(x[1].get("start", ""))))
