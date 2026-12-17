@@ -44,6 +44,7 @@ TVLOGOS_FOLDERS = {  # suffix -> folder in the tv-logos repository
     "us": "united-states",
     "uk": "united-kingdom",
     "ca": "canada",
+    "it": "italy",
 }
 # unified CBS network eye (white on transparent - visible on dark player themes);
 # tv-logos has no plain cbs file, and playlist/api logos for CBS are often wrong locals
@@ -471,13 +472,19 @@ def build_playlist_targets(entries, iptv_names):
             if n and n != primary and n not in alt_names:
                 alt_names.append(n)
         grp = e.get("group", "").upper()
-        country = "us" if grp.startswith("US") else "uk" if grp.startswith("UK") else "ca" if grp.startswith("CA") else None
-        if not country:  # e.g. "GOLF US | GOLF CHANNEL"
+        country = "us" if grp.startswith("US") else "uk" if grp.startswith("UK") else "ca" if grp.startswith("CA") else "it" if grp.startswith("IT") else None
+        if not country:  # e.g. "GOLF US | GOLF CHANNEL", or Italian tvit groups
             toks = re.findall(r"[A-Z]+", primary.upper())[:3]
             country = next(
                 (v for k, v in (("US", "us"), ("GB", "uk"), ("UK", "uk"), ("CA", "ca")) if k in toks),
                 None,
             )
+        if not country and (
+            e.get("group", "").lower()
+            in ("rai", "mediaset", "discovery", "antena", "sportitalia", "sky", "la7", "regionali", "protv")
+            or re.search(r"\b(RAI|CANALE|RETE|MEDIAS|ITALIA|LA7)\b", primary.upper())
+        ):
+            country = "it"
         targets.append(
             {
                 "id": tid,
@@ -899,8 +906,11 @@ def src_score(display_name, n_progs, country_match=0):
 
 
 def source_country(path):
+    base = os.path.basename(path).lower()
+    if "tvit" in base or base == "list.xml":  # tvit Italian EPG (list.xml)
+        return "it"
     m = re.search(r"epg_([A-Z]{2})\.xml", os.path.basename(path))
-    return {"US": "us", "GB": "uk", "CA": "ca"}.get(m.group(1)) if m else None
+    return {"US": "us", "GB": "uk", "CA": "ca", "IT": "it"}.get(m.group(1)) if m else None
 
 
 def parse_source(
@@ -1185,6 +1195,19 @@ def categorize_group(group, name):
         any(k in up for k in FRENCH_CA_MARKERS) or re.search(r"[ÉÈÀ]", up)
     ):
         return "CA • Français"
+    it_titles = {
+        "rai": "IT • Rai",
+        "mediaset": "IT • Mediaset",
+        "discovery": "IT • Discovery",
+        "antena": "IT • Antena",
+        "sportitalia": "IT • Sportitalia",
+        "sky": "IT • Sky",
+        "la7": "IT • La7",
+        "regionali": "IT • Regionali",
+        "protv": "IT • ProTV",
+    }
+    if g.lower() in it_titles:
+        return it_titles[g.lower()]
     return g
 
 
@@ -1497,7 +1520,10 @@ def main():
             prefix_match=bool(args.playlist),
             alias_norms=alias_norms,
             curated_targets=curated_targets,
-            time_offset=args.time_offset,
+            # tvit (Italy) times are already correct UTC - no -8h shift
+            time_offset=(
+                0.0 if source_country(src) == "it" else args.time_offset
+            ),
             # multi-timezone countries (US/CA) have legitimately different local
             # schedules; only single-timezone sources (GB) are safe to auto-fix
             per_channel_fix="GB" in os.path.basename(src).upper(),
@@ -1535,7 +1561,7 @@ def main():
                 bool(t.get("country")) and source_country(source_list[si]) == t["country"]
             )
             score = src_score(
-                src_channels[(si, sid)], len(src_progs[(si, sid)]), country_match
+                src_channels.get((si, sid), ""), len(src_progs.get((si, sid), [])), country_match
             )
             if best is None or score > best[0]:
                 best = (score, (si, sid))
@@ -1565,7 +1591,7 @@ def main():
         alt = src_channels[key]
         src_label = os.path.basename(source_list[key[0]])
         plist = []
-        for el in src_progs[key]:
+        for el in src_progs.get(key, []):
             start = el.get("start", "")
             key = (tid, start)
             if key in seen_prog:

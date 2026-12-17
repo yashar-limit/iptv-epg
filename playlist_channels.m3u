@@ -6561,3 +6561,97 @@ http://example.invalid/stream
 http://example.invalid/stream
 #EXTINF:-1 tvg-id="" tvg-name="X4 | Youthluıst Danny" group-title="FOR • X4 ADULTS",X4 | Youthluıst Danny
 http://example.invalid/stream
+#EXTINF:-1 tvg-id="rai-1" tvg-name="Rai 1" group-title="IT • Rai",Rai 1
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="rai-2" tvg-name="Rai 2" group-title="IT • Rai",Rai 2
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="rai-3" tvg-name="Rai 3" group-title="IT • Rai",Rai 3
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="rete-4" tvg-name="Rete 4" group-title="IT • Mediaset",Rete 4
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="canale-5" tvg-name="Canale 5" group-title="IT • Mediaset",Canale 5
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="italia-1" tvg-name="Italia 1" group-title="IT • Mediaset",Italia 1
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="la7" tvg-name="La7" group-title="IT • La7",La7
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="tv8" tvg-name="TV8" group-title="IT • Sky",TV8
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="nove" tvg-name="Nove" group-title="IT • Discovery",Nove
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="20" tvg-name="20" group-title="IT • Mediaset",20
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="rai-4" tvg-name="Rai 4" group-title="IT • Rai",Rai 4
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="iris" tvg-name="Iris" group-title="IT • Mediaset",Iris
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="rai-5" tvg-name="Rai 5" group-title="IT • Rai",Rai 5
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="rai-movie" tvg-name="Rai Movie" group-title="IT • Rai",Rai Movie
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="rai-premium" tvg-name="Rai Premium" group-title="IT • Rai",Rai Premium
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="cielo" tvg-name="Cielo" group-title="IT • Sky",Cielo
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="twenty-seven" tvg-name="Twenty Seven" group-title="IT • Mediaset",Twenty Seven
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="la7-cinema" tvg-name="La7 Cinema" group-title="IT • La7",La7 Cinema
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="la-5" tvg-name="La 5" group-title="IT • Mediaset",La 5
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="real-time" tvg-name="Real Time" group-title="IT • Discovery",Real Time
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="cine34" tvg-name="Cine34" group-title="IT • Mediaset",Cine34
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="focus" tvg-name="Focus" group-title="IT • Mediaset",Focus
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="warner-tv" tvg-name="Warner TV" group-title="IT • Discovery",Warner TV
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="giallo" tvg-name="Giallo" group-title="IT • Discovery",Giallo
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="top-crime" tvg-name="Top Crime" group-title="IT • Mediaset",Top Crime
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="boing" tvg-name="Boing" group-title="IT • Mediaset",Boing
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="k2" tvg-name="K2" group-title="IT • Discovery",K2
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="rai-gulp" tvg-name="Rai Gulp" group-title="IT • Rai",Rai Gulp
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="rai-yoyo" tvg-name="Rai Yoyo" group-title="IT • Rai",Rai Yoyo
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="frisbee" tvg-name="Frisbee" group-title="IT • Discovery",Frisbee
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="cartoonito" tvg-name="Cartoonito" group-title="IT • Mediaset",Cartoonito
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="rainews24" tvg-name="RaiNews24" group-title="IT • Rai",RaiNews24
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="italia-2" tvg-name="Italia 2" group-title="IT • Mediaset",Italia 2
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="tgcom24" tvg-name="Tgcom24" group-title="IT • Mediaset",Tgcom24
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="rai-storia" tvg-name="Rai Storia" group-title="IT • Rai",Rai Storia
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="mediaset-extra" tvg-name="Mediaset Extra" group-title="IT • Mediaset",Mediaset Extra
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="italiana" tvg-name="Italiana" group-title="IT • Rai",Italiana
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="rai-sport-hd" tvg-name="Rai Sport + HD" group-title="IT • Rai",Rai Sport + HD
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="sportitalia-solocalcio" tvg-name="Sportitalia Solocalcio" group-title="IT • Sportitalia",Sportitalia Solocalcio
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="sportitalia" tvg-name="Sportitalia" group-title="IT • Sportitalia",Sportitalia
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="radio-105" tvg-name="Radio 105" group-title="IT • Mediaset",Radio 105
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="r101" tvg-name="R101" group-title="IT • Mediaset",R101
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="protv" tvg-name="protv" group-title="IT • ProTV",protv
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="antena1" tvg-name="antena1" group-title="IT • Antena",antena1
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="comedy-play" tvg-name="comedy-play" group-title="IT • Antena",comedy-play
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="antena-monden" tvg-name="antena-monden" group-title="IT • Antena",antena-monden
+http://example.invalid/stream
+#EXTINF:-1 tvg-id="tele-norba" tvg-name="Tele Norba" group-title="IT • Regionali",Tele Norba
+http://example.invalid/stream

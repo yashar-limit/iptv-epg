@@ -32,10 +32,10 @@ jobs:
       - name: Build US EPG
         run: python3 build_epg.py --refresh --picon-base-url https://yashar-limit.github.io/iptv-epg/picons
 
-      # Rebuild the combined US + UK + CA guide from a URL-free channel list.
-      # The first step already refreshed epg_US.xml in .cache, so only GB/CA
+      # Rebuild the combined US + UK + CA + IT guide from a URL-free channel list.
+      # The first step already refreshed epg_US.xml in .cache, so only GB/CA/IT
       # are downloaded here; the playlist itself contains no stream links.
-      - name: Build playlist EPG (US + UK + CA)
+      - name: Build playlist EPG (US + UK + CA + IT)
         continue-on-error: true
         run: |
           python3 build_epg.py \
@@ -45,6 +45,7 @@ jobs:
             --source-url https://epg.pw/xmltv/epg_US.xml \
             --source-url https://epg.pw/xmltv/epg_GB.xml \
             --source-url https://epg.pw/xmltv/epg_CA.xml \
+            --source-url https://tvit.leicaflorianrobert.dev/epg/list.xml \
             --no-icon-check
 
       - uses: actions/configure-pages@v5
